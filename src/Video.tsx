@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Img,
+  OffthreadVideo,
   Sequence,
   interpolate,
   spring,
@@ -18,6 +19,7 @@ type Scene = {
   onscreen: string;
   keywords: string[];
   image?: string; // optional file in public/img
+  video?: string; // optional real footage in public/bg
   startFrame: number;
   durationFrames: number;
   words: Word[];
@@ -33,7 +35,7 @@ const PALETTES = [
 const FONT = "'CairoAr','CairoLa',sans-serif";
 const GAP_FRAMES = 8;
 
-const Background: React.FC<{ p: typeof PALETTES[0]; image?: string; dur: number; idx: number }> = ({ p, image, dur, idx }) => {
+const Background: React.FC<{ p: typeof PALETTES[0]; image?: string; video?: string; dur: number; idx: number }> = ({ p, image, video, dur, idx }) => {
   const f = useCurrentFrame();
   const t = f / 30;
   const orb = (x: number, y: number, s: number, c: string, ph: number): React.CSSProperties => ({
@@ -54,7 +56,16 @@ const Background: React.FC<{ p: typeof PALETTES[0]; image?: string; dur: number;
   const driftY = interpolate(f, [0, dur], zoomIn ? [20, -30] : [-30, 20]);
   return (
     <AbsoluteFill style={{ background: p.bg }}>
-      {image ? (
+      {video ? (
+        <>
+          <OffthreadVideo
+            muted
+            src={staticFile("bg/" + video)}
+            style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${interpolate(f, [0, dur], [1.0, 1.06])})` }}
+          />
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0) 26%, rgba(0,0,0,0) 60%, rgba(0,0,0,.70))" }} />
+        </>
+      ) : image ? (
         <>
           <Img
             src={staticFile("img/" + image)}
@@ -230,10 +241,10 @@ const SceneView: React.FC<{ scene: Scene; index: number; brand: string }> = ({ s
   const f = useCurrentFrame();
   const total = scene.durationFrames + GAP_FRAMES;
   const p = PALETTES[index % PALETTES.length];
-  const fade = interpolate(f, [0, 6, total - 6, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const fade = interpolate(f, [0, 4, total - 3, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ opacity: fade }}>
-      <Background p={p} image={scene.image} dur={total} idx={index} />
+      <Background p={p} image={scene.image} video={scene.video} dur={total} idx={index} />
       <Headline text={scene.onscreen} p={p} />
       <Keywords items={scene.keywords || []} p={p} />
       <Captions words={scene.words} p={p} />
@@ -243,6 +254,7 @@ const SceneView: React.FC<{ scene: Scene; index: number; brand: string }> = ({ s
         </div>
       ) : null}
       <Audio src={staticFile("audio/" + scene.audio)} />
+      {index > 0 ? <Audio src={staticFile("audio/whoosh.mp3")} volume={0.35} /> : null}
     </AbsoluteFill>
   );
 };

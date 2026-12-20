@@ -55,11 +55,21 @@ def main(payload_path):
     shutil.rmtree(os.path.join(PUB, "audio"), ignore_errors=True)
     os.makedirs(os.path.join(PUB, "audio"))
     os.makedirs(os.path.join(PUB, "img"), exist_ok=True)
+    shutil.rmtree(os.path.join(PUB, "bg"), ignore_errors=True)
+    import broll
+    broll.whoosh(os.path.join(PUB, "audio", "whoosh.mp3"))
+    fps = tl.get("fps", 30)
     by_id = {s["id"]: s for s in p["scenes"]}
     for s in tl["scenes"]:
         shutil.copy(os.path.join(OUT, s["audio"]), os.path.join(PUB, "audio", s["audio"]))
         src = by_id.get(s["id"], {})
-        if src.get("visual_type") == "ai_image" and src.get("image_prompt"):
+        secs = (s["durationFrames"] + 10) / fps
+        bg = broll.scene_broll(str(s["id"]), src.get("broll", []), secs, os.path.join(PUB, "bg"),
+                               os.path.join(OUT, "clips"))
+        if bg:
+            s["video"] = bg
+            continue
+        if src.get("image_prompt"):
             name = f"{s['id']}.jpg"
             if flux_image(src["image_prompt"], os.path.join(PUB, "img", name)):
                 s["image"] = name
