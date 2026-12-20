@@ -35,10 +35,33 @@ def _search(q):
     return hits
 
 
+BAD_TAGS = ("green screen", "greenscreen", "chroma", "blue screen", "animation", "cartoon",
+            "3d", "render", "background", "loop", "abstract", "toy", "drone")
+
+
+def _relevant(h, q):
+    tags = h.get("tags", "").lower()
+    if any(b in tags for b in BAD_TAGS):
+        return False
+    # the clip's tags must mention the main subject of the query (its first word)
+    return q.split()[0].lower() in tags
+
+
+def _is_keyed(path, start):
+    """Reject green/blue-screen clips that slipped through the tags: sample one frame and
+    count pixels that are pure key colour."""
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{start + 0.5:.2f}", "-i", path,
+                          "-frames:v", "1", "-vf", "scale=64:36", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                         capture_output=True).stdout
+    px = [raw[i:i + 3] for i in range(0, len(raw) - 2, 3)]
+    keyed = sum(1 for r, g, b in px if (g > 150 and g > r * 1.6 and g > b * 1.6) or (b > 150 and b > r * 2 and b > g * 1.4 and g < 120))
+    return bool(px) and keyed / len(px) > 0.2
+
+
 def _pick(queries, need_sec):
     for q in queries:
         for h in _search(q):
-            if h["id"] in _used or h.get("duration", 0) < need_sec + 0.6:
+            if h["id"] in _used or h.get("duration", 0) < need_sec + 0.6 or not _relevant(h, q):
                 continue
             v = h["videos"]
             # prefer 4K (sharp after vertical crop), then 1080p
@@ -69,12 +92,21 @@ def scene_broll(scene_id, queries, seconds, out_dir, cache_dir):
     parts = []
     for i, ln in enumerate(lens):
         rot = queries[i % len(queries):] + queries[:i % len(queries)]  # vary query per shot
-        hit = _pick(rot, ln)
-        if not hit:
+        src = None
+        for _ in range(4):  # retry when a clip turns out to be a green-screen
+            hit = _pick(rot, ln)
+            if not hit:
+                break
+            vid, url, dur, q = hit
+            cand = _download(vid, url, cache_dir)
+            start = max(0.0, min(1.0, dur - ln - 0.3))  # skip shaky first frames when possible
+            if _is_keyed(cand, start):
+                print(f"   skip pixabay {vid}: green/blue screen")
+                continue
+            src = cand
+            break
+        if not src:
             continue
-        vid, url, dur, q = hit
-        src = _download(vid, url, cache_dir)
-        start = max(0.0, min(1.0, dur - ln - 0.3))  # skip shaky first frames when possible
         part = os.path.join(cache_dir, f"{scene_id}_{i}.mp4")
         vf = ("scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,"
               + GRADE + ",format=yuv420p")
