@@ -1,0 +1,5 @@
+{"job_id":"demo-1","idea_id":"demo","brand":"@mychannel","voice":"ar-EG-SalmaNeural","rate":"-5%","fps":30,
+ "scenes":[
+  {"id":"s01","text":"هل تعرف كيف تطير الطائرة الضخمة؟","onscreen":"كيف تطير الطائرة؟","keywords":["الرفع","الدفع"],"visual_type":"motion","image_prompt":""},
+  {"id":"s02","text":"الهواء يمر أسرع فوق الجناح، فيتولد ضغط يرفعها للأعلى.","onscreen":"سر الجناح","keywords":["ضغط أقل"],"visual_type":"ai_image","image_prompt":"cross-section of an airplane wing with airflow lines, studio lighting"}
+ ]}

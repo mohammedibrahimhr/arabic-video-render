@@ -1,0 +1,75 @@
+name: render
+run-name: render-${{ inputs.job_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: Unique job id
+        required: true
+      resume_url:
+        description: n8n Wait-node callback URL
+        required: true
+      payload:
+        description: JSON render input
+        required: true
+
+permissions:
+  contents: write   # needed to create the release that hosts the video
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      RESUME_URL: ${{ inputs.resume_url }}
+      JOB_ID: ${{ inputs.job_id }}
+    steps:
+      - name: Mask callback URL
+        run: echo "::add-mask::$RESUME_URL"
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          npm install --no-audit --no-fund
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+
+      - name: Render
+        id: render
+        env:
+          PAYLOAD: ${{ inputs.payload }}
+        run: |
+          printf '%s' "$PAYLOAD" > payload.json
+          python render.py payload.json
+
+      - name: Publish video as release asset
+        id: publish
+        run: |
+          TAG="video-${JOB_ID}"
+          gh release create "$TAG" out/video.mp4 --title "$TAG" --notes "auto-render" --repo "$GITHUB_REPOSITORY"
+          echo "url=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/video.mp4" >> "$GITHUB_OUTPUT"
+
+      - name: Callback to n8n
+        if: always()
+        env:
+          RENDER_OUTCOME: ${{ steps.publish.outcome }}
+          VIDEO_URL: ${{ steps.publish.outputs.url }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$RENDER_OUTCOME" = "success" ]; then
+            BODY=$(jq -n --arg u "$VIDEO_URL" --arg r "$RUN_URL" '{status:"success",video_url:$u,run_url:$r}')
+          else
+            BODY=$(jq -n --arg r "$RUN_URL" '{status:"failed",error:"render or publish step failed - see run log",run_url:$r}')
+          fi
+          curl -sS -X POST -H "Content-Type: application/json" -d "$BODY" "$RESUME_URL"
