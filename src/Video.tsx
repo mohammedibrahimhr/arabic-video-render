@@ -33,7 +33,7 @@ const PALETTES = [
 const FONT = "'CairoAr','CairoLa',sans-serif";
 const GAP_FRAMES = 8;
 
-const Background: React.FC<{ p: typeof PALETTES[0]; image?: string; dur: number }> = ({ p, image, dur }) => {
+const Background: React.FC<{ p: typeof PALETTES[0]; image?: string; dur: number; idx: number }> = ({ p, image, dur, idx }) => {
   const f = useCurrentFrame();
   const t = f / 30;
   const orb = (x: number, y: number, s: number, c: string, ph: number): React.CSSProperties => ({
@@ -47,16 +47,20 @@ const Background: React.FC<{ p: typeof PALETTES[0]; image?: string; dur: number 
     filter: "blur(120px)",
     opacity: 0.55,
   });
-  const zoom = interpolate(f, [0, dur], [1, 1.14]);
+  // Ken Burns: alternate zoom-in / zoom-out and drift left or right so every shot feels different.
+  const zoomIn = idx % 2 === 0;
+  const zoom = interpolate(f, [0, dur], zoomIn ? [1.04, 1.22] : [1.22, 1.04]);
+  const drift = interpolate(f, [0, dur], idx % 3 === 0 ? [-40, 40] : idx % 3 === 1 ? [40, -40] : [0, 0]);
+  const driftY = interpolate(f, [0, dur], zoomIn ? [20, -30] : [-30, 20]);
   return (
     <AbsoluteFill style={{ background: p.bg }}>
       {image ? (
         <>
           <Img
             src={staticFile("img/" + image)}
-            style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${zoom})` }}
+            style={{ width: "100%", height: "100%", objectFit: "cover", transform: `translate(${drift}px, ${driftY}px) scale(${zoom})` }}
           />
-          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.25) 40%, rgba(0,0,0,.75))" }} />
+          <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.50), rgba(0,0,0,.05) 32%, rgba(0,0,0,.10) 55%, rgba(0,0,0,.78))" }} />
         </>
       ) : (
         <>
@@ -229,7 +233,7 @@ const SceneView: React.FC<{ scene: Scene; index: number; brand: string }> = ({ s
   const fade = interpolate(f, [0, 6, total - 6, total], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ opacity: fade }}>
-      <Background p={p} image={scene.image} dur={total} />
+      <Background p={p} image={scene.image} dur={total} idx={index} />
       <Headline text={scene.onscreen} p={p} />
       <Keywords items={scene.keywords || []} p={p} />
       <Captions words={scene.words} p={p} />
