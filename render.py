@@ -39,13 +39,17 @@ def main(payload_path):
     p = json.load(open(payload_path, encoding="utf-8"))
     os.makedirs(OUT, exist_ok=True)
     os.environ["AZURE_VOICE"], os.environ["AZURE_RATE"] = p.get("voice", "ar-EG-SalmaNeural"), p.get("rate", "-5%")
-    import tts_azure
-    tts_azure.VOICE, tts_azure.RATE = os.environ["AZURE_VOICE"], os.environ["AZURE_RATE"]
-
     scenes_json = os.path.join(OUT, "scenes.json")
     json.dump(p["scenes"], open(scenes_json, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    tts_azure.main(scenes_json, OUT)
-    tl = json.load(open(os.path.join(OUT, "timeline.json"), encoding="utf-8"))
+    if os.getenv("VOICE_MODE") == "placeholder":
+        # Preview only: offline robot voice with ESTIMATED word timings. Not for publishing.
+        from make_video import placeholder_tts
+        tl = placeholder_tts(p["scenes"], OUT)
+    else:
+        import tts_azure
+        tts_azure.VOICE, tts_azure.RATE = os.environ["AZURE_VOICE"], os.environ["AZURE_RATE"]
+        tts_azure.main(scenes_json, OUT)
+        tl = json.load(open(os.path.join(OUT, "timeline.json"), encoding="utf-8"))
     tl["brand"] = p.get("brand", "")
 
     shutil.rmtree(os.path.join(PUB, "audio"), ignore_errors=True)

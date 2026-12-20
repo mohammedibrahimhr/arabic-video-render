@@ -13,6 +13,10 @@ on:
       payload:
         description: JSON render input
         required: true
+      voice_mode:
+        description: azure (default) or placeholder (robot voice, preview only)
+        required: false
+        default: azure
 
 permissions:
   contents: write   # needed to create the release that hosts the video
@@ -29,6 +33,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       RESUME_URL: ${{ inputs.resume_url }}
       JOB_ID: ${{ inputs.job_id }}
+      VOICE_MODE: ${{ inputs.voice_mode }}
     steps:
       - name: Mask callback URL
         run: echo "::add-mask::$RESUME_URL"
@@ -43,7 +48,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           npm install --no-audit --no-fund
-          sudo apt-get update -y && sudo apt-get install -y ffmpeg
+          sudo apt-get update -y && sudo apt-get install -y ffmpeg espeak-ng
 
       - name: Render
         id: render
@@ -72,4 +77,5 @@ jobs:
           else
             BODY=$(jq -n --arg r "$RUN_URL" '{status:"failed",error:"render or publish step failed - see run log",run_url:$r}')
           fi
+          if [ "$RESUME_URL" = "none" ]; then echo "preview run, no callback"; exit 0; fi
           curl -sS -X POST -H "Content-Type: application/json" -d "$BODY" "$RESUME_URL"
