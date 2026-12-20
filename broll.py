@@ -5,9 +5,10 @@ scene's English b-roll queries, download the best clip, crop to 1080x1920 and ap
 "documentary" grade (teal/orange, contrast, vignette, fine grain) so clips from different
 cameras look like one film. Result: public/bg/<scene>.mp4 (no audio).
 """
-import json, math, os, subprocess, urllib.parse, urllib.request
+import json, math, os, subprocess, urllib.error, urllib.parse, urllib.request
 
-KEY = os.environ.get("PIXABAY_API_KEY", "")
+KEY = os.environ.get("PIXABAY_API_KEY", "").strip()
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 SHOT = 2.6
 GRADE = ("eq=contrast=1.10:saturation=0.92:gamma=0.97,"
          "colorbalance=rs=-0.04:bs=0.06:rh=0.06:bh=-0.05,"
@@ -20,9 +21,13 @@ def _search(q):
         return _cache[q]
     url = "https://pixabay.com/api/videos/?" + urllib.parse.urlencode(
         {"key": KEY, "q": q, "per_page": 30, "safesearch": "true", "order": "popular"})
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
     try:
-        with urllib.request.urlopen(url, timeout=30) as r:
+        with urllib.request.urlopen(req, timeout=30) as r:
             hits = json.load(r).get("hits", [])
+    except urllib.error.HTTPError as e:
+        print(f"!! pixabay search failed for {q!r}: {e.code} {e.read()[:200]!r} (key length {len(KEY)})")
+        hits = []
     except Exception as e:
         print(f"!! pixabay search failed for {q!r}: {e}")
         hits = []
@@ -48,7 +53,7 @@ def _pick(queries, need_sec):
 def _download(vid, url, cache_dir):
     dest = os.path.join(cache_dir, f"{vid}.mp4")
     if not os.path.exists(dest):
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=180) as r, open(dest, "wb") as f:
             while chunk := r.read(1 << 20):
                 f.write(chunk)
