@@ -57,6 +57,9 @@ def main(payload_path):
     os.makedirs(os.path.join(PUB, "img"), exist_ok=True)
     shutil.rmtree(os.path.join(PUB, "bg"), ignore_errors=True)
     import broll
+    if p.get("ai_video_budget_usd") is not None:
+        os.environ["AI_VIDEO_BUDGET_USD"] = str(p["ai_video_budget_usd"])
+    import visuals
     broll.whoosh(os.path.join(PUB, "audio", "whoosh.mp3"))
     fps = tl.get("fps", 30)
     by_id = {s["id"]: s for s in p["scenes"]}
@@ -64,8 +67,12 @@ def main(payload_path):
         shutil.copy(os.path.join(OUT, s["audio"]), os.path.join(PUB, "audio", s["audio"]))
         src = by_id.get(s["id"], {})
         secs = (s["durationFrames"] + 10) / fps
-        bg = broll.scene_broll(str(s["id"]), src.get("broll", []), secs, os.path.join(PUB, "bg"),
-                               os.path.join(OUT, "clips"))
+        if src.get("shots"):
+            bg = visuals.scene_visuals(str(s["id"]), src["shots"], secs, os.path.join(PUB, "bg"),
+                                       os.path.join(OUT, "clips"))
+        else:
+            bg = broll.scene_broll(str(s["id"]), src.get("broll", []), secs, os.path.join(PUB, "bg"),
+                                   os.path.join(OUT, "clips"))
         if bg:
             s["video"] = bg
             continue
@@ -74,6 +81,9 @@ def main(payload_path):
             if flux_image(src["image_prompt"], os.path.join(PUB, "img", name)):
                 s["image"] = name
 
+    json.dump({"ai_video_spent_usd": visuals.spent_usd(), "shots": visuals.REPORT},
+              open(os.path.join(OUT, "report.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    print("AI video spend (USD):", visuals.spent_usd())
     props = os.path.join(OUT, "props.json")
     json.dump(tl, open(props, "w", encoding="utf-8"), ensure_ascii=False)
     cmd = ["npx", "remotion", "render", "src/index.ts", "Main", os.path.join(OUT, "video.mp4"),
