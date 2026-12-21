@@ -45,6 +45,10 @@ def main(payload_path):
         # Preview only: offline robot voice with ESTIMATED word timings. Not for publishing.
         from make_video import placeholder_tts
         tl = placeholder_tts(p["scenes"], OUT)
+    elif os.getenv("VOICE_MODE") == "edge":
+        import tts_edge
+        tts_edge.main(scenes_json, OUT, os.environ["AZURE_VOICE"], os.environ["AZURE_RATE"])
+        tl = json.load(open(os.path.join(OUT, "timeline.json"), encoding="utf-8"))
     else:
         import tts_azure
         tts_azure.VOICE, tts_azure.RATE = os.environ["AZURE_VOICE"], os.environ["AZURE_RATE"]

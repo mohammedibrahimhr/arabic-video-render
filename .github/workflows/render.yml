@@ -14,7 +14,7 @@ on:
         description: JSON render input
         required: true
       voice_mode:
-        description: azure (default) or placeholder (robot voice, preview only)
+        description: azure (default), edge (Microsoft voice via Edge, preview only) or placeholder (robot voice, preview only)
         required: false
         default: azure
 
@@ -50,7 +50,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          pip install open_clip_torch pillow
+          pip install open_clip_torch pillow edge-tts
           npm install --no-audit --no-fund
           sudo apt-get update -y && sudo apt-get install -y ffmpeg espeak-ng
 
