@@ -61,7 +61,41 @@ def _frame_jpeg(video, at):
                           capture_output=True).stdout
 
 
-# ---------------------------------------------------------------- judge (free)
+# ---------------------------------------------------------------- CLIP ranker (free, local, unlimited)
+_clip = {}
+
+
+def clip_sim(jpeg, text):
+    """Cosine similarity between an image and a description with open-source CLIP on the runner.
+    Typical values: ~0.20 unrelated, ~0.27 right subject, ~0.31+ close match."""
+    if not jpeg:
+        return None
+    try:
+        import io, torch, open_clip
+        from PIL import Image
+        if not _clip:
+            m, _, pre = open_clip.create_model_and_transforms("ViT-B-32", pretrained="laion2b_s34b_b79k")
+            _clip.update(model=m.eval(), pre=pre, tok=open_clip.get_tokenizer("ViT-B-32"))
+        img = _clip["pre"](Image.open(io.BytesIO(jpeg)).convert("RGB")).unsqueeze(0)
+        with torch.no_grad():
+            a = _clip["model"].encode_image(img)
+            b = _clip["model"].encode_text(_clip["tok"]([text]))
+            a, b = a / a.norm(dim=-1, keepdim=True), b / b.norm(dim=-1, keepdim=True)
+            return float((a @ b.T)[0, 0])
+    except Exception as e:
+        print(f"!! clip failed: {e}")
+        return None
+
+
+CLIP_MIN = float(os.environ.get("CLIP_MIN_SIM", "0.26"))
+
+
+def clip_score(sim):
+    """Map CLIP similarity to the same 0-10 scale as the vision judge (rough calibration)."""
+    return None if sim is None else max(0, min(10, round((sim - 0.18) / 0.015)))
+
+
+# ---------------------------------------------------------------- vision judge (Cloudflare free allowance)
 def judge(jpeg, show_en):
     """Score 0-10 how literally the image shows the requested shot. Returns (score, what_it_sees)."""
     if not (CF_ACC and CF_TOK and jpeg) or _judge_off[0]:
@@ -96,6 +130,15 @@ def judge(jpeg, show_en):
         return None, "judge error"
 
 
+def rate(jpeg, text):
+    """Vision judge when available, CLIP otherwise."""
+    score, sees = judge(jpeg, text)
+    if score is not None:
+        return score, sees
+    sim = clip_sim(jpeg, text)
+    return clip_score(sim), (f"clip sim {sim:.3f}" if sim is not None else "unrated")
+
+
 # ---------------------------------------------------------------- 1) stock
 def _pixabay(q):
     if q in _search_cache:
@@ -123,7 +166,7 @@ def _thumb(h):
     return b""
 
 
-def _best_stock(shot, need_sec, per_shot=4):
+def _best_stock(shot, need_sec, per_shot=10):
     cands = []
     for q in shot.get("queries", []):
         for h in _pixabay(q):
@@ -133,14 +176,21 @@ def _best_stock(shot, need_sec, per_shot=4):
                 cands.append(h)
         if len(cands) >= per_shot * 2:
             break
-    best = None
+    # rank every candidate with CLIP (free), then let the vision model confirm only the top one
+    ranked = []
     for h in cands[:per_shot]:
-        score, sees = judge(_thumb(h), shot["show_en"])
-        score = 5 if score is None else score
-        if not best or score > best[0]:
-            best = (score, sees, h)
-        if score >= 8:
-            break
+        jpg = _thumb(h)
+        sim = clip_sim(jpg, shot["show_en"])
+        ranked.append((sim if sim is not None else 0.0, jpg, h))
+    ranked.sort(key=lambda r: r[0], reverse=True)
+    if not ranked:
+        return None
+    sim, jpg, h = ranked[0]
+    vscore, sees = judge(jpg, shot["show_en"])
+    cscore = clip_score(sim)
+    score = vscore if vscore is not None else (cscore if cscore is not None else 5)
+    print(f"      clip top {h['id']}: sim={sim:.3f} (score {cscore}) vision={vscore}")
+    best = (score, sees if vscore is not None else f"clip sim {sim:.3f}", h)
     return best
 
 
@@ -254,14 +304,14 @@ def scene_visuals(scene_id, shots, seconds, out_dir, work):
                         clip = None
                     if not clip:
                         break
-                    score, sees = judge(_frame_jpeg(clip, 2.5), shot["show_en"])
+                    score, sees = rate(_frame_jpeg(clip, 2.5), shot["show_en"])
                     rec.update(source="ai video", score=score, sees=sees)
                     if score is None or score >= AI_MIN:
                         break
             if clip:
                 _render_part(clip, 0.2, length, False, part)
             elif key:
-                score, sees = judge(open(key, "rb").read(), shot["show_en"])
+                score, sees = rate(open(key, "rb").read(), shot["show_en"])
                 ai_score = 4 if score is None else score
                 # a stock clip that scores at least as well as the still is better (it moves)
                 if best and best[0] >= ai_score:
