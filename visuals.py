@@ -33,7 +33,7 @@ GRADE = ("eq=contrast=1.10:saturation=0.92:gamma=0.97,"
 BAD_TAGS = ("green screen", "greenscreen", "chroma", "blue screen", "animation", "cartoon",
             "3d", "render", "loop", "abstract", "toy")
 
-_search_cache, _used, _spent = {}, set(), [0.0]
+_search_cache, _used, _spent, _judge_off = {}, set(), [0.0], [False]
 REPORT = []
 
 
@@ -64,8 +64,8 @@ def _frame_jpeg(video, at):
 # ---------------------------------------------------------------- judge (free)
 def judge(jpeg, show_en):
     """Score 0-10 how literally the image shows the requested shot. Returns (score, what_it_sees)."""
-    if not (CF_ACC and CF_TOK and jpeg):
-        return 5, "judge unavailable"
+    if not (CF_ACC and CF_TOK and jpeg) or _judge_off[0]:
+        return None, "judge unavailable"
     url = f"https://api.cloudflare.com/client/v4/accounts/{CF_ACC}/ai/v1/chat/completions"
     prompt = ("You check stock footage for a science explainer video.\n"
               f"Required shot: {show_en}\n"
@@ -85,9 +85,15 @@ def judge(jpeg, show_en):
         m = re.search(r"\{.*\}", txt, re.S)
         d = json.loads(m.group(0)) if m else {}
         return int(d.get("score", 0)), str(d.get("sees", ""))[:80]
+    except urllib.error.HTTPError as e:
+        body = e.read()[:300]
+        print(f"!! judge failed: {e.code} {body!r}")
+        if e.code in (429,) or b"daily" in body.lower() or b"4006" in body:
+            _judge_off[0] = True  # free allowance used up: stop calling for this run
+        return None, "judge error"
     except Exception as e:
         print(f"!! judge failed: {e}")
-        return 5, "judge error"
+        return None, "judge error"
 
 
 # ---------------------------------------------------------------- 1) stock
@@ -117,7 +123,7 @@ def _thumb(h):
     return b""
 
 
-def _best_stock(shot, need_sec, per_shot=6):
+def _best_stock(shot, need_sec, per_shot=4):
     cands = []
     for q in shot.get("queries", []):
         for h in _pixabay(q):
@@ -130,9 +136,10 @@ def _best_stock(shot, need_sec, per_shot=6):
     best = None
     for h in cands[:per_shot]:
         score, sees = judge(_thumb(h), shot["show_en"])
+        score = 5 if score is None else score
         if not best or score > best[0]:
             best = (score, sees, h)
-        if score >= 9:
+        if score >= 8:
             break
     return best
 
@@ -153,7 +160,14 @@ def _flux(prompt, dest):
     url = f"https://api.cloudflare.com/client/v4/accounts/{CF_ACC}/ai/run/@cf/black-forest-labs/flux-1-schnell"
     full = (prompt + ", photorealistic documentary film still, natural cinematic lighting, shallow depth of "
             "field, vertical 9:16 composition, no text, no letters, no logos, no watermark")
-    r = _post_json(url, {"prompt": full, "steps": 8}, {"Authorization": f"Bearer {CF_TOK}"})
+    try:
+        r = _post_json(url, {"prompt": full, "steps": 8}, {"Authorization": f"Bearer {CF_TOK}"})
+    except urllib.error.HTTPError as e:
+        print(f"!! flux failed: {e.code} {e.read()[:300]!r}")
+        return None
+    except Exception as e:
+        print(f"!! flux failed: {e}")
+        return None
     raw = dest + ".raw.jpg"
     open(raw, "wb").write(base64.b64decode(r["result"]["image"]))
     _ff("-i", raw, "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", dest)
@@ -224,36 +238,51 @@ def scene_visuals(scene_id, shots, seconds, out_dir, work):
         part = os.path.join(work, f"{scene_id}_{i}.mp4")
         rec = {"shot": tag, "show": shot["show_en"]}
         best = _best_stock(shot, length) if PIXABAY_KEY else None
-        if best and best[0] >= STOCK_MIN:
+        use_stock = bool(best and best[0] >= STOCK_MIN)
+        if not use_stock:
+            if best:
+                rec["stock_best"] = {"score": best[0], "sees": best[1]}
+            key = _flux(shot.get("image_en") or shot["show_en"], os.path.join(work, f"kf_{scene_id}_{i}.jpg"))
+            clip = None
+            if key:
+                for attempt in range(2):
+                    try:
+                        clip = _fal_video(key, shot.get("motion_en") or shot["show_en"],
+                                          os.path.join(work, f"ai_{scene_id}_{i}_{attempt}.mp4"))
+                    except Exception as e:
+                        print(f"!! AI video failed for {tag}: {e}")
+                        clip = None
+                    if not clip:
+                        break
+                    score, sees = judge(_frame_jpeg(clip, 2.5), shot["show_en"])
+                    rec.update(source="ai video", score=score, sees=sees)
+                    if score is None or score >= AI_MIN:
+                        break
+            if clip:
+                _render_part(clip, 0.2, length, False, part)
+            elif key:
+                score, sees = judge(open(key, "rb").read(), shot["show_en"])
+                ai_score = 4 if score is None else score
+                # a stock clip that scores at least as well as the still is better (it moves)
+                if best and best[0] >= ai_score:
+                    use_stock = True
+                else:
+                    _render_part(key, 0, length, True, part)
+                    rec.update(source="ai still", score=score, sees=sees)
+            elif best:
+                use_stock = True
+            elif parts:
+                part = parts[-1]  # nothing at all: hold the previous shot
+                rec.update(source="repeat previous", score=None, sees="")
+            else:
+                print(f"!! no visual for {tag}")
+                continue
+        if use_stock:
             score, sees, h = best
             _used.add(h["id"])
             src, start = _stock_clip(h, length, work)
             _render_part(src, start, length, False, part)
             rec.update(source=f"stock pixabay {h['id']}", score=score, sees=sees)
-        else:
-            if best:
-                rec["stock_best"] = {"score": best[0], "sees": best[1]}
-            key = _flux(shot.get("image_en") or shot["show_en"], os.path.join(work, f"kf_{scene_id}_{i}.jpg"))
-            clip = None
-            for attempt in range(2):
-                try:
-                    clip = _fal_video(key, shot.get("motion_en") or shot["show_en"],
-                                      os.path.join(work, f"ai_{scene_id}_{i}_{attempt}.mp4"))
-                except Exception as e:
-                    print(f"!! AI video failed for {tag}: {e}")
-                    clip = None
-                if not clip:
-                    break
-                score, sees = judge(_frame_jpeg(clip, 2.5), shot["show_en"])
-                rec.update(source="ai video", score=score, sees=sees)
-                if score >= AI_MIN:
-                    break
-            if clip:
-                _render_part(clip, 0.2, length, False, part)
-            else:
-                score, sees = judge(open(key, "rb").read(), shot["show_en"])
-                _render_part(key, 0, length, True, part)
-                rec.update(source="ai still", score=score, sees=sees)
         print(f"   shot {tag}: {rec['source']} score={rec.get('score')} sees={rec.get('sees')!r}")
         REPORT.append(rec)
         parts.append(part)
