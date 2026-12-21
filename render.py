@@ -57,6 +57,10 @@ def main(payload_path):
     os.makedirs(os.path.join(PUB, "img"), exist_ok=True)
     shutil.rmtree(os.path.join(PUB, "bg"), ignore_errors=True)
     import broll
+    if p.get("ai_min_score") is not None:
+        os.environ["AI_MIN_SCORE"] = str(p["ai_min_score"])
+    if p.get("visual_mode"):
+        os.environ["VISUAL_MODE"] = str(p["visual_mode"])
     if p.get("ai_video_budget_usd") is not None:
         os.environ["AI_VIDEO_BUDGET_USD"] = str(p["ai_video_budget_usd"])
     import visuals

@@ -224,6 +224,32 @@ def _flux(prompt, dest):
     return dest
 
 
+FAL_IMAGE_MODEL = os.environ.get("FAL_IMAGE_MODEL", "fal-ai/flux-pro/v1.1-ultra")
+FAL_IMAGE_USD = float(os.environ.get("FAL_IMAGE_USD", "0.06"))
+
+
+def _fal_keyframe(prompt, dest):
+    """Higher-quality key frame on fal (paid, ~$0.06). Returns (local_path, hosted_url) or None."""
+    if not FAL_KEY or _spent[0] + FAL_IMAGE_USD + FAL_CLIP_USD > AI_BUDGET_USD:
+        return None
+    full = (prompt + ". Photorealistic cinematic documentary still, dramatic natural lighting, rich detail, "
+            "vertical composition. No text, no letters, no labels, no logos, no watermark.")
+    try:
+        r = _post_json(f"https://fal.run/{FAL_IMAGE_MODEL}",
+                       {"prompt": full, "aspect_ratio": "9:16", "num_images": 1, "output_format": "jpeg",
+                        "safety_tolerance": "2"},
+                       {"Authorization": f"Key {FAL_KEY}"}, timeout=180)
+    except urllib.error.HTTPError as e:
+        print(f"!! fal keyframe failed: {e.code} {e.read()[:300]!r}")
+        return None
+    _spent[0] += FAL_IMAGE_USD
+    url = r["images"][0]["url"]
+    raw = dest + ".raw.jpg"
+    open(raw, "wb").write(_get(url, 120))
+    _ff("-i", raw, "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920", dest)
+    return dest, url
+
+
 def _public_url_for(path):
     """fal needs a URL it can fetch. Upload the key frame as an asset of a scratch release in this
     (public) repo using the workflow token."""
@@ -238,10 +264,10 @@ def _public_url_for(path):
     return f"https://github.com/{repo}/releases/download/{tag}/{os.path.basename(path)}"
 
 
-def _fal_video(image_path, motion_prompt, dest):
+def _fal_video(image_path, motion_prompt, dest, img_url=None):
     if not FAL_KEY or _spent[0] + FAL_CLIP_USD > AI_BUDGET_USD:
         return None
-    img_url = _public_url_for(image_path)
+    img_url = img_url or _public_url_for(image_path)
     if not img_url:
         return None
     hdr = {"Authorization": f"Key {FAL_KEY}"}
@@ -256,6 +282,8 @@ def _fal_video(image_path, motion_prompt, dest):
         if st.get("status") == "COMPLETED":
             break
         time.sleep(5)
+    if st.get("status") != "COMPLETED":
+        raise RuntimeError(f"fal video not completed: {st}")
     out = json.loads(_get(resp_url, 60, hdr))
     open(dest, "wb").write(_get(out["video"]["url"], 240))
     return dest
@@ -287,18 +315,23 @@ def scene_visuals(scene_id, shots, seconds, out_dir, work):
         tag = f"{scene_id}.{i}"
         part = os.path.join(work, f"{scene_id}_{i}.mp4")
         rec = {"shot": tag, "show": shot["show_en"]}
-        best = _best_stock(shot, length) if PIXABAY_KEY else None
+        ai_first = os.environ.get("VISUAL_MODE") == "ai_video" or shot.get("ai")
+        best = _best_stock(shot, length) if PIXABAY_KEY and not ai_first else None
         use_stock = bool(best and best[0] >= STOCK_MIN)
         if not use_stock:
             if best:
                 rec["stock_best"] = {"score": best[0], "sees": best[1]}
-            key = _flux(shot.get("image_en") or shot["show_en"], os.path.join(work, f"kf_{scene_id}_{i}.jpg"))
+            kf_path = os.path.join(work, f"kf_{scene_id}_{i}.jpg")
+            fk = _fal_keyframe(shot.get("image_en") or shot["show_en"], kf_path)
+            key, key_url = fk if fk else (_flux(shot.get("image_en") or shot["show_en"], kf_path), None)
+            if fk:
+                print(f"      keyframe {tag}: fal {FAL_IMAGE_MODEL}")
             clip = None
             if key:
                 for attempt in range(2):
                     try:
                         clip = _fal_video(key, shot.get("motion_en") or shot["show_en"],
-                                          os.path.join(work, f"ai_{scene_id}_{i}_{attempt}.mp4"))
+                                          os.path.join(work, f"ai_{scene_id}_{i}_{attempt}.mp4"), key_url)
                     except Exception as e:
                         print(f"!! AI video failed for {tag}: {e}")
                         clip = None
@@ -309,7 +342,12 @@ def scene_visuals(scene_id, shots, seconds, out_dir, work):
                     if score is None or score >= AI_MIN:
                         break
             if clip:
-                _render_part(clip, 0.2, length, False, part)
+                if length > 4.7:
+                    slow = os.path.join(work, f"slow_{scene_id}_{i}.mp4")
+                    f = min(1.6, length / 4.7)
+                    _ff("-i", clip, "-an", "-vf", f"setpts={f:.3f}*PTS,minterpolate=fps=30:mi_mode=blend", slow)
+                    clip = slow
+                _render_part(clip, 0.15, length, False, part)
             elif key:
                 score, sees = rate(open(key, "rb").read(), shot["show_en"])
                 ai_score = 4 if score is None else score
