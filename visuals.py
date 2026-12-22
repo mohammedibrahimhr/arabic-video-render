@@ -98,7 +98,7 @@ def clip_score(sim):
 # ---------------------------------------------------------------- vision judge (Cloudflare free allowance)
 def judge(jpeg, show_en):
     """Score 0-10 how literally the image shows the requested shot. Returns (score, what_it_sees)."""
-    if not (CF_ACC and CF_TOK and jpeg) or _judge_off[0]:
+    if not (CF_ACC and CF_TOK and jpeg) or _judge_off[0] or os.environ.get("JUDGE_OFF"):
         return None, "judge unavailable"
     url = f"https://api.cloudflare.com/client/v4/accounts/{CF_ACC}/ai/v1/chat/completions"
     prompt = ("You check stock footage for a science explainer video.\n"
@@ -322,12 +322,13 @@ def scene_visuals(scene_id, shots, seconds, out_dir, work):
             if best:
                 rec["stock_best"] = {"score": best[0], "sees": best[1]}
             kf_path = os.path.join(work, f"kf_{scene_id}_{i}.jpg")
-            fk = _fal_keyframe(shot.get("image_en") or shot["show_en"], kf_path)
+            # "still" shots use the free image model only (cheap filler); others may use paid fal
+            fk = None if shot.get("still") else _fal_keyframe(shot.get("image_en") or shot["show_en"], kf_path)
             key, key_url = fk if fk else (_flux(shot.get("image_en") or shot["show_en"], kf_path), None)
             if fk:
                 print(f"      keyframe {tag}: fal {FAL_IMAGE_MODEL}")
             clip = None
-            if key:
+            if key and not shot.get("still"):
                 for attempt in range(2):
                     try:
                         clip = _fal_video(key, shot.get("motion_en") or shot["show_en"],

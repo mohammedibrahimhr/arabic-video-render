@@ -61,6 +61,8 @@ def main(payload_path):
     os.makedirs(os.path.join(PUB, "img"), exist_ok=True)
     shutil.rmtree(os.path.join(PUB, "bg"), ignore_errors=True)
     import broll
+    if p.get("judge") is False:
+        os.environ["JUDGE_OFF"] = "1"
     if p.get("ai_min_score") is not None:
         os.environ["AI_MIN_SCORE"] = str(p["ai_min_score"])
     if p.get("visual_mode"):
