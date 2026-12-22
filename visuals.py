@@ -328,6 +328,11 @@ def scene_visuals(scene_id, shots, seconds, out_dir, work):
             if fk:
                 print(f"      keyframe {tag}: fal {FAL_IMAGE_MODEL}")
             clip = None
+            if shot.get("clip_url"):
+                clip = os.path.join(work, f"reuse_{scene_id}_{i}.mp4")
+                open(clip, "wb").write(_get(shot["clip_url"], 240))
+                rec.update(source="ai video (reused)", score=None, sees="")
+                key = None
             if key and not shot.get("still"):
                 for attempt in range(2):
                     try:
@@ -342,6 +347,12 @@ def scene_visuals(scene_id, shots, seconds, out_dir, work):
                     rec.update(source="ai video", score=score, sees=sees)
                     if score is None or score >= AI_MIN:
                         break
+            if clip and not shot.get("clip_url"):
+                keep = os.environ.get("AI_CLIPS_DIR", "out/ai_clips")
+                os.makedirs(keep, exist_ok=True)
+                kept = os.path.join(keep, f"ai_{os.environ.get('JOB_ID','job')}_{scene_id}_{i}.mp4")
+                subprocess.run(["cp", clip, kept])
+                rec["kept_clip"] = os.path.basename(kept)
             if clip:
                 if length > 4.7:
                     slow = os.path.join(work, f"slow_{scene_id}_{i}.mp4")

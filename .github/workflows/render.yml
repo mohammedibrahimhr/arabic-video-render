@@ -66,7 +66,7 @@ jobs:
         id: publish
         run: |
           TAG="video-${JOB_ID}"
-          gh release create "$TAG" out/video.mp4 out/report.json --title "$TAG" --notes "auto-render" --repo "$GITHUB_REPOSITORY"
+          gh release create "$TAG" out/video.mp4 out/report.json $(ls out/ai_clips/*.mp4 2>/dev/null) --title "$TAG" --notes "auto-render" --repo "$GITHUB_REPOSITORY"
           echo "url=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/video.mp4" >> "$GITHUB_OUTPUT"
 
       - name: Callback to n8n
