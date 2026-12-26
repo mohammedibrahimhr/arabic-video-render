@@ -168,6 +168,7 @@ def inspect(path, d):
     move = float(np.mean([cv2.absdiff(a, b).mean() for a, b in zip(g, g[1:])])) if len(g) > 1 else 0; ix = np.linspace(0, len(F) - 1, 8).astype(int); tiles = [cv2.resize(F[i], (252, 448), interpolation=cv2.INTER_AREA) for i in ix]; sheet = np.vstack([np.hstack(tiles[:4]), np.hstack(tiles[4:])])
     head = float((P[:max(6, len(P) // 5), 3] > .5).mean()); r = {"actual_duration_seconds": round(n / fps, 3), "aspect_ratio": "9:16" if abs(w / h - 9 / 16) < .01 else f"{w:.0f}:{h:.0f}", "dot_coverage": round(cover, 3), "dot_at_start": round(head, 3), "motion_score": round(move, 2), "black_share": round(float(np.mean([f.mean() < 6 for f in F])), 3)}
     r["issues"] = [m for bad, m in ((r["aspect_ratio"] != "9:16", "wrong shape"), (r["actual_duration_seconds"] * STRETCH + .06 < d, "too short for its narration"), (cover < .6, "orange dot missing for much of the shot"), (move < .6, "almost no movement"), (r["black_share"] > .05, "black frames")) if bad]; return r, sheet
+INSPECT = inspect
 def stage_clips(j, store):
     p = j["package"]; V = store.load("voice.json"); need(V["fingerprint"] == fingerprint(p), "IDENTITY", "package differs from the approved voice"); need(V["duration_pass"] and V["script_match_pass"], "VOICE", "voice did not pass its checks"); mode = j["mode"]
     R = store.load("clips.json") if "clips.json" in store.names() else {"scenes": {}}; retake = {r["scene_id"]: r for r in j.get("retakes") or []}; todo = []
@@ -200,8 +201,8 @@ def stage_clips(j, store):
         for f in [ex.submit(one, x) for x in todo]:
             try: res.append(f.result())
             except Exception as e: errs.append(e)
-    import multiprocessing
-    with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count() or 2)) as pool: seen = pool.map(_inspect, [(store.get(x[4]), x[1]["dur"]) for x in res], chunksize=1)
+    work = [(store.get(x[4]), x[1]["dur"]) for x in res]
+    seen = look.parallel(_inspect, work, 600) if inspect is INSPECT and len(work) > 1 else [_inspect(x) for x in work]
     for (s, pl, a, q, f, cost, ref), (facts, sheet) in zip(res, seen):
         sn = f"sheet-s{s['scene_id']:02d}-{a}.jpg"; cv2.imwrite(store.path(sn), sheet, [cv2.IMWRITE_JPEG_QUALITY, 82]); store.put(sn); old = R["scenes"].get(str(s["scene_id"]), {})
         R["scenes"][str(s["scene_id"])] = {"scene_id": s["scene_id"], "attempt": a, "render_method": ROUTE, "asset_type": "video", "asset_url": store.url(f), "sha256": sha(store.path(f)), "file": f, "cost_usd": round(old.get("cost_usd", 0) + cost, 4), "source_or_generation_ref": ref, "prompt_en": q, "required_seconds": pl["dur"], "sheet_url": store.url(sn), "sheet_file": sn, **facts}
@@ -252,6 +253,11 @@ def main():
     jid = str(job.get("job_id", "invalid")); ok = re.fullmatch(r"[a-z0-9][a-z0-9-]{5,60}", jid); out = run(job, Store(jid, "work", os.environ["GITHUB_REPOSITORY"])) if ok else {"status": "failed", "error_code": "CONTRACT", "error": "unreadable payload"}
     out.update(contract=CONTRACT, job_id=jid, stage=job.get("stage"), nonce=job.get("nonce"), mode=job.get("mode"), seconds=round(time.time() - t, 1), run_url=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}")
     print(json.dumps({k: out.get(k) for k in ("status", "stage", "mode", "seconds", "error_code", "error")}, ensure_ascii=False))
+    tk = str(job.get("ticket", ""))
+    if ok and re.fullmatch("[a-f0-9]{16,40}", tk):                             # n8n watches the job page for this file, so it can show a countdown
+        for i in range(4):
+            try: Store(jid, "work", os.environ["GITHUB_REPOSITORY"]).save(f"out-{tk}.json", out); break
+            except Exception as e: print("result upload retry", type(e).__name__); time.sleep(5 * (i + 1))
     if url != "none":
         need(re.match(r"https://[a-z0-9.-]+\.n8n\.cloud/", url), "CONTRACT", "callback must be an n8n cloud address")
         for i in range(5):

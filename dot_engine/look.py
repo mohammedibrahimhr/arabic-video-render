@@ -64,6 +64,10 @@ def track(F):
     for j in range(4): P[:, j] = cv2.GaussianBlur(P[:, j].reshape(-1, 1), (1, 5), 0).ravel()
     return P, len(ix) / n
 
+def parallel(fn, jobs, limit, workers=None):
+    """Fresh processes, never forked: a fork after OpenCV has started its threads can hang for good. Always ends within `limit` seconds."""
+    with multiprocessing.get_context("spawn").Pool(workers or min(4, os.cpu_count() or 2)) as pool: return pool.map_async(fn, jobs, chunksize=1).get(timeout=limit)
+
 # ---------- grade
 _g = np.array([min(255, max(0, ((i / 255 - .02) * 1.2)) ** .92 * 255) for i in range(256)], np.uint8)
 def mono(f): g = cv2.LUT(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), _g); return cv2.merge([g, g, g]).astype(np.float32)
@@ -169,7 +173,7 @@ def render_picture(scenes, burst_at, out, workers=None):
     bf = None if burst_at is None else round(burst_at * FPS); jobs = []; f0 = 0; d = out + ".parts"; os.makedirs(d, exist_ok=True)
     for ci, s in enumerate(scenes):
         f1 = round((s["start"] + s["dur"]) * FPS); jobs.append((s, ci, len(scenes), f0, f1, bf, os.path.join(d, f"{ci:02d}.mp4"))); f0 = f1
-    with multiprocessing.get_context("fork").Pool(workers or min(4, os.cpu_count() or 2)) as pool: info = pool.map(_scene, jobs, chunksize=1)
+    info = parallel(_scene, jobs, 1200, workers)
     with open(os.path.join(d, "l.txt"), "w") as fh: fh.write("".join(f"file '{os.path.abspath(j[6])}'\n" for j in jobs) + f"file '{os.path.abspath(jobs[-1][6])}.card.mp4'\n")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(d, "l.txt"), "-c", "copy", out], check=True); shutil.rmtree(d)
     return {"duration": (f0 + END_FRAMES) / FPS, "iris": f0 / FPS, "scenes": info}
