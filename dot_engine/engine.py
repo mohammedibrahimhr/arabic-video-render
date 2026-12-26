@@ -153,6 +153,7 @@ def plan(p, T, dur):
     return out
 
 # ---------- stage 2: clips
+def _inspect(a): cv2.setNumThreads(1); return inspect(*a)
 def fake_clip(path, sec, i, bad=False):
     q = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "720x1280", "-r", "24", "-i", "-", "-f", "lavfi", "-i", "anoisesrc=a=0.02", "-shortest", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", path], stdin=subprocess.PIPE)
     rng = np.random.default_rng(i); bg = cv2.GaussianBlur(cv2.resize(rng.integers(30, 150, (40, 24, 3), np.uint8), (900, 1460), interpolation=cv2.INTER_CUBIC), (0, 0), 3); n = int(sec * 24)
@@ -199,8 +200,10 @@ def stage_clips(j, store):
         for f in [ex.submit(one, x) for x in todo]:
             try: res.append(f.result())
             except Exception as e: errs.append(e)
-    for s, pl, a, q, f, cost, ref in res:
-        facts, sheet = inspect(store.get(f), pl["dur"]); sn = f"sheet-s{s['scene_id']:02d}-{a}.jpg"; cv2.imwrite(store.path(sn), sheet, [cv2.IMWRITE_JPEG_QUALITY, 82]); store.put(sn); old = R["scenes"].get(str(s["scene_id"]), {})
+    import multiprocessing
+    with multiprocessing.get_context("fork").Pool(min(4, os.cpu_count() or 2)) as pool: seen = pool.map(_inspect, [(store.get(x[4]), x[1]["dur"]) for x in res], chunksize=1)
+    for (s, pl, a, q, f, cost, ref), (facts, sheet) in zip(res, seen):
+        sn = f"sheet-s{s['scene_id']:02d}-{a}.jpg"; cv2.imwrite(store.path(sn), sheet, [cv2.IMWRITE_JPEG_QUALITY, 82]); store.put(sn); old = R["scenes"].get(str(s["scene_id"]), {})
         R["scenes"][str(s["scene_id"])] = {"scene_id": s["scene_id"], "attempt": a, "render_method": ROUTE, "asset_type": "video", "asset_url": store.url(f), "sha256": sha(store.path(f)), "file": f, "cost_usd": round(old.get("cost_usd", 0) + cost, 4), "source_or_generation_ref": ref, "prompt_en": q, "required_seconds": pl["dur"], "sheet_url": store.url(sn), "sheet_file": sn, **facts}
     R["visual_cost_usd"] = round(sum(x["cost_usd"] for x in R["scenes"].values()), 4); store.save("clips.json", R)
     if errs: raise errs[0] if isinstance(errs[0], Stop) else Stop("CLIP", f"{len(errs)} clip(s) failed: {type(errs[0]).__name__}")

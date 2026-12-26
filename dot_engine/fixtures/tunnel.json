@@ -116,7 +116,7 @@
   {
    "scene_id": 1,
    "first_cue": 1,
-   "last_cue": 3,
+   "last_cue": 4,
    "render_method": "dot_cinematic_motion",
    "prompt_en": "A calm open sea under a grey sky. The glowing orange ball drops from the sky into the water, sinks through the deep blue water to the sandy seabed, breaks through it, and passes down through layers of clay and rock until it reaches a giant steel tunnel boring machine working below.",
    "overlay": null,
@@ -128,7 +128,7 @@
   },
   {
    "scene_id": 2,
-   "first_cue": 4,
+   "first_cue": 5,
    "last_cue": 7,
    "render_method": "dot_cinematic_motion",
    "prompt_en": "[0-3s] Inside a small, rough, unsupported tunnel hand-dug through wet grey clay deep under the sea. Dark, dripping. The glowing orange ball hovers in the middle of the tunnel, lighting the walls. A thin crack opens in the clay ceiling and a sharp jet of water sprays out. [3-7s] The crack tears wider, chunks of clay break off and a violent torrent of muddy water bursts through the ceiling and floods the tunnel toward the camera. The camera retreats backwards fast, the orange ball flying just ahead of the wave. Empty tunnel, nobody there.",
