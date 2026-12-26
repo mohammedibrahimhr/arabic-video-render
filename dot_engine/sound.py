@@ -82,9 +82,6 @@ def ass(caps, labels, iris, dur, path):
         x = re.sub("[،؛:.…]+$", "", clean(c["text"])); size = (160 if c["key"] else 136); lim = 15 if c["key"] else 21; fs = int(size * min(1, lim / max(1, len(x))))
         ev.append(f"Dialogue: 0,{ts(c['at'])},{ts(max(c['until'], c['at'] + .2))},{'K' if c['key'] else 'S'},,0,0,0,,{{\\fs{fs}\\fad(60,0)\\fscx90\\fscy90\\t(0,110,\\fscx100\\fscy100)}}\u200f{x}")
     for l in labels: ev.append(f"Dialogue: 1,{ts(l['at'])},{ts(l['until'])},T,,0,0,0,,{{\\an5\\pos({l['x']:.0f},{l['y']:.0f})\\1c{l['colour']}\\fad(150,80)}}\u200f{clean(l['text'])}")
-    q = lambda x: iris + .55 + x / 1.1
-    for a, b, s, y, out, x in ((q(0), q(1.5), "S", 1010, 0, "كل حاجة حواليك"), (q(1.5), q(3.6), "S", 1010, 120, "فيها نقطة مستخبية"), (q(3.7), dur - .1, "K", 1010, 200, "تابعنا"), (q(4.62), dur - .1, "S", 1190, 200, "نوريهالك")):
-        ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},{s},,0,0,0,,{{\\an5\\pos(540,{y})\\fad(90,{out})}}\u200f{x}")
     open(path, "w").write(h + "\n".join(ev) + "\n")
 
 # ---------- sound bed: synthesised, so there is no music licence to manage

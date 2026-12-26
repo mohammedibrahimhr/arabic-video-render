@@ -1,7 +1,8 @@
 """The Hidden Dot look: dot tracking, black-and-white grade, colour burst, dot-fill cuts, overlays, end card."""
 import multiprocessing, os, shutil, subprocess
 import cv2, numpy as np
-from PIL import Image, ImageDraw, ImageFont
+import endcard
+from PIL import Image, ImageDraw
 W, H, FPS = 720, 1280, 24
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -128,8 +129,8 @@ def load(path, seconds):
     return F, use
 
 # ---------- whole picture: scenes render in parallel, then join without re-encoding
-def _writer(out):
-    return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-vf", "scale=1080:1920:flags=lanczos,unsharp=5:5:0.45",
+def _writer(out, native=False):
+    return subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920" if native else f"{W}x{H}", "-r", str(FPS), "-i", "-", "-vf", "null" if native else "scale=1080:1920:flags=lanczos,unsharp=5:5:0.45",
                              "-c:v", "libx264", "-crf", "14", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-threads", "2", out], stdin=subprocess.PIPE)
 def _put(q, o): q.stdin.write(cv2.cvtColor(np.clip(o, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB).tobytes())
 def _close(q):
@@ -154,23 +155,21 @@ def _scene(job):
             t = (i - (n - N) + 1) / N; g = fill(o, p, rr * (1450 / rr) ** (t ** 1.2)); w = min(1, t * 3); o = o * (1 - w) + g * w
         _put(q, o)
     if ci == count - 1:                                    # the last scene irises into the dot, which lands on the i of Hidden
-        L, lp = o, P[-1]; font = ImageFont.truetype(os.path.join(A, "Poppins_600SemiBold.ttf"), 72); txt = "The H\u0131dden Dot"; x0 = (W - font.getlength(txt)) / 2; ty = H / 2 - 130
-        tg = (x0 + font.getlength("The H") + font.getlength("\u0131") / 2, ty + font.getbbox("\u0131")[1] - 15); im = Image.new("L", (W, H)); ImageDraw.Draw(im).text((x0, ty), txt, font=font, fill=255)
-        tm = np.asarray(im, np.float32)[..., None] / 255; Z = np.zeros((H, W, 3), np.float32)
+        L, lp = o, P[-1]; C = endcard.build()
         for i in range(1, 15): r = lp[2] * .97 + 1300 * (1 - i / 14) ** 2.4; _put(q, L * (1 - ss(r - 3, r + 3, dist(lp)))[..., None])
-        for i in range(1, 13): t = ss(0, 1, i / 12); _put(q, fill(Z, (lp[0] + (tg[0] - lp[0]) * t, lp[1] + (tg[1] - lp[1]) * t), lp[2] * (1 - t) + 9 * t))
-        card = [fill(Z + 245 * tm * ss(0, 1, i / 9), tg, 9) for i in range(10)]
-        for i in range(END_FRAMES - 26): _put(q, card[min(9, i)])
+        c = _writer(seg + ".card.mp4", native=True)
+        for i in range(1, endcard.FRAMES + 1): c.stdin.write(endcard.frame(C, i, (lp[0] * 1.5, lp[1] * 1.5), lp[2] * 1.5).tobytes())
+        _close(c)
     _close(q)
     return {"start": f0 / FPS, "dur": n / FPS, "clip_seconds_used": round(used, 3), "dot_coverage": round(cover, 3), "dot_max_jump": round(float(np.hypot(*np.diff(P[:, :2], axis=0).T).max()), 1),
             "overlays": [{k: v for k, v in g.items() if k != "obj"} for g in ov]}
-END_FRAMES = 148
+END_FRAMES = 14 + endcard.FRAMES
 def render_picture(scenes, burst_at, out, workers=None):
     """scenes: [{path, start, dur, overlays:[{type, at, until, ...}]}]. burst_at: absolute seconds or None."""
     bf = None if burst_at is None else round(burst_at * FPS); jobs = []; f0 = 0; d = out + ".parts"; os.makedirs(d, exist_ok=True)
     for ci, s in enumerate(scenes):
         f1 = round((s["start"] + s["dur"]) * FPS); jobs.append((s, ci, len(scenes), f0, f1, bf, os.path.join(d, f"{ci:02d}.mp4"))); f0 = f1
     with multiprocessing.get_context("fork").Pool(workers or min(4, os.cpu_count() or 2)) as pool: info = pool.map(_scene, jobs, chunksize=1)
-    with open(os.path.join(d, "l.txt"), "w") as fh: fh.write("".join(f"file '{os.path.abspath(j[6])}'\n" for j in jobs))
+    with open(os.path.join(d, "l.txt"), "w") as fh: fh.write("".join(f"file '{os.path.abspath(j[6])}'\n" for j in jobs) + f"file '{os.path.abspath(jobs[-1][6])}.card.mp4'\n")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(d, "l.txt"), "-c", "copy", out], check=True); shutil.rmtree(d)
     return {"duration": (f0 + END_FRAMES) / FPS, "iris": f0 / FPS, "scenes": info}
