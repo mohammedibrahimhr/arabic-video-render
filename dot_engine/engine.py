@@ -62,10 +62,11 @@ class Fal:
     def status(s, r): return json.loads(s.poll(r["status_url"])).get("status")
     def result(s, r): return json.loads(s.poll(r["response_url"]))
     def download(s, u, p): open(p, "wb").write(s.http(u, h={"User-Agent": "Mozilla/5.0"}, t=300))
+def bought(store, name): f = f"ledger-{name}.json"; return f in store.names() and store.load(f)["state"] != "REJECTED"   # a refused request cost nothing and may be sent again
 def buy(store, fal, name, ep, body, cost, wait):
     """Submit once. A crash between 'about to submit' and 'submitted' needs a human, never an automatic second charge."""
     f = f"ledger-{name}.json"
-    if f in store.names():
+    if bought(store, name):
         L = store.load(f); need(L["state"] != "INTENT", "LEDGER", f"{name}: an earlier run stopped during submission; check the fal dashboard before continuing")
     else:
         L = {"name": name, "endpoint": ep, "cost_usd": round(cost, 4), "state": "INTENT", "at": int(time.time())}; store.save(f, L)
@@ -179,7 +180,7 @@ def stage_clips(j, store):
     price = 0.0
     if todo and mode == "live":
         cap = paid_ok(j, "clips"); fal = Fal(os.environ["FAL_API_KEY"].strip()); price, unit = fal.price(MUSE); need(unit == "seconds", "PRICE", "video price is no longer per second"); need(price <= V["quote"]["usd_per_second"] * 1.001, "PRICE", f"live price rose to ${price}/s since approval; ask again")
-        new = sum(pl["generate_seconds"] * price for s, pl, a, q in todo if f"ledger-s{s['scene_id']:02d}-{a}.json" not in store.names()); vis = round(spent(store) - (store.load("ledger-voice.json")["cost_usd"] if "ledger-voice.json" in store.names() else 0), 4)
+        new = sum(pl["generate_seconds"] * price for s, pl, a, q in todo if not bought(store, f"s{s['scene_id']:02d}-{a}")); vis = round(spent(store) - (store.load("ledger-voice.json")["cost_usd"] if "ledger-voice.json" in store.names() else 0), 4)
         need(vis + new <= cap + 1e-6, "BUDGET", f"would reach ${vis + new:.2f}, above the approved ${cap:.2f}"); need(spent(store) + new <= HARD_CAP + 1e-6, "BUDGET", "would pass the $5 ceiling")
     def one(x):
         s, pl, a, q = x; n = f"s{s['scene_id']:02d}-{a}"; f = n + ".mp4"
