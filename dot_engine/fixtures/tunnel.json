@@ -1,0 +1,207 @@
+{
+ "voiceover_ar": "لو خرمت قاع البحر، البحر كله هينزل عليك. طب إزاي بيحفروا تحته نفق للقطر؟ على عمق خمسين متر، الميّه بتضغط على كل متر مربع بوزن حوالي خمسة وتلاتين عربية. وأي فتحة في التربة الطرية، الميّه والطين يندفعوا منها. عشان كده بيحفروا بمكنة عملاقة، زي ماسورة مقفولة، وفي وشها راس بتلف وتاكل في الأرض. بس الغريب بقى، إن اللي بيمنع الميّه مش باب ولا سد. ده الطين نفسه! المكنة بتحبس الطين اللي حفرته ورا الراس، وتضغط عليه لحد ما يزق بنفس قوة الميّه والتربة. ضغط قصاد ضغط، فالميّه ما تلاقيش سكة تدخل. ووراها على طول بتتركب حلقات خرسانة، وبين كل قطعة والتانية كاوتش بيتعصر ويقفل. والنقطة المستخبية؟ إن الطين اللي بنحفره عشان نشيله، هو اللي شايل عننا البحر.",
+ "cues": [
+  {
+   "id": 1,
+   "text_ar": "لو خرمت قاع البحر،",
+   "fact_ids": []
+  },
+  {
+   "id": 2,
+   "text_ar": "البحر كله هينزل عليك.",
+   "fact_ids": []
+  },
+  {
+   "id": 3,
+   "text_ar": "طب إزاي بيحفروا تحته نفق للقطر؟",
+   "fact_ids": []
+  },
+  {
+   "id": 4,
+   "text_ar": "على عمق خمسين متر،",
+   "fact_ids": []
+  },
+  {
+   "id": 5,
+   "text_ar": "الميّه بتضغط على كل متر مربع بوزن حوالي خمسة وتلاتين عربية.",
+   "fact_ids": []
+  },
+  {
+   "id": 6,
+   "text_ar": "وأي فتحة في التربة الطرية،",
+   "fact_ids": []
+  },
+  {
+   "id": 7,
+   "text_ar": "الميّه والطين يندفعوا منها.",
+   "fact_ids": []
+  },
+  {
+   "id": 8,
+   "text_ar": "عشان كده بيحفروا بمكنة عملاقة،",
+   "fact_ids": []
+  },
+  {
+   "id": 9,
+   "text_ar": "زي ماسورة مقفولة،",
+   "fact_ids": []
+  },
+  {
+   "id": 10,
+   "text_ar": "وفي وشها راس بتلف وتاكل في الأرض.",
+   "fact_ids": []
+  },
+  {
+   "id": 11,
+   "text_ar": "بس الغريب بقى،",
+   "fact_ids": []
+  },
+  {
+   "id": 12,
+   "text_ar": "إن اللي بيمنع الميّه مش باب ولا سد.",
+   "fact_ids": []
+  },
+  {
+   "id": 13,
+   "text_ar": "ده الطين نفسه!",
+   "fact_ids": []
+  },
+  {
+   "id": 14,
+   "text_ar": "المكنة بتحبس الطين اللي حفرته ورا الراس،",
+   "fact_ids": []
+  },
+  {
+   "id": 15,
+   "text_ar": "وتضغط عليه لحد ما يزق بنفس قوة الميّه والتربة.",
+   "fact_ids": []
+  },
+  {
+   "id": 16,
+   "text_ar": "ضغط قصاد ضغط،",
+   "fact_ids": []
+  },
+  {
+   "id": 17,
+   "text_ar": "فالميّه ما تلاقيش سكة تدخل.",
+   "fact_ids": []
+  },
+  {
+   "id": 18,
+   "text_ar": "ووراها على طول بتتركب حلقات خرسانة،",
+   "fact_ids": []
+  },
+  {
+   "id": 19,
+   "text_ar": "وبين كل قطعة والتانية كاوتش بيتعصر ويقفل.",
+   "fact_ids": []
+  },
+  {
+   "id": 20,
+   "text_ar": "والنقطة المستخبية؟",
+   "fact_ids": []
+  },
+  {
+   "id": 21,
+   "text_ar": "إن الطين اللي بنحفره عشان نشيله،",
+   "fact_ids": []
+  },
+  {
+   "id": 22,
+   "text_ar": "هو اللي شايل عننا البحر.",
+   "fact_ids": []
+  }
+ ],
+ "scenes": [
+  {
+   "scene_id": 1,
+   "first_cue": 1,
+   "last_cue": 3,
+   "render_method": "dot_cinematic_motion",
+   "prompt_en": "A calm open sea under a grey sky. The glowing orange ball drops from the sky into the water, sinks through the deep blue water to the sandy seabed, breaks through it, and passes down through layers of clay and rock until it reaches a giant steel tunnel boring machine working below.",
+   "overlay": null,
+   "replay": {
+    "file": "dot_test/out/dot_raw.mp4",
+    "from": 0.333,
+    "take": 8.25
+   }
+  },
+  {
+   "scene_id": 2,
+   "first_cue": 4,
+   "last_cue": 7,
+   "render_method": "dot_cinematic_motion",
+   "prompt_en": "[0-3s] Inside a small, rough, unsupported tunnel hand-dug through wet grey clay deep under the sea. Dark, dripping. The glowing orange ball hovers in the middle of the tunnel, lighting the walls. A thin crack opens in the clay ceiling and a sharp jet of water sprays out. [3-7s] The crack tears wider, chunks of clay break off and a violent torrent of muddy water bursts through the ceiling and floods the tunnel toward the camera. The camera retreats backwards fast, the orange ball flying just ahead of the wave. Empty tunnel, nobody there.",
+   "overlay": null,
+   "replay": {
+    "file": "full/out/P.mp4"
+   }
+  },
+  {
+   "scene_id": 3,
+   "first_cue": 8,
+   "last_cue": 10,
+   "render_method": "dot_cinematic_motion",
+   "prompt_en": "Exact side view of a cross-section cut through solid wet grey clay deep under the sea. Embedded in the clay is the front half of a giant tunnel boring machine: one smooth, plain, perfectly straight steel cylinder lying horizontally, and at its right end a flat round steel cutterhead of exactly the same diameter as the cylinder, flush with it, like the end cap of a sealed pipe. The machine fits its hole perfectly like a piston: solid clay presses directly against the steel along the entire top edge, the entire bottom edge and the entire front face, with no gap, no cavity and no empty space anywhere. The cutterhead slowly rotates and scrapes the clay face, and the whole cylinder creeps steadily to the right. A thin band of dark blue sea water and the seabed line are visible at the very top of the frame. The glowing orange ball sinks down through the solid clay from the top of the frame and stops in the clay just in front of the rotating cutterhead. Slow camera push in.",
+   "overlay": null,
+   "replay": {
+    "file": "full/out/C2.mp4"
+   }
+  },
+  {
+   "scene_id": 4,
+   "first_cue": 11,
+   "last_cue": 13,
+   "render_method": "dot_cinematic_motion",
+   "prompt_en": "Extreme close side cutaway of the front of a tunnel boring machine buried in clay. From right to left: solid undisturbed grey clay, then a thick vertical rotating steel cutterhead with openings, then a narrow sealed steel chamber packed completely full of dense wet churned clay, then a very thick vertical steel wall, then a dry, clean, brightly lit machine room with pipes and warm yellow lamps. [0-4s] Clay squeezes through the openings of the turning cutterhead and fills the chamber until it is completely packed, not one drop of water on the dry side. The glowing orange ball passes through an opening with the clay. [4-9s] The packed clay is compressed tighter, slowly pulsing with pressure against the steel. The ball stops exactly in the center of the packed clay chamber and glows brighter. The camera pushes in slowly and settles with the ball in the center of the frame, the dry lit room still visible on the left.",
+   "overlay": null,
+   "replay": {
+    "file": "full/out/D.mp4",
+    "take": 5.9
+   }
+  },
+  {
+   "scene_id": 5,
+   "first_cue": 14,
+   "last_cue": 17,
+   "render_method": "dot_cinematic_motion",
+   "prompt_en": "Locked-off static camera, absolutely no camera movement. A clean, simple, easy to understand side cutaway of the front of a tunnel boring machine, like a museum cross-section model at full scale, filling the frame. From right to left: on the right third, solid undisturbed grey-brown clay ground. Next to it a thick vertical steel cutterhead wall with three wide openings. Next to that, in the exact center of the frame, a tall closed steel chamber which starts EMPTY and clean. On its left a very thick solid vertical steel wall. On the left third, a dry, clean, brightly lit machine room with warm yellow lamps. [0-4s] The cutterhead turns, and thick wet clay is squeezed from the ground on the right through the openings into the empty center chamber, piling up from the bottom and rising steadily. [4-6s] The clay rises to the very top until the chamber is completely packed full with no empty space. [6-9s] Everything stops moving. The packed clay is pressed tight and holds perfectly still like a solid plug, and the machine room on the left stays completely dry. The glowing orange ball enters with the first clay through the middle opening, floats in the center of the chamber, and finally stays still in the exact middle of the packed clay, half embedded, glowing brightly.",
+   "overlay": {
+    "type": "opposing_forces",
+    "cue": 16,
+    "left_label_ar": "ضغط الطين",
+    "right_label_ar": "ضغط الميّه"
+   },
+   "replay": {
+    "file": "full/out/D2.mp4"
+   }
+  },
+  {
+   "scene_id": 6,
+   "first_cue": 18,
+   "last_cue": 19,
+   "render_method": "dot_cinematic_motion",
+   "prompt_en": "Inside one single huge round railway tunnel, camera at the center of the tunnel looking straight down its axis, perfectly symmetrical. The whole tunnel wall is made of big curved pale concrete segments forming neat rings, clean and dry, with warm lamps receding into the distance. The nearest ring is complete except for one rectangular gap at the top. A hydraulic steel arm from below lifts the last curved concrete segment straight up and presses it into the gap. It slides in and closes flush, the thin black rubber strips around it squeeze flat, and the ring is now one perfect complete circle. Then the glowing orange ball flies smoothly around the full circle of the finished joint once and returns to the center of the frame.",
+   "overlay": null,
+   "replay": {
+    "file": "full/out/E2.mp4",
+    "from": 0.083
+   }
+  },
+  {
+   "scene_id": 7,
+   "first_cue": 20,
+   "last_cue": 22,
+   "render_method": "dot_cinematic_motion",
+   "prompt_en": "Inside a finished, dry, clean round concrete railway tunnel with two steel rails and rows of warm lamps, looking straight along it. The glowing orange ball floats in the center, far ahead in the dark. Behind it a modern sleek white and teal electric high-speed train approaches quickly with bright white headlights. The train rushes past the camera on the left side with a strong blur of lit windows, passengers silhouettes barely visible, while the orange ball flies to the center of the frame, stops very close to the camera and stays perfectly still.",
+   "overlay": null,
+   "replay": {
+    "file": "full/out/F.mp4"
+   }
+  }
+ ],
+ "reveal_phrase_ar": "ده الطين نفسه!",
+ "emphasis_phrases_ar": [
+  "والنقطة المستخبية؟"
+ ]
+}

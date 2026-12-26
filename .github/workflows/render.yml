@@ -1,85 +1,45 @@
+# The Hidden Dot cloud engine. Lives only on branch v4.6-dot-engine; the file on main is the older V2 renderer and is unchanged.
 name: render
-run-name: render-${{ inputs.job_id }}
-
+run-name: dot-${{ inputs.job_id }}
 on:
   workflow_dispatch:
     inputs:
-      job_id:
-        description: Unique job id
-        required: true
-      resume_url:
-        description: n8n Wait-node callback URL
-        required: true
-      payload:
-        description: JSON render input
-        required: true
-      voice_mode:
-        description: azure (default), edge (Microsoft voice via Edge, preview only) or placeholder (robot voice, preview only)
-        required: false
-        default: azure
-
+      job_id: { description: Unique job id, required: true }
+      resume_url: { description: n8n Wait callback URL or none, required: true }
+      payload: { description: JSON job (contract dot-engine/1), required: true }
 permissions:
-  contents: write   # needed to create the release that hosts the video
-
+  contents: write
+concurrency:
+  group: dot-${{ inputs.job_id }}      # two runs of one job never overlap
+  cancel-in-progress: false
 jobs:
-  render:
+  engine:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
     env:
-      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
-      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
       FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      DOT_ENGINE_LIVE: ${{ vars.DOT_ENGINE_LIVE }}   # paid generation stays off until the owner sets this to true
       GH_TOKEN: ${{ github.token }}
-      RESUME_URL: ${{ inputs.resume_url }}
-      JOB_ID: ${{ inputs.job_id }}
-      VOICE_MODE: ${{ inputs.voice_mode }}
+      HF_HOME: ${{ github.workspace }}/.hf
+      DOT_REPLAY: ${{ github.workspace }}/.replay
     steps:
-      - name: Mask callback URL
-        run: echo "::add-mask::$RESUME_URL"
-
       - uses: actions/checkout@v4
+      - name: Plan
+        id: plan
+        run: python3 -c "import json,os; j=json.loads(json.load(open(os.environ['GITHUB_EVENT_PATH']))['inputs']['payload']); print('mode='+str(j.get('mode'))[:10]+'\nstage='+str(j.get('stage'))[:10])" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - uses: actions/setup-node@v4
-        with: { node-version: "20" }
-
+        with: { python-version: "3.11", cache: pip, cache-dependency-path: dot_engine/requirements*.txt }
+      - uses: actions/cache@v4
+        if: steps.plan.outputs.stage == 'voice' && steps.plan.outputs.mode != 'dry_run'
+        with: { path: .hf, key: whisper-large-v3-turbo-1 }
       - name: Install
         run: |
-          pip install -r requirements.txt
-          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          pip install open_clip_torch pillow edge-tts
-          npm install --no-audit --no-fund
-          sudo apt-get update -y && sudo apt-get install -y ffmpeg espeak-ng
-
-      - name: Render
-        id: render
-        env:
-          PAYLOAD: ${{ inputs.payload }}
-        run: |
-          printf '%s' "$PAYLOAD" > payload.json
-          python render.py payload.json
-
-      - name: Publish video as release asset
-        id: publish
-        run: |
-          TAG="video-${JOB_ID}"
-          gh release create "$TAG" out/video.mp4 out/report.json $(ls out/ai_clips/*.mp4 2>/dev/null) --title "$TAG" --notes "auto-render" --repo "$GITHUB_REPOSITORY"
-          echo "url=https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/video.mp4" >> "$GITHUB_OUTPUT"
-
-      - name: Callback to n8n
-        if: always()
-        env:
-          RENDER_OUTCOME: ${{ steps.publish.outcome }}
-          VIDEO_URL: ${{ steps.publish.outputs.url }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          if [ "$RENDER_OUTCOME" = "success" ]; then
-            BODY=$(jq -n --arg u "$VIDEO_URL" --arg r "$RUN_URL" '{status:"success",video_url:$u,run_url:$r}')
-          else
-            BODY=$(jq -n --arg r "$RUN_URL" '{status:"failed",error:"render or publish step failed - see run log",run_url:$r}')
-          fi
-          if [ "$RESUME_URL" = "none" ]; then echo "preview run, no callback"; exit 0; fi
-          curl -sS -X POST -H "Content-Type: application/json" -d "$BODY" "$RESUME_URL"
+          pip install -q -r dot_engine/requirements.txt
+          if [ "${{ steps.plan.outputs.stage }}" = voice ] && [ "${{ steps.plan.outputs.mode }}" != dry_run ]; then pip install -q -r dot_engine/requirements-voice.txt; fi
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg; fi
+      - name: Fetch already-paid media
+        if: steps.plan.outputs.mode == 'replay'
+        run: git clone -q --depth 1 -b paper-test "https://github.com/$GITHUB_REPOSITORY" .replay
+      - name: Engine
+        run: python dot_engine/engine.py

@@ -4,3 +4,7 @@ props.json
 payload.json
 public/audio
 public/img
+__pycache__/
+work/
+.hf/
+.replay/
