@@ -98,7 +98,7 @@ def burst(f, p, j):
 
 # ---------- overlays, anchored to where the dot really is
 def forces_geometry(p):
-    m = float(np.clip(p[0] + 153, 330, 560)); y = float(np.clip(p[1], 560, 740)); return m, y
+    m = float(np.clip(p[0] + 153, 330, 560)); y = float(np.clip(p[1], 500, 630)); return m, y
 def _arrow(x0, x1, y):
     S = 3; im = Image.new("L", (W * S, H * S), 0); k = 1 if x1 > x0 else -1; h, t = 46, 21
     ImageDraw.Draw(im).polygon([(a * S, b * S) for a, b in [(x0, y - t), (x1 - k * 52, y - t), (x1 - k * 52, y - h), (x1, y), (x1 - k * 52, y + h), (x1 - k * 52, y + t), (x0, y + t)]], fill=255)

@@ -96,6 +96,10 @@ def captions_keep_every_word_and_read_naturally():
 @test
 def wrong_recording_is_refused():
     T = sound.align(P["cues"], [[i, i + .5, "سمك"] for i in range(30)], 30); assert not T["words"]
+@test
+def arrows_never_touch_the_captions():
+    for y in range(0, 1280, 40):
+        m, c = look.forces_geometry((300, y, 20)); assert (c + 190 + 46) * 1.5 < 1300 and (c - 275) * 1.5 > 290, (y, c)
 if __name__ == "__main__":
     for f in NAMES:
         try: f(); print("PASS", f.__name__)
