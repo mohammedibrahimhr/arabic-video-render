@@ -111,5 +111,6 @@ def mix(video, voice, music, assfile, scenes, iris, D, v0, out):
     if am: fc += f"{am}amix={i - 4}:normalize=0:duration=longest,volume=0.42,apad,atrim=0:{D}[nat];[2:a]volume=0.55[mu];[nat][mu]amix=2:normalize=0[bed];"
     else: fc += "[2:a]volume=0.55[bed];"
     fc += f"[3:a]aresample=48000,atempo=1.1,adelay={int((iris + .55) * 1000)}:all=1[w2];[1:a]aresample=48000,adelay={int(v0 * 1000)}:all=1[w1];[w1][w2]amix=2:normalize=0:duration=longest,highpass=f=70,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=2,apad,atrim=0:{D},asplit[v1][v2];"
-    fc += "[bed][v2]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=350[duck];[duck][v1]amix=2:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000,aformat=channel_layouts=stereo[ao];" + f"[0:v]ass={assfile}:fontsdir={A}[vo]"
+    fc += "[bed][v2]sidechaincompress=threshold=0.03:ratio=5:attack=20:release=350[duck];[duck][v1]amix=2:normalize=0,loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000,aformat=channel_layouts=stereo[ao];" + f"[{i}:v]format=rgba[wm];[0:v][wm]overlay=(W-w)/2:205:enable='lt(t,{iris:.3f})'[wv];[wv]ass={assfile}:fontsdir={A}[vo]"
+    inp += ["-i", os.path.join(A, "watermark.png")]                       # quiet white name, gone before the closing card
     subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", fc, "-map", "[vo]", "-map", "[ao]", "-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-t", f"{D:.3f}", out], check=True)
