@@ -1,0 +1,28 @@
+{
+"pricing": {
+"prices": [
+{
+"endpoint_id": "meta/muse-video-2/text-to-video",
+"unit_price": 0.04,
+"unit": "seconds",
+"currency": "USD"
+},
+{
+"endpoint_id": "heygen/heygen-video/text-to-video",
+"unit_price": 0.02,
+"unit": "seconds",
+"currency": "USD"
+},
+{
+"endpoint_id": "google/gemini-3.8-flash-tts",
+"unit_price": 1,
+"unit": "units",
+"currency": "USD"
+}
+],
+"next_cursor": null,
+"has_more": false
+},
+"usage": "403 {\"error\":{\"type\":\"authorization_error\",\"message\":\"This API key is not permitted to perform this action.\"}}\n",
+"Iapetus": "ok"
+}
