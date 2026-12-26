@@ -4,7 +4,7 @@ on:
     branches: [paper-test]
     paths: [full/RUN_ALIGN]
 permissions: { contents: write }
-concurrency: full
+concurrency: full-align
 jobs:
   go:
     if: github.run_attempt == 1
@@ -12,7 +12,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q faster-whisper "av<15"
+      - run: sudo apt-get install -y -q ffmpeg >/dev/null
+      - run: pip install -q faster-whisper
       - name: Voice
         run: python3 -u full/align.py
       - name: Save on this branch
@@ -20,4 +21,4 @@ jobs:
         run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add -f full/out && git commit -m "Word timings" && git push
+          git add -f full/out && git commit -m "Word timings" && git pull -q --rebase && git push
