@@ -1,0 +1,50 @@
+[
+ {
+  "model": "heygen",
+  "shot": "1_hook",
+  "seconds": 5,
+  "request_id": "01a2b1a4-aa77-7031-845b-ecf2c27aaec6",
+  "file": "heygen_1_hook.mp4",
+  "wait_s": 44
+ },
+ {
+  "model": "heygen",
+  "shot": "2_machine",
+  "seconds": 5,
+  "request_id": "01a2b1a4-ab4e-7fd3-922c-4801ebd4e327",
+  "file": "heygen_2_machine.mp4",
+  "wait_s": 45
+ },
+ {
+  "model": "heygen",
+  "shot": "3_wall",
+  "seconds": 5,
+  "request_id": "01a2b1a4-ac28-7903-bddc-d1406564f204",
+  "file": "heygen_3_wall.mp4",
+  "wait_s": 30
+ },
+ {
+  "model": "muse",
+  "shot": "1_hook",
+  "seconds": 4,
+  "request_id": "01a2b1a4-ace5-7c13-929f-17ee0cf9e8ad",
+  "file": "muse_1_hook.mp4",
+  "wait_s": 31
+ },
+ {
+  "model": "muse",
+  "shot": "2_machine",
+  "seconds": 4,
+  "request_id": "01a2b1a4-adbb-7430-b366-6ccc7e401bf3",
+  "file": "muse_2_machine.mp4",
+  "wait_s": 32
+ },
+ {
+  "model": "muse",
+  "shot": "3_wall",
+  "seconds": 4,
+  "request_id": "01a2b1a4-ae9e-7fa1-b8ef-9fc53e6539b8",
+  "file": "muse_3_wall.mp4",
+  "wait_s": 33
+ }
+]
