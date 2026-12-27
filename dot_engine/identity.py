@@ -10,7 +10,7 @@ def parts():
          "dot_cuts_and_closing": fix(look.N, look.END_FRAMES) + src(look._scene, look.render_picture),
          "black_white_then_colour": src(look.mono, look.rich, look._mask, look.bw, look.burst),
          "sound_of_the_cuts": src(sound.bed, sound.mix), "caption_style": src(sound.ass),
-         "narrator": fix(engine.VOICE_STYLE, engine.SPEED), "picture_style": fix(engine.STYLE, engine.LEAD, engine.ASIDE, engine.END), "closing_card": src(endcard)}
+         "narrator": fix(engine.VOICE_STYLE, engine.SPEED), "picture_style": fix(engine.STYLE, engine.LEAD, engine.ASIDE, engine.MANY, engine.END), "closing_card": src(endcard)}
     a = os.path.join(HERE, "assets"); h = hashlib.sha256()
     for f in sorted(os.listdir(a)): h.update(f.encode()); h.update(open(os.path.join(a, f), "rb").read())
     d["logo_fonts_and_closing_voice"] = h.hexdigest(); return {k: hashlib.sha256(v.encode()).hexdigest()[:16] for k, v in d.items()}

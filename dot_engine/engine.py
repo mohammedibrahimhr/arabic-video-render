@@ -13,10 +13,12 @@ LEAD = "The glowing orange ball leads this shot and everything follows it: {does
 SEEN = "clearly visible from the very first frame to the last frame, never hidden, never leaving the picture, moving slowly without a long light trail"
 WAITS = "clean and round whenever it is in the picture, without a long light trail"
 ASIDE = "The main action fills the middle of the frame and is seen clearly, with nothing in front of it. Until its moment the glowing orange ball waits small at the edge of the picture or just outside it, never in the middle and never crossing the action. Then comes its moment: {does}. Because of the ball, this happens: {causes}. The ball is in plain view in the last moment of the shot."
+SPLITS = "it is one ball at the start and one ball at the end, and in between it is many small round dots of the same orange"
+MANY = "The shot begins with the one glowing orange ball. It splits into thousands of tiny, crisp, evenly spaced glowing dots of the same orange, which settle exactly on the surface or path they explain and make its hidden shape visible: {does}. Because of the dots, this becomes clear: {causes}. Then all the dots fly back together into the same single glowing orange ball, which floats in plain view in the last moment of the shot."
 def shot(s, q):
-    """The full request for one clip. In a 'lead' scene the dot guides the action; in an 'aside' scene it gives the action the frame, then enters."""
-    d = s["dot"]; a = d.get("presence", "lead") == "aside"; t = (ASIDE if a else LEAD).format(does=d["does_en"].strip(" ."), causes=d["causes_en"].strip(" ."))
-    return f"{STYLE.replace(SEEN, WAITS) if a else STYLE} {q} {t} {END}"
+    """The full request for one clip. lead: the dot guides the action. aside: it gives the action the frame, then enters. many: it splits into thousands of dots that show something hidden, then becomes one again."""
+    d = s["dot"]; r = d.get("presence", "lead"); t = {"lead": LEAD, "aside": ASIDE, "many": MANY}[r].format(does=d["does_en"].strip(" ."), causes=d["causes_en"].strip(" ."))
+    return f"{STYLE.replace(SEEN, {"lead": SEEN, "aside": WAITS, "many": SPLITS}[r])} {q} {t} {END}"
 END = "Realistic scale, realistic materials, natural physics. No text, no letters, no labels, no logos, no speech, no music, only natural ambient sound."
 VOICE_STYLE = ("Native Cairene Egyptian Arabic, natural colloquial pronunciation, warm confident male documentary narrator telling a gripping secret. Energetic pace, strong punchy opening line, "
                "short suspense pause before the surprise, calm satisfying last line. Read the exact script with no added words.")
@@ -105,8 +107,9 @@ def check_job(j):
         need(s.get("scene_id") == i + 1 and s.get("first_cue") == n and isinstance(s.get("last_cue"), int) and s["last_cue"] >= n and s["last_cue"] <= len(C), "CONTRACT", "scene cue gap or overlap"); n = s["last_cue"] + 1
         need(s.get("render_method") == ROUTE, "ROUTE", f"scene {i + 1} uses {s.get('render_method')}, which this engine does not produce"); q = s.get("prompt_en"); need(isinstance(q, str) and 60 <= len(q) <= 2500 and "orange ball" in q.lower() and q not in seen, "CONTRACT", f"scene {i + 1} prompt invalid, repeated or without the orange ball"); seen.add(q)
         g = s.get("dot"); need(isinstance(g, dict) and all(isinstance(g.get(k), str) and 8 <= len(g[k].strip()) <= 260 for k in ("does_en", "causes_en")), "IDENTITY", f"scene {i + 1} does not say what the orange dot does and what it causes; the dot must drive every scene")
-        need(g.get("presence", "lead") in ("lead", "aside"), "IDENTITY", f"scene {i + 1}: the dot either leads or waits aside"); need(g.get("presence") != "aside" or 0 < i < len(S) - 1, "IDENTITY", "the dot leads the first and the last scene")
+        need(g.get("presence", "lead") in ("lead", "aside", "many"), "IDENTITY", f"scene {i + 1}: the dot leads, waits aside or becomes many"); need(g.get("presence", "lead") == "lead" or 0 < i < len(S) - 1, "IDENTITY", "the dot leads the first and the last scene")
         o = s.get("overlay"); need(o is None or (o.get("type") == "opposing_forces" and all(isinstance(o.get(k), str) and 1 <= len(o[k]) <= 14 for k in ("left_label_ar", "right_label_ar")) and s["first_cue"] <= o.get("cue", 0) <= s["last_cue"]), "CONTRACT", f"scene {i + 1} overlay invalid")
+    need(sum(s["dot"].get("presence") == "many" for s in S) <= 2, "IDENTITY", "the dot may become many in two scenes at most")
     need(n == len(C) + 1, "CONTRACT", "scenes do not cover the script")
     r = p.get("reveal_phrase_ar"); hit = [c["id"] for c in C if isinstance(r, str) and sound.find_phrase(c["text_ar"].split(), r)]; need(len(hit) == 1, "CONTRACT", "reveal phrase must appear in exactly one cue")
     need(.2 <= hit[0] / len(C) <= .85, "CONTRACT", "reveal is too early or too late"); need(all(s["dot"].get("presence") != "aside" for s in S if s["first_cue"] <= hit[0] <= s["last_cue"]), "IDENTITY", "the dot leads the reveal scene"); return hit[0]
@@ -215,7 +218,7 @@ def stage_clips(j, store):
     work = [(store.get(x[4]), x[1]["dur"]) for x in res]
     seen = look.parallel(_inspect, work, 600) if inspect is INSPECT and len(work) > 1 else [_inspect(x) for x in work]
     for (s, pl, a, q, f, cost, ref), (facts, sheet) in zip(res, seen):
-        if s["dot"].get("presence") == "aside" and facts.get("dot_coverage", 0) >= .12: facts["issues"] = [m for m in facts["issues"] if m != LOST]      # waiting aside is direction, not a fault
+        if s["dot"].get("presence", "lead") != "lead" and facts.get("dot_coverage", 0) >= .12: facts["issues"] = [m for m in facts["issues"] if m != LOST]      # waiting aside or splitting is direction, not a fault
         sn = f"sheet-s{s['scene_id']:02d}-{a}.jpg"; cv2.imwrite(store.path(sn), sheet, [cv2.IMWRITE_JPEG_QUALITY, 82]); store.put(sn); old = R["scenes"].get(str(s["scene_id"]), {})
         R["scenes"][str(s["scene_id"])] = {"scene_id": s["scene_id"], "attempt": a, "render_method": ROUTE, "asset_type": "video", "asset_url": store.url(f), "sha256": sha(store.path(f)), "file": f, "cost_usd": round(old.get("cost_usd", 0) + cost, 4), "source_or_generation_ref": ref, "prompt_en": q, "required_seconds": pl["dur"], "sheet_url": store.url(sn), "sheet_file": sn, **facts}
     R["visual_cost_usd"] = round(sum(x["cost_usd"] for x in R["scenes"].values()), 4); store.save("clips.json", R)
@@ -234,7 +237,7 @@ def stage_render(j, store):
     rc = next(c for c in p["cues"] if sound.find_phrase(c["text_ar"].split(), p["reveal_phrase_ar"])); k = sound.find_phrase(rc["text_ar"].split(), p["reveal_phrase_ar"])[0]; burst = cw[rc["id"]][k]["at"] + V0 + .2
     for s, pl in zip(p["scenes"], V["scenes"]):
         f = R["scenes"][str(s["scene_id"])]["file"]; need(sha(store.get(f)) == R["scenes"][str(s["scene_id"])]["sha256"], "IDENTITY", f"clip {f} changed"); o = s.get("overlay"); end = pl["start"] + pl["dur"]
-        S.append({"path": store.path(f), "start": pl["start"], "dur": pl["dur"], "overlays": [{"type": "opposing_forces", "at": min(end - 1.2, max(pl["start"] + .5, first[o["cue"]] + V0)), "until": end, "l": o["left_label_ar"], "r": o["right_label_ar"]}] if o else []})
+        S.append({"many": s["dot"].get("presence") == "many", "path": store.path(f), "start": pl["start"], "dur": pl["dur"], "overlays": [{"type": "opposing_forces", "at": min(end - 1.2, max(pl["start"] + .5, first[o["cue"]] + V0)), "until": end, "l": o["left_label_ar"], "r": o["right_label_ar"]}] if o else []})
     t0 = time.time(); pic = look.render_picture(S, burst, store.path("picture.mp4")); D = pic["duration"]; ident = identity.check_picture(store.path("picture.mp4"), pic["scenes"], burst, pic["iris"]); need(ident["passed"], "IDENTITY", "; ".join(ident["issues"])); labels = []
     for x in pic["scenes"]:
         for g in x["overlays"]: m, y = g["geo"]; z = (y - 275) * 1.5; labels += [{"at": g["at"] + .3, "until": g["until"] - .1, "text": g["l"], "x": max(200, (m - 200) * 1.5), "y": z, "colour": "&H1A94FF&"}, {"at": g["at"] + .3, "until": g["until"] - .1, "text": g["r"], "x": min(880, (m + 87) * 1.5), "y": z, "colour": "&HFFB84A&"}]
@@ -249,7 +252,7 @@ def final_qa(path, D, caps, p, pic, V):
     I = [m for bad, m in (((v["width"], v["height"]) != (1080, 1920), "wrong frame size"), (abs(dur - D) > .12, "length differs from the timeline"), (not aud, "no sound"), (not -16.5 <= lu <= -12.5, f"loudness {lu}"), (pk > -.3, f"peak {pk}"), ("black_start" in e, "black frames inside the story"), ("freeze_start" in e, "frozen picture"), (not same, "captions differ from the script"), (any(c["until"] - c["at"] < .12 for c in caps), "a caption flashes too fast"), (dur > 95, "too long")) if bad]
     c = cv2.VideoCapture(path); T = []
     for t in np.linspace(.6, D - .6, 12): c.set(cv2.CAP_PROP_POS_MSEC, t * 1000); ok, f = c.read(); T.append(cv2.resize(f, (252, 448), interpolation=cv2.INTER_AREA) if ok else np.zeros((448, 252, 3), np.uint8))
-    cv2.imwrite(os.path.join(os.path.dirname(path), "final-sheet.jpg"), np.vstack([np.hstack(T[:6]), np.hstack(T[6:])]), [cv2.IMWRITE_JPEG_QUALITY, 85]); return {"passed": not I, "issues": I, "warnings": [f"dot weak in scene {i + 1}" for i, s in enumerate(pic["scenes"]) if s["dot_coverage"] < .6 and p["scenes"][i]["dot"].get("presence") != "aside"], "loudness_lufs": lu, "peak_dbfs": pk, "captions": len(caps), "scenes": pic["scenes"]}
+    cv2.imwrite(os.path.join(os.path.dirname(path), "final-sheet.jpg"), np.vstack([np.hstack(T[:6]), np.hstack(T[6:])]), [cv2.IMWRITE_JPEG_QUALITY, 85]); return {"passed": not I, "issues": I, "warnings": [f"dot weak in scene {i + 1}" for i, s in enumerate(pic["scenes"]) if s["dot_coverage"] < .6 and p["scenes"][i]["dot"].get("presence", "lead") == "lead"], "loudness_lufs": lu, "peak_dbfs": pk, "captions": len(caps), "scenes": pic["scenes"]}
 
 STAGES = {"voice": stage_voice, "clips": stage_clips, "render": stage_render}
 def run(job, store):

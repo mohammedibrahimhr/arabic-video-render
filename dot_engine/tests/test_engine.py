@@ -116,6 +116,14 @@ def the_dot_may_wait_aside_but_leads_the_key_scenes():
     f = P["scenes"][5]; q = e.shot(f, f["prompt_en"]); assert "waits small at the edge" in q and "never leaving the picture" not in q and e.WAITS in q; g = P["scenes"][1]; assert e.SEEN in e.shot(g, g["prompt_en"]) and "leads this shot" in e.shot(g, g["prompt_en"])
     for i in (0, 3, 6): j = job("voice"); j["package"]["scenes"][i]["dot"]["presence"] = "aside"; bad(e.run(j, fresh()), "IDENTITY")
     s, _ = voiced(); live(); e.inspect = lambda p, d: ({"issues": [e.LOST], "dot_coverage": .24}, np.zeros((8, 8, 3), np.uint8)); r = e.run(job("clips", "live", authorization=AUTH(3)), s)["result"]["scenes"]; assert not r[5]["issues"] and r[1]["issues"] == [e.LOST]
+@test
+def the_dot_may_become_many_and_keeps_its_colour():
+    import cv2; f = copy.deepcopy(P["scenes"][4]); f["dot"]["presence"] = "many"; q = e.shot(f, f["prompt_en"]); assert "splits into thousands" in q and e.SEEN not in q and "last moment" in q
+    j = job("voice"); j["package"]["scenes"][3]["dot"]["presence"] = "many"; assert e.run(j, fresh())["status"] == "success"                # it may even be the reveal
+    for i in (0, 6): j = job("voice"); j["package"]["scenes"][i]["dot"]["presence"] = "many"; bad(e.run(j, fresh()), "IDENTITY")
+    j = job("voice"); [j["package"]["scenes"][i]["dot"].update(presence="many") for i in (1, 2, 3)]; bad(e.run(j, fresh()), "IDENTITY")
+    im = np.full((1280, 720, 3), (120, 155, 205), np.uint8); cv2.circle(im, (600, 200), 5, (26, 148, 255), -1); p = np.array([200., 900., 20., 0.]); a = look.bw(im, p, True); b = look.bw(im, p)      # skin tone behind one far dot
+    assert np.ptp(a[200, 600]) > 150 and np.ptp(a[300, 400]) < 6 and np.ptp(b[200, 600]) < 6
 if __name__ == "__main__":
     for f in NAMES:
         try: f(); print("PASS", f.__name__)

@@ -1,5 +1,5 @@
 {
- "version": "hidden-dot/2",
+ "version": "hidden-dot/3",
  "history": [
   {
    "version": "hidden-dot/1",
@@ -8,16 +8,20 @@
   {
    "version": "hidden-dot/2",
    "note": "27 Dec 2026: the published tunnel film is the reference, unchanged. The dot is never drawn on top of a clip. It may wait aside or outside the frame while an important action plays, then enter at its moment."
+  },
+  {
+   "version": "hidden-dot/3",
+   "note": "27 Dec 2026: owner asked that in short scenes the dot may become many dots that explain the scene, then one again. Everything else as in hidden-dot/2."
   }
  ],
  "parts": {
   "dot_colour_and_size": "1ba28303017406c5",
-  "dot_cuts_and_closing": "2989f47f2b1ab00a",
-  "black_white_then_colour": "849317bddc9cefd9",
+  "dot_cuts_and_closing": "2842aff8a680d81b",
+  "black_white_then_colour": "c499f3a696ee37de",
   "sound_of_the_cuts": "60136410b055c575",
   "caption_style": "f11481bae889c34e",
   "narrator": "9919068e4a305e7d",
-  "picture_style": "cd7da93bf60b41ea",
+  "picture_style": "04eea1be9fccb7b3",
   "closing_card": "bb14088078794459",
   "logo_fonts_and_closing_voice": "ab4853f7722c661a"
  }

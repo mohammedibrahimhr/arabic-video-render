@@ -76,24 +76,27 @@ def rich(f):
     l[..., 1] = l[..., 1] * 1.45 + 2.5 * w; l[..., 2] = l[..., 2] * 1.45 + 9 * w; l[..., 0] = np.clip(L * 1.14 + 1.5, 0, 100)
     return np.clip(cv2.cvtColor(l, cv2.COLOR_LAB2BGR), 0, 1) * 255
 def fill(im, p, r): a = (1 - ss(r - 3, r + 3, dist(p)))[..., None]; return im * (1 - a) + OR * a
-def _mask(f, p):
+def _mask(f, p, many=False):
+    if many:                                               # thousands of dots: every pure brand-orange point keeps its colour, skin and lamps do not
+        h = cv2.cvtColor(f, cv2.COLOR_BGR2HSV).astype(np.float32); m = ss(2, 6, h[..., 0]) * (1 - ss(20, 25, h[..., 0])) * ss(168, 210, h[..., 1]) * ss(90, 160, h[..., 2])
+        return np.maximum(cv2.GaussianBlur(m, (0, 0), 1)[..., None], _mask(f, p) * p[3])
     h = cv2.cvtColor(f, cv2.COLOR_BGR2HSV).astype(np.float32); d = dist(p)
     m = ss(1, 5, h[..., 0]) * (1 - ss(28, 36, h[..., 0])) * ss(80, 150, h[..., 1]) * ss(50, 120, h[..., 2])
     m *= 1 - ss(p[2] * 3 + 50, p[2] * 4 + 130, d); m = np.maximum(m, (1 - ss(p[2] * .8, p[2] * 1.05, d)) * p[3])
     return cv2.GaussianBlur(m, (0, 0), 2)[..., None]
-def bw(f, p):
+def bw(f, p, many=False):
     """Black and white everywhere except the dot and its glow. A blown-out white dot is tinted back to brand orange."""
-    m = _mask(f, p); o = mono(f) * (1 - m) + f.astype(np.float32) * m
+    m = _mask(f, p, many); o = mono(f) * (1 - m) + f.astype(np.float32) * m
     x, y, r = int(np.clip(p[0], 2, W - 3)), int(np.clip(p[1], 2, H - 3)), max(3, int(p[2] * .5))
     core = f[max(0, y - r):y + r, max(0, x - r):x + r]
     if p[3] > .3 and core.size and cv2.cvtColor(core, cv2.COLOR_BGR2HSV)[..., 1].mean() < 120:
         w = ((1 - ss(p[2] * 1.02, p[2] * 1.35, dist(p))) * p[3])[..., None]; g = o.mean(axis=2, keepdims=True) / 255
         o = o * (1 - w) + w * np.clip(OR * (.62 + .5 * g) + np.array([90, 70, 0], np.float32) * np.clip(g - .75, 0, 1) * 2.2, 0, 255)
     return o
-def burst(f, p, j):
+def burst(f, p, j, many=False):
     r = 40 + 1550 * ss(0, 1, j / 22)
     if r >= 1550: return rich(f)
-    d = dist(p); a = (1 - ss(r - 150, r, d))[..., None]; o = bw(f, p) * (1 - a) + rich(f) * a
+    d = dist(p); a = (1 - ss(r - 150, r, d))[..., None]; o = bw(f, p, many) * (1 - a) + rich(f) * a
     return o + np.exp(-((d - r + 55) / 42) ** 2)[..., None] * (1 - j / 24) * np.array([70, 150, 255], np.float32) * .8
 
 # ---------- overlays, anchored to where the dot really is
@@ -149,8 +152,8 @@ def _scene(job):
         ov.append(g)
     for i in range(n):
         k = min(len(F) - 1, round(i * (len(F) - 1) / max(1, n - 1))); f, p = F[k], P[k]; tot = f0 + i; now = tot / FPS
-        if bf is None or tot < bf: o = bw(f, p)
-        else: o = burst(f, p, tot - bf) if tot - bf < 24 else rich(f)
+        if bf is None or tot < bf: o = bw(f, p, s.get("many"))
+        else: o = burst(f, p, tot - bf, s.get("many")) if tot - bf < 24 else rich(f)
         for g in ov:
             if "obj" in g and now < g["until"]: o = g["obj"].draw(o, now - g["at"])
         rr = max(8, p[2])
