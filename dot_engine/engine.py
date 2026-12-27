@@ -10,6 +10,13 @@ MUSE = "meta/muse-video-2/text-to-video"; TTS = "google/gemini-3.8-flash-tts"; R
 STYLE = ("Photorealistic cinematic documentary footage, vertical framing, one single unbroken continuous shot with no cuts and no dissolves. The guide of the film is one small, perfectly round, glowing orange ball of light, "
          "about the size of an orange, smooth and featureless, clearly visible from the very first frame to the last frame, never hidden, never leaving the picture, moving slowly without a long light trail. It is the only orange object and the only orange light. Everything else keeps natural muted colours.")
 LEAD = "The glowing orange ball leads this shot and everything follows it: {does}. Because of the ball, this happens: {causes}. The ball is in plain view in the last moment of the shot."
+SEEN = "clearly visible from the very first frame to the last frame, never hidden, never leaving the picture, moving slowly without a long light trail"
+WAITS = "clean and round whenever it is in the picture, without a long light trail"
+ASIDE = "The main action fills the middle of the frame and is seen clearly, with nothing in front of it. Until its moment the glowing orange ball waits small at the edge of the picture or just outside it, never in the middle and never crossing the action. Then comes its moment: {does}. Because of the ball, this happens: {causes}. The ball is in plain view in the last moment of the shot."
+def shot(s, q):
+    """The full request for one clip. In a 'lead' scene the dot guides the action; in an 'aside' scene it gives the action the frame, then enters."""
+    d = s["dot"]; a = d.get("presence", "lead") == "aside"; t = (ASIDE if a else LEAD).format(does=d["does_en"].strip(" ."), causes=d["causes_en"].strip(" ."))
+    return f"{STYLE.replace(SEEN, WAITS) if a else STYLE} {q} {t} {END}"
 END = "Realistic scale, realistic materials, natural physics. No text, no letters, no labels, no logos, no speech, no music, only natural ambient sound."
 VOICE_STYLE = ("Native Cairene Egyptian Arabic, natural colloquial pronunciation, warm confident male documentary narrator telling a gripping secret. Energetic pace, strong punchy opening line, "
                "short suspense pause before the surprise, calm satisfying last line. Read the exact script with no added words.")
@@ -98,10 +105,11 @@ def check_job(j):
         need(s.get("scene_id") == i + 1 and s.get("first_cue") == n and isinstance(s.get("last_cue"), int) and s["last_cue"] >= n and s["last_cue"] <= len(C), "CONTRACT", "scene cue gap or overlap"); n = s["last_cue"] + 1
         need(s.get("render_method") == ROUTE, "ROUTE", f"scene {i + 1} uses {s.get('render_method')}, which this engine does not produce"); q = s.get("prompt_en"); need(isinstance(q, str) and 60 <= len(q) <= 2500 and "orange ball" in q.lower() and q not in seen, "CONTRACT", f"scene {i + 1} prompt invalid, repeated or without the orange ball"); seen.add(q)
         g = s.get("dot"); need(isinstance(g, dict) and all(isinstance(g.get(k), str) and 8 <= len(g[k].strip()) <= 260 for k in ("does_en", "causes_en")), "IDENTITY", f"scene {i + 1} does not say what the orange dot does and what it causes; the dot must drive every scene")
+        need(g.get("presence", "lead") in ("lead", "aside"), "IDENTITY", f"scene {i + 1}: the dot either leads or waits aside"); need(g.get("presence") != "aside" or 0 < i < len(S) - 1, "IDENTITY", "the dot leads the first and the last scene")
         o = s.get("overlay"); need(o is None or (o.get("type") == "opposing_forces" and all(isinstance(o.get(k), str) and 1 <= len(o[k]) <= 14 for k in ("left_label_ar", "right_label_ar")) and s["first_cue"] <= o.get("cue", 0) <= s["last_cue"]), "CONTRACT", f"scene {i + 1} overlay invalid")
     need(n == len(C) + 1, "CONTRACT", "scenes do not cover the script")
     r = p.get("reveal_phrase_ar"); hit = [c["id"] for c in C if isinstance(r, str) and sound.find_phrase(c["text_ar"].split(), r)]; need(len(hit) == 1, "CONTRACT", "reveal phrase must appear in exactly one cue")
-    need(.2 <= hit[0] / len(C) <= .85, "CONTRACT", "reveal is too early or too late"); return hit[0]
+    need(.2 <= hit[0] / len(C) <= .85, "CONTRACT", "reveal is too early or too late"); need(all(s["dot"].get("presence") != "aside" for s in S if s["first_cue"] <= hit[0] <= s["last_cue"]), "IDENTITY", "the dot leads the reveal scene"); return hit[0]
 def fingerprint(p): return hashlib.sha256(json.dumps([p["voiceover_ar"], [(s["first_cue"], s["last_cue"]) for s in p["scenes"]]], ensure_ascii=False).encode()).hexdigest()
 def paid_ok(j, scope):
     need(os.environ.get("DOT_ENGINE_LIVE") == "true", "LOCKED", "paid generation is switched off in the repository (variable DOT_ENGINE_LIVE)")
@@ -169,7 +177,8 @@ def inspect(path, d):
     v = cv2.VideoCapture(path); w, h, fps, n = v.get(3), v.get(4), v.get(5), v.get(7); v.release(); need(n > 24 and fps > 0, "CLIP", "clip did not decode"); F, used = look.load(path, d); P, cover = look.track(F); g = [cv2.resize(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), (90, 160)) for f in F[::6]]
     move = float(np.mean([cv2.absdiff(a, b).mean() for a, b in zip(g, g[1:])])) if len(g) > 1 else 0; ix = np.linspace(0, len(F) - 1, 8).astype(int); tiles = [cv2.resize(F[i], (252, 448), interpolation=cv2.INTER_AREA) for i in ix]; sheet = np.vstack([np.hstack(tiles[:4]), np.hstack(tiles[4:])])
     head = float((P[:max(6, len(P) // 5), 3] > .5).mean()); tail = float((P[-12:, 3] > .5).mean()); r = {"actual_duration_seconds": round(n / fps, 3), "aspect_ratio": "9:16" if abs(w / h - 9 / 16) < .01 else f"{w:.0f}:{h:.0f}", "dot_coverage": round(cover, 3), "dot_at_start": round(head, 3), "dot_at_end": round(tail, 3), "motion_score": round(move, 2), "black_share": round(float(np.mean([f.mean() < 6 for f in F])), 3)}
-    r["issues"] = [m for bad, m in ((r["aspect_ratio"] != "9:16", "wrong shape"), (r["actual_duration_seconds"] * STRETCH + .06 < d, "too short for its narration"), (cover < .6, "orange dot missing for much of the shot"), (tail < .5, "orange dot not in view at the end, where it makes the cut"), (move < .6, "almost no movement"), (r["black_share"] > .05, "black frames")) if bad]; return r, sheet
+    r["issues"] = [m for bad, m in ((r["aspect_ratio"] != "9:16", "wrong shape"), (r["actual_duration_seconds"] * STRETCH + .06 < d, "too short for its narration"), (cover < .6, LOST), (tail < .5, "orange dot not in view at the end, where it makes the cut"), (move < .6, "almost no movement"), (r["black_share"] > .05, "black frames")) if bad]; return r, sheet
+LOST = "orange dot missing for much of the shot"
 INSPECT = inspect
 def stage_clips(j, store):
     p = j["package"]; V = store.load("voice.json"); need(V["fingerprint"] == fingerprint(p), "IDENTITY", "package differs from the approved voice"); need(V["duration_pass"] and V["script_match_pass"], "VOICE", "voice did not pass its checks"); mode = j["mode"]
@@ -189,7 +198,7 @@ def stage_clips(j, store):
     def one(x):
         s, pl, a, q = x; n = f"s{s['scene_id']:02d}-{a}"; f = n + ".mp4"
         if mode == "live":
-            if f not in store.names(): L = buy(store, fal, n, MUSE, {"prompt": f"{STYLE} {q} {LEAD.format(does=s['dot']['does_en'].strip(' .'), causes=s['dot']['causes_en'].strip(' .'))} {END}", "duration": pl["generate_seconds"], "resolution": "720p", "aspect_ratio": "9:16"}, pl["generate_seconds"] * price, 1500); fal.download(fal.result(L["request"])["video"]["url"], store.path(f)); store.put(f)
+            if f not in store.names(): L = buy(store, fal, n, MUSE, {"prompt": shot(s, q), "duration": pl["generate_seconds"], "resolution": "720p", "aspect_ratio": "9:16"}, pl["generate_seconds"] * price, 1500); fal.download(fal.result(L["request"])["video"]["url"], store.path(f)); store.put(f)
             else: store.get(f); L = store.load(f"ledger-{n}.json")
             cost, ref = L["cost_usd"], "fal:" + L["request"]["request_id"]
         elif mode == "replay":
@@ -206,6 +215,7 @@ def stage_clips(j, store):
     work = [(store.get(x[4]), x[1]["dur"]) for x in res]
     seen = look.parallel(_inspect, work, 600) if inspect is INSPECT and len(work) > 1 else [_inspect(x) for x in work]
     for (s, pl, a, q, f, cost, ref), (facts, sheet) in zip(res, seen):
+        if s["dot"].get("presence") == "aside" and facts.get("dot_coverage", 0) >= .12: facts["issues"] = [m for m in facts["issues"] if m != LOST]      # waiting aside is direction, not a fault
         sn = f"sheet-s{s['scene_id']:02d}-{a}.jpg"; cv2.imwrite(store.path(sn), sheet, [cv2.IMWRITE_JPEG_QUALITY, 82]); store.put(sn); old = R["scenes"].get(str(s["scene_id"]), {})
         R["scenes"][str(s["scene_id"])] = {"scene_id": s["scene_id"], "attempt": a, "render_method": ROUTE, "asset_type": "video", "asset_url": store.url(f), "sha256": sha(store.path(f)), "file": f, "cost_usd": round(old.get("cost_usd", 0) + cost, 4), "source_or_generation_ref": ref, "prompt_en": q, "required_seconds": pl["dur"], "sheet_url": store.url(sn), "sheet_file": sn, **facts}
     R["visual_cost_usd"] = round(sum(x["cost_usd"] for x in R["scenes"].values()), 4); store.save("clips.json", R)
@@ -239,7 +249,7 @@ def final_qa(path, D, caps, p, pic, V):
     I = [m for bad, m in (((v["width"], v["height"]) != (1080, 1920), "wrong frame size"), (abs(dur - D) > .12, "length differs from the timeline"), (not aud, "no sound"), (not -16.5 <= lu <= -12.5, f"loudness {lu}"), (pk > -.3, f"peak {pk}"), ("black_start" in e, "black frames inside the story"), ("freeze_start" in e, "frozen picture"), (not same, "captions differ from the script"), (any(c["until"] - c["at"] < .12 for c in caps), "a caption flashes too fast"), (dur > 95, "too long")) if bad]
     c = cv2.VideoCapture(path); T = []
     for t in np.linspace(.6, D - .6, 12): c.set(cv2.CAP_PROP_POS_MSEC, t * 1000); ok, f = c.read(); T.append(cv2.resize(f, (252, 448), interpolation=cv2.INTER_AREA) if ok else np.zeros((448, 252, 3), np.uint8))
-    cv2.imwrite(os.path.join(os.path.dirname(path), "final-sheet.jpg"), np.vstack([np.hstack(T[:6]), np.hstack(T[6:])]), [cv2.IMWRITE_JPEG_QUALITY, 85]); return {"passed": not I, "issues": I, "warnings": [f"dot redrawn for most of scene {i + 1}" for i, s in enumerate(pic["scenes"]) if s["dot_redrawn"] > .5], "loudness_lufs": lu, "peak_dbfs": pk, "captions": len(caps), "scenes": pic["scenes"]}
+    cv2.imwrite(os.path.join(os.path.dirname(path), "final-sheet.jpg"), np.vstack([np.hstack(T[:6]), np.hstack(T[6:])]), [cv2.IMWRITE_JPEG_QUALITY, 85]); return {"passed": not I, "issues": I, "warnings": [f"dot weak in scene {i + 1}" for i, s in enumerate(pic["scenes"]) if s["dot_coverage"] < .6 and p["scenes"][i]["dot"].get("presence") != "aside"], "loudness_lufs": lu, "peak_dbfs": pk, "captions": len(caps), "scenes": pic["scenes"]}
 
 STAGES = {"voice": stage_voice, "clips": stage_clips, "render": stage_render}
 def run(job, store):

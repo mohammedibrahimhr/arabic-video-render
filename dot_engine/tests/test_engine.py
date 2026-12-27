@@ -43,7 +43,7 @@ def price_rise_stops_the_job():
 def each_clip_is_bought_once_even_if_the_stage_is_repeated():
     s, v = voiced(); live(); a = e.run(job("clips", "live", authorization=AUTH(3)), s); assert a["status"] == "success", a; assert len(FakeFal.calls) == 7
     b = e.run(job("clips", "live", authorization=AUTH(3)), s); assert b["status"] == "success" and len(FakeFal.calls) == 7; assert abs(a["result"]["visual_cost_usd"] - v["quote"]["first_pass_usd"]) < .011
-    assert all(x[1]["aspect_ratio"] == "9:16" and x[1]["resolution"] == "720p" and x[1]["prompt"].startswith(e.STYLE) and x[1]["prompt"].endswith(e.END) for x in FakeFal.calls)
+    assert all(x[1]["aspect_ratio"] == "9:16" and x[1]["resolution"] == "720p" and x[1]["prompt"].startswith(e.STYLE[:120]) and x[1]["prompt"].endswith(e.END) for x in FakeFal.calls)
 @test
 def one_failed_clip_keeps_the_paid_ones_and_resumes():
     s, v = voiced(); live(); FakeFal.fail = {2: urllib.error.HTTPError("u", 422, "no", {}, io.BytesIO())}; bad(e.run(job("clips", "live", authorization=AUTH(3)), s), "PROVIDER"); n = len(FakeFal.calls); assert n == 7; assert len(s.load("clips.json")["scenes"]) == 6
@@ -71,7 +71,7 @@ def live_voice_is_bought_once_and_ludo_needs_its_key():
 @test
 def malformed_packages_are_refused():
     def m(f, code="CONTRACT"): j = job("voice"); f(j["package"]); bad(e.run(j, fresh()), code)
-    m(lambda p: p["cues"].pop()); m(lambda p: p["cues"][3].update(text_ar="كلام تاني")); m(lambda p: p["scenes"][2].update(first_cue=1)); m(lambda p: p["scenes"].pop()); m(lambda p: p["scenes"][1].update(prompt_en="A tunnel under the sea with mud and water everywhere and a big machine inside it."))
+    m(lambda p: p["cues"].pop()); m(lambda p: p["cues"][3].update(text_ar="كلام تاني")); m(lambda p: p["scenes"][2].update(first_cue=1)); m(lambda p: p["scenes"].pop(4)); m(lambda p: p["scenes"][1].update(prompt_en="A tunnel under the sea with mud and water everywhere and a big machine inside it."))
     m(lambda p: p["scenes"][1].update(render_method="archival_still"), "ROUTE"); m(lambda p: p.update(reveal_phrase_ar="جملة مش موجودة")); m(lambda p: p["cues"][0].update(spoken_ar="لو حَفَرت قاع البحر،")); m(lambda p: p["scenes"][4]["overlay"].update(cue=1)); m(lambda p: p["scenes"][1].update(prompt_en=p["scenes"][2]["prompt_en"]))
     bad(e.run({**job("voice"), "contract": "x"}, fresh()), "CONTRACT"); bad(e.run({**job("voice"), "job_id": "../x"}, fresh()), "CONTRACT"); bad(e.run(None, fresh()), "CONTRACT") if False else None
 @test
@@ -112,16 +112,10 @@ def the_approved_identity_is_locked():
 def every_scene_must_say_how_the_dot_drives_it():
     for f in (lambda s: s.pop("dot"), lambda s: s["dot"].pop("causes_en"), lambda s: s["dot"].update(does_en=" ")): j = job("voice"); f(j["package"]["scenes"][3]); bad(e.run(j, fresh()), "IDENTITY")
 @test
-def a_lost_dot_is_redrawn_and_never_doubled():
-    import cv2; F = []; rng = np.random.default_rng(4); bg = cv2.GaussianBlur(rng.integers(20, 110, (1280, 720, 3), np.uint8), (0, 0), 5)
-    for k in range(72):
-        f = bg.copy()
-        if k < 20 or k > 50: cv2.circle(f, (200 + 3 * k, 600), 34, (25, 140, 255), -1)
-        F.append(f)
-    P, _ = look.track(F); Q, a = look.guard(look.regain(P, F)); assert a[35] == 1 and a[8] == 0 and a[62] == 0; o = look.keep(look.bw(F[35], Q[35]), Q[35], a[35]); x, y = int(Q[35][0]), int(Q[35][1]); assert abs(x - 305) < 25 and o[y, x, 2] > 230 and o[y, x, 0] < 160
-    G = [f.copy() for f in F]
-    for k in range(20, 51): cv2.circle(G[k], (int(260 + 210 * np.sin((k - 20) * .42)), int(700 - 330 * np.cos((k - 20) * .42))), 34, (25, 140, 255), -1)      # racing dot
-    P, _ = look.track(G); Q, a = look.guard(look.regain(P, G)); assert a[24:48].max() < .5, a
+def the_dot_may_wait_aside_but_leads_the_key_scenes():
+    f = P["scenes"][5]; q = e.shot(f, f["prompt_en"]); assert "waits small at the edge" in q and "never leaving the picture" not in q and e.WAITS in q; g = P["scenes"][1]; assert e.SEEN in e.shot(g, g["prompt_en"]) and "leads this shot" in e.shot(g, g["prompt_en"])
+    for i in (0, 3, 6): j = job("voice"); j["package"]["scenes"][i]["dot"]["presence"] = "aside"; bad(e.run(j, fresh()), "IDENTITY")
+    s, _ = voiced(); live(); e.inspect = lambda p, d: ({"issues": [e.LOST], "dot_coverage": .24}, np.zeros((8, 8, 3), np.uint8)); r = e.run(job("clips", "live", authorization=AUTH(3)), s)["result"]["scenes"]; assert not r[5]["issues"] and r[1]["issues"] == [e.LOST]
 if __name__ == "__main__":
     for f in NAMES:
         try: f(); print("PASS", f.__name__)

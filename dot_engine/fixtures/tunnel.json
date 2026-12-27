@@ -209,7 +209,8 @@
    },
    "dot": {
     "does_en": "races once around the finished joint and returns to the centre",
-    "causes_en": "the ring seals behind it and becomes one closed circle"
+    "causes_en": "the ring seals behind it and becomes one closed circle",
+    "presence": "aside"
    }
   },
   {

@@ -96,43 +96,6 @@ def burst(f, p, j):
     d = dist(p); a = (1 - ss(r - 150, r, d))[..., None]; o = bw(f, p) * (1 - a) + rich(f) * a
     return o + np.exp(-((d - r + 55) / 42) ** 2)[..., None] * (1 - j / 24) * np.array([70, 150, 255], np.float32) * .8
 
-# ---------- the dot never leaves: where the generated clip lost it, the same dot is drawn along its own path
-KEEP_GAP = 5; KEEP_FADE = 5; KEEP_R = 26
-def regain(P, F):
-    """The tracker lets go when the dot races. A large orange ball that really travels through the gap is the dot itself, so follow it and never draw a second one. Lamps stay put and are ignored."""
-    n = len(P); seen = P[:, 3] > .5; C = {}
-    for k in np.flatnonzero(~seen):
-        c = next((c for c in _candidates(F[k]) if c[0] > 2.3 and c[3] >= 24), None)
-        if c: C[k] = c
-    runs = []
-    for k in sorted(C): (runs[-1].append(k) if runs and k - runs[-1][-1] <= 3 else runs.append([k]))
-    got = [k for q in runs if len(q) >= 4 and max(np.hypot(C[a][1] - C[q[0]][1], C[a][2] - C[q[0]][2]) for a in q) >= 60 for k in range(q[0], q[-1] + 1)]
-    if not got: return P
-    Q = P.copy(); keepk = sorted(set(np.flatnonzero(seen)) | {k for k in got if k in C}); val = np.array([Q[k, :3] if seen[k] else C[k][1:] for k in keepk])
-    for j in range(3): Q[:, j] = np.interp(range(n), keepk, val[:, j])
-    Q[got, 3] = 1; return Q
-def guard(P):
-    """-> (path, strength per frame). Strength is 0 where the clip's own dot is seen, 1 where it was lost for longer than KEEP_GAP frames."""
-    n = len(P); seen = P[:, 3] > .5; lost = np.zeros(n); i = 0
-    while i < n:
-        if seen[i]: i += 1; continue
-        j = i
-        while j < n and not seen[j]: j += 1
-        if j - i > KEEP_GAP: lost[i:j] = 1
-        i = j
-    if not lost.any(): return P, lost
-    a = np.array([max((1 - max(0, abs(k - m)) / (KEEP_FADE + 1)) if lost[m] else 0 for m in range(max(0, k - KEEP_FADE), min(n, k + KEEP_FADE + 1))) for k in range(n)]); a = a * a * (3 - 2 * a)
-    Q = P.copy(); t = np.arange(n) / FPS; sway = cv2.GaussianBlur(lost.reshape(-1, 1), (1, 25), 0).ravel()
-    for j in (0, 1): g = cv2.GaussianBlur(P[:, j].reshape(-1, 1), (1, 21), 0).ravel(); Q[:, j] = P[:, j] * (1 - lost) + g * lost
-    Q[:, 1] += np.sin(t * 2.1) * 7 * sway; Q[:, 0] += np.sin(t * 1.3 + 1) * 5 * sway; Q[:, 2] = np.where(lost > 0, np.maximum(P[:, 2], KEEP_R), P[:, 2]); Q[:, 2] = cv2.GaussianBlur(Q[:, 2].reshape(-1, 1), (1, 9), 0).ravel()
-    return Q, a
-def keep(o, p, a):
-    """Draw the brand dot: bright heart, orange body, and a glow that lights what is around it."""
-    if a < .01: return o
-    d = dist(p); r = p[2]; lum = o.mean(axis=2, keepdims=True) / 255; near = np.exp(-(np.maximum(d - r, 0) / (r * 1.7)) ** 1.25)[..., None] * a
-    o = o + OR * near * (.16 + .75 * lum); heart = np.exp(-(d / (r * .62)) ** 2)[..., None]; ball = np.clip(OR * (.93 + .07 * heart) + np.array([95, 75, 0], np.float32) * heart, 0, 255)
-    m = ((1 - ss(r - 2.5, r + 2.5, d)) * a)[..., None]; return o * (1 - m) + ball * m
-
 # ---------- overlays, anchored to where the dot really is
 def forces_geometry(p):
     m = float(np.clip(p[0] + 153, 330, 560)); y = float(np.clip(p[1], 500, 630)); return m, y
@@ -179,7 +142,7 @@ def _close(q):
     if q.wait(): raise RuntimeError("picture encode failed")
 N = 7
 def _scene(job):
-    s, ci, count, f0, f1, bf, seg = job; cv2.setNumThreads(1); F, used = load(s["path"], s["dur"]); P, cover = track(F); P, lost = guard(regain(P, F)); n = f1 - f0; ov = []; q = _writer(seg)
+    s, ci, count, f0, f1, bf, seg = job; cv2.setNumThreads(1); F, used = load(s["path"], s["dur"]); P, cover = track(F); n = f1 - f0; ov = []; q = _writer(seg)
     for v in s.get("overlays") or []:
         k = min(len(F) - 1, max(0, round((v["at"] - s["start"]) * FPS))); g = {**v, "dot": [float(z) for z in P[k][:3]]}
         if v["type"] == "opposing_forces": g["obj"] = Forces(P[k]); g["geo"] = forces_geometry(P[k])
@@ -188,7 +151,6 @@ def _scene(job):
         k = min(len(F) - 1, round(i * (len(F) - 1) / max(1, n - 1))); f, p = F[k], P[k]; tot = f0 + i; now = tot / FPS
         if bf is None or tot < bf: o = bw(f, p)
         else: o = burst(f, p, tot - bf) if tot - bf < 24 else rich(f)
-        o = keep(o, p, float(lost[k]))
         for g in ov:
             if "obj" in g and now < g["until"]: o = g["obj"].draw(o, now - g["at"])
         rr = max(8, p[2])
@@ -203,7 +165,7 @@ def _scene(job):
         for i in range(1, endcard.FRAMES + 1): c.stdin.write(endcard.frame(C, i, (lp[0] * 1.5, lp[1] * 1.5), lp[2] * 1.5).tobytes())
         _close(c)
     _close(q)
-    return {"start": f0 / FPS, "dur": n / FPS, "clip_seconds_used": round(used, 3), "dot_coverage": round(cover, 3), "dot_redrawn": round(float((lost > .5).mean()), 3), "dot_max_jump": round(float(np.hypot(*np.diff(P[:, :2], axis=0).T).max()), 1),
+    return {"start": f0 / FPS, "dur": n / FPS, "clip_seconds_used": round(used, 3), "dot_coverage": round(cover, 3), "dot_max_jump": round(float(np.hypot(*np.diff(P[:, :2], axis=0).T).max()), 1),
             "overlays": [{k: v for k, v in g.items() if k != "obj"} for g in ov]}
 END_FRAMES = 14 + endcard.FRAMES
 def render_picture(scenes, burst_at, out, workers=None):
