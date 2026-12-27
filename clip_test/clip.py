@@ -3,16 +3,14 @@ import os, subprocess, sys, time
 sys.path.insert(0, "dot_engine")
 import engine as E
 
-TAG, CAP, SECONDS = "clip-test-dot-face", 0.40, 7
+TAG, CAP, SECONDS = "gag-beach-dot", 0.40, 7
 PROMPT = (
- "Cinematic footage, vertical framing, one single unbroken continuous shot with no cuts, close side view at bumper height on a straight empty desert road, "
- "two plain realistic cars, a white one on the left and a grey one on the right. Between their bumpers floats one small glowing orange ball character with two big expressive cartoon eyes "
- "and one small cartoon mouth, no arms, no legs, no nose, no hair. The face stays on the side turned to the camera the whole time. It is the only orange object. "
- "Exaggerated comic cartoon acting for the ball only, everything else realistic. "
- "Second 0 to 1: the ball looks relaxed, then notices the grey car rushing closer and its eyes go wide. "
- "Second 1 to 3: the two bumpers squash it completely flat like a pancake, eyes popping out huge, mouth wide open yelling. "
- "Second 3 to 4: the cars roll apart and it springs back round with one bouncy pop. "
- "Second 4 to 7: it lands and sits on the roof of the white car, half closes its eyes, gives the camera a calm unimpressed deadpan look and one slow blink. "
+ "Cinematic footage, vertical framing, one single unbroken continuous shot with no cuts, at a sunny sandy beach. The hero is one small round glowing orange ball character with a soft warm inner light, "
+ "two big expressive cartoon eyes and one small cartoon mouth, no arms, no legs, no nose, no hair. Its face stays turned to the camera. It is the only orange object. "
+ "Comic cartoon acting for the ball only, everything else realistic. "
+ "Second 0 to 2: the ball bobs happily on the sea close to the beach, eyes half closed, relaxing. "
+ "Second 2 to 3: a huge tall wave rises behind it, it looks back and its eyes go enormous. "
+ "Second 3 to 7: it shoots out of the water onto the sand and races up the empty beach toward the camera, bouncing fast, mouth wide open shouting, the big wave behind it. "
  "No people, no crash, no damage, no text, no logos, no speech, no music.")
 
 if subprocess.run(["gh", "release", "view", TAG], capture_output=True).returncode == 0:
@@ -29,5 +27,12 @@ while fal.status(r) != "COMPLETED":
     if time.time() > end: sys.exit("timeout; request " + r["request_id"])
     time.sleep(5)
 fal.download(fal.result(r)["video"]["url"], "clip.mp4")
-subprocess.run(["gh", "release", "create", TAG, "clip.mp4", "--title", TAG, "--notes", f"Gag test only. Cost about ${cost:.2f}.", "--prerelease",
+v = fal.submit(E.TTS, {"prompt": "يا جماعة، الحقوني! هاتولي عوامة بسرعة!", "voice": "Leda", "style_instructions":
+    "Native Cairene Egyptian Arabic. A light, playful female cartoon character, running in a funny panic, fast and breathless. Read the exact script with no added words."})
+while fal.status(v) != "COMPLETED":
+    if time.time() > end: sys.exit("timeout voice " + v["request_id"])
+    time.sleep(5)
+fal.download(fal.result(v)["audio"]["url"], "line.raw")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "line.raw", "-b:a", "128k", "line.mp3"], check=True)
+subprocess.run(["gh", "release", "create", TAG, "clip.mp4", "line.mp3", "--title", TAG, "--notes", f"Gag test only. Cost about ${cost:.2f}.", "--prerelease",
                 "--target", os.environ["GITHUB_SHA"]], check=True)
