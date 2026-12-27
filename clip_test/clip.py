@@ -3,15 +3,16 @@ import os, subprocess, sys, time
 sys.path.insert(0, "dot_engine")
 import engine as E
 
-TAG, CAP, SECONDS = "clip-test-dot", 0.40, 7
+TAG, CAP, SECONDS = "clip-test-dot-face", 0.40, 7
 PROMPT = (
- "Photorealistic cinematic footage, vertical framing, one single unbroken continuous shot with no cuts. Side view at bumper height on a straight empty desert road, "
- "two plain cars, a white one on the left and a grey one on the right. Between their bumpers floats one small glowing orange ball of light, about the size of an orange, "
- "with no face. It is the only orange object. Comic cartoon physics for the ball only, everything else realistic. "
- "Second 0 to 1: the ball is round, and the grey car rolls slowly closer. Second 1 to 2: the two bumpers squeeze the ball. "
- "Second 2 to 4: the ball is squashed completely flat and wide like a thin glowing orange pancake between the bumpers, wobbling. "
- "Second 4 to 5: the cars roll apart and the flat pancake suddenly puffs up like a balloon with one bouncy pop. "
- "Second 5 to 7: perfectly round again, it floats up calmly onto the roof of the white car and rests there, unbothered. "
+ "Cinematic footage, vertical framing, one single unbroken continuous shot with no cuts, close side view at bumper height on a straight empty desert road, "
+ "two plain realistic cars, a white one on the left and a grey one on the right. Between their bumpers floats one small glowing orange ball character with two big expressive cartoon eyes "
+ "and one small cartoon mouth, no arms, no legs, no nose, no hair. The face stays on the side turned to the camera the whole time. It is the only orange object. "
+ "Exaggerated comic cartoon acting for the ball only, everything else realistic. "
+ "Second 0 to 1: the ball looks relaxed, then notices the grey car rushing closer and its eyes go wide. "
+ "Second 1 to 3: the two bumpers squash it completely flat like a pancake, eyes popping out huge, mouth wide open yelling. "
+ "Second 3 to 4: the cars roll apart and it springs back round with one bouncy pop. "
+ "Second 4 to 7: it lands and sits on the roof of the white car, half closes its eyes, gives the camera a calm unimpressed deadpan look and one slow blink. "
  "No people, no crash, no damage, no text, no logos, no speech, no music.")
 
 if subprocess.run(["gh", "release", "view", TAG], capture_output=True).returncode == 0:
