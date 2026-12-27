@@ -1,0 +1,25 @@
+name: full-gags
+on:
+  push:
+    branches: [full-tsunami-gags]
+permissions:
+  contents: write
+concurrency:
+  group: full-tsunami-gags
+  cancel-in-progress: false
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+      DOT_ENGINE_LIVE: ${{ vars.DOT_ENGINE_LIVE }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip, cache-dependency-path: dot_engine/requirements*.txt }
+      - run: |
+          pip install -q -r dot_engine/requirements.txt
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: python full/run.py
