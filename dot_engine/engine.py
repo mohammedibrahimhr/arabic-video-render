@@ -18,7 +18,8 @@ MANY = "The shot begins with the one glowing orange ball. It splits into thousan
 def shot(s, q):
     """The full request for one clip. lead: the dot guides the action. aside: it gives the action the frame, then enters. many: it splits into thousands of dots that show something hidden, then becomes one again."""
     d = s["dot"]; r = d.get("presence", "lead"); t = {"lead": LEAD, "aside": ASIDE, "many": MANY}[r].format(does=d["does_en"].strip(" ."), causes=d["causes_en"].strip(" ."))
-    return f"{STYLE.replace(SEEN, {"lead": SEEN, "aside": WAITS, "many": SPLITS}[r])} {q} {t} {END}"
+    seen = {"lead": SEEN, "aside": WAITS, "many": SPLITS}[r]
+    return f"{STYLE.replace(SEEN, seen)} {q} {t} {END}"
 END = "Realistic scale, realistic materials, natural physics. No text, no letters, no labels, no logos, no speech, no music, only natural ambient sound."
 VOICE_STYLE = ("Native Cairene Egyptian Arabic, natural colloquial pronunciation, warm confident male documentary narrator telling a gripping secret. Energetic pace, strong punchy opening line, "
                "short suspense pause before the surprise, calm satisfying last line. Read the exact script with no added words.")
