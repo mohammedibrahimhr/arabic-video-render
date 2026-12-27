@@ -124,6 +124,10 @@
     "file": "dot_test/out/dot_raw.mp4",
     "from": 0.333,
     "take": 8.25
+   },
+   "dot": {
+    "does_en": "falls from the sky, sinks through the sea and breaks through the seabed",
+    "causes_en": "the water splashes open and the ground parts, taking us down to the machine"
    }
   },
   {
@@ -135,6 +139,10 @@
    "overlay": null,
    "replay": {
     "file": "full/out/P.mp4"
+   },
+   "dot": {
+    "does_en": "hovers under the weak ceiling, then flies ahead of the wave",
+    "causes_en": "its light shows the crack, which tears open and lets the water burst in"
    }
   },
   {
@@ -146,6 +154,10 @@
    "overlay": null,
    "replay": {
     "file": "full/out/C2.mp4"
+   },
+   "dot": {
+    "does_en": "sinks through the clay and stops in front of the cutterhead",
+    "causes_en": "the cutterhead wakes up, turns and starts eating the clay"
    }
   },
   {
@@ -158,6 +170,10 @@
    "replay": {
     "file": "full/out/D.mp4",
     "take": 5.9
+   },
+   "dot": {
+    "does_en": "passes through an opening with the clay and stops inside the chamber",
+    "causes_en": "the clay follows it in and packs the chamber until it is full"
    }
   },
   {
@@ -174,6 +190,10 @@
    },
    "replay": {
     "file": "full/out/D2.mp4"
+   },
+   "dot": {
+    "does_en": "enters with the first clay and rises to the middle of the chamber",
+    "causes_en": "the clay climbs around it, packs tight and holds like a plug"
    }
   },
   {
@@ -186,6 +206,10 @@
    "replay": {
     "file": "full/out/E2.mp4",
     "from": 0.083
+   },
+   "dot": {
+    "does_en": "races once around the finished joint and returns to the centre",
+    "causes_en": "the ring seals behind it and becomes one closed circle"
    }
   },
   {
@@ -197,6 +221,10 @@
    "overlay": null,
    "replay": {
     "file": "full/out/F.mp4"
+   },
+   "dot": {
+    "does_en": "waits in the dark, then flies to the camera and stops",
+    "causes_en": "the train comes rushing out of the dark after it"
    }
   }
  ],

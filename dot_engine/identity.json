@@ -1,0 +1,21 @@
+{
+ "version": "hidden-dot/1",
+ "history": [
+  {
+   "version": "hidden-dot/1",
+   "note": "Owner approved the tunnel film style on 27 Dec 2026: the orange dot drives every scene, makes every cut and is always present."
+  }
+ ],
+ "parts": {
+  "dot_colour_and_size": "1ba28303017406c5",
+  "dot_always_present": "ea9b1630a4e9396f",
+  "dot_cuts_and_closing": "57f663787f7ee39c",
+  "black_white_then_colour": "849317bddc9cefd9",
+  "sound_of_the_cuts": "60136410b055c575",
+  "caption_style": "f11481bae889c34e",
+  "narrator": "9919068e4a305e7d",
+  "picture_style": "d2a6aa3cd77756a7",
+  "closing_card": "bb14088078794459",
+  "logo_fonts_and_closing_voice": "ab4853f7722c661a"
+ }
+}

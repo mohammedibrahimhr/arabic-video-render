@@ -100,6 +100,28 @@ def wrong_recording_is_refused():
 def arrows_never_touch_the_captions():
     for y in range(0, 1280, 40):
         m, c = look.forces_geometry((300, y, 20)); assert (c + 190 + 46) * 1.5 < 1300 and (c - 275) * 1.5 > 290, (y, c)
+@test
+def the_approved_identity_is_locked():
+    import identity; assert not identity.changed(), identity.changed(); old = look.OR.copy(); look.OR[2] = 200
+    try: assert identity.changed() == ["dot_colour_and_size"]; bad(e.run(job("voice"), fresh()), "IDENTITY")
+    finally: look.OR[:] = old
+    n = look.N; look.N = 3
+    try: assert identity.changed() == ["dot_cuts_and_closing"]
+    finally: look.N = n
+@test
+def every_scene_must_say_how_the_dot_drives_it():
+    for f in (lambda s: s.pop("dot"), lambda s: s["dot"].pop("causes_en"), lambda s: s["dot"].update(does_en=" ")): j = job("voice"); f(j["package"]["scenes"][3]); bad(e.run(j, fresh()), "IDENTITY")
+@test
+def a_lost_dot_is_redrawn_and_never_doubled():
+    import cv2; F = []; rng = np.random.default_rng(4); bg = cv2.GaussianBlur(rng.integers(20, 110, (1280, 720, 3), np.uint8), (0, 0), 5)
+    for k in range(72):
+        f = bg.copy()
+        if k < 20 or k > 50: cv2.circle(f, (200 + 3 * k, 600), 34, (25, 140, 255), -1)
+        F.append(f)
+    P, _ = look.track(F); Q, a = look.guard(look.regain(P, F)); assert a[35] == 1 and a[8] == 0 and a[62] == 0; o = look.keep(look.bw(F[35], Q[35]), Q[35], a[35]); x, y = int(Q[35][0]), int(Q[35][1]); assert abs(x - 305) < 25 and o[y, x, 2] > 230 and o[y, x, 0] < 160
+    G = [f.copy() for f in F]
+    for k in range(20, 51): cv2.circle(G[k], (int(260 + 210 * np.sin((k - 20) * .42)), int(700 - 330 * np.cos((k - 20) * .42))), 34, (25, 140, 255), -1)      # racing dot
+    P, _ = look.track(G); Q, a = look.guard(look.regain(P, G)); assert a[24:48].max() < .5, a
 if __name__ == "__main__":
     for f in NAMES:
         try: f(); print("PASS", f.__name__)
