@@ -1,6 +1,6 @@
 {
  "title_ar": null,
- "voiceover_ar": "التسونامي جاي، والمركب دي رايحة ناحيته، مش هربانة منه! لما الإنذار بيوصل بدري، مراكب كتير بتسيب المينا وتطلع على البحر العميق. لأن المينا نفسها خطر. سنة 2011 في اليابان، التسونامي رمى مراكب كبيرة وسط البيوت. طب والبحر المفتوح أأمن إزاي؟ السر إن التسونامي هناك موجة واطية! غالبًا أقل من متر. بتجري بسرعة الطيارة، بس عريضة جدًا، فبترفع المركب بالراحة، وممكن اللي عليها ما يحسوش. تخيّل عربيات ماشية بسرعة، واللي قدام هدّى فجأة. اللي وراه هيلحقوه، والعربيات تتكدّس. الحقوني! أنا اتزنقت بين العربيتين! أنا كويسة، محدش يقلق. نفس الحكاية قرب الشط. المية هناك مش عميقة، فالمية اللي قدام تهدّى، واللي وراها تلحقها، فتتكوّم وتعلى. والنقطة المستخبية؟ إن نفس الموجة هادية في المية العميقة، ووحش عند الشط. حد يديني عوامة بسرعة! بس لو إنت على الشط، حتى لو عندك مركب، سيبها واطلع لأعلى مكان.",
+ "voiceover_ar": "التسونامي جاي، والمركب دي رايحة ناحيته، مش هربانة منه! لما الإنذار بيوصل بدري، مراكب كتير بتسيب المينا وتطلع على البحر العميق. لأن المينا نفسها خطر. سنة 2011 في اليابان، التسونامي رمى مراكب كبيرة وسط البيوت. طب والبحر المفتوح أأمن إزاي؟ السر إن التسونامي هناك موجة واطية! غالبًا أقل من متر. بتجري بسرعة الطيارة، بس عريضة جدًا، فبترفع المركب بالراحة، وممكن اللي عليها ما يحسوش. تخيّل عربيات ماشية بسرعة، واللي قدام هدّى فجأة. اللي وراه هيلحقوه، والعربيات تتكدّس. نفس الحكاية قرب الشط. المية هناك مش عميقة، فالمية اللي قدام تهدّى، واللي وراها تلحقها، فتتكوّم وتعلى. والنقطة المستخبية؟ إن نفس الموجة هادية في المية العميقة، ووحش عند الشط. بس لو إنت على الشط، حتى لو عندك مركب، سيبها واطلع لأعلى مكان.",
  "cues": [
   {
    "id": 1,
@@ -80,46 +80,34 @@
   },
   {
    "id": 20,
-   "text_ar": "الحقوني! أنا اتزنقت بين العربيتين!"
-  },
-  {
-   "id": 21,
-   "text_ar": "أنا كويسة، محدش يقلق."
-  },
-  {
-   "id": 22,
    "text_ar": "نفس الحكاية قرب الشط."
   },
   {
-   "id": 23,
+   "id": 21,
    "text_ar": "المية هناك مش عميقة،"
   },
   {
-   "id": 24,
+   "id": 22,
    "text_ar": "فالمية اللي قدام تهدّى، واللي وراها تلحقها،"
   },
   {
-   "id": 25,
+   "id": 23,
    "text_ar": "فتتكوّم وتعلى."
   },
   {
-   "id": 26,
+   "id": 24,
    "text_ar": "والنقطة المستخبية؟"
   },
   {
-   "id": 27,
+   "id": 25,
    "text_ar": "إن نفس الموجة هادية في المية العميقة، ووحش عند الشط."
   },
   {
-   "id": 28,
-   "text_ar": "حد يديني عوامة بسرعة!"
-  },
-  {
-   "id": 29,
+   "id": 26,
    "text_ar": "بس لو إنت على الشط، حتى لو عندك مركب،"
   },
   {
-   "id": 30,
+   "id": 27,
    "text_ar": "سيبها واطلع لأعلى مكان."
   }
  ],
@@ -192,14 +180,14 @@
   {
    "scene_id": 6,
    "first_cue": 16,
-   "last_cue": 21,
+   "last_cue": 19,
    "render_method": "dot_cinematic_motion",
    "dot": {
-    "does_en": "rides on the roof of the front car and stops dead",
-    "causes_en": "the front car slows and every car behind it closes up until they are bumper to bumper",
+    "does_en": "flies just in front of the first car and then stops still in the air ahead of it",
+    "causes_en": "the first car brakes and every car behind it catches up, until the line that was long and loose is short and tightly packed",
     "presence": "lead"
    },
-   "prompt_en": "High side view of one straight desert road with a single lane of plain grey and white cars, widely spaced, moving fast. No text, no logos, no crash.. Start: big even gaps between the cars.. Action: the first car slows down and the cars behind catch up.. End: the cars stand packed close together in a tight row, none touching, no crash.. The glowing orange ball: rides on the roof of the front car and stops dead. Consistency: one calm, realistic documentary look throughout.",
+   "prompt_en": "Clear daylight, low aerial view flying alongside a straight two-lane desert road, seen from the side and slightly above. Exactly five plain unbranded cars, white, grey and dark blue, drive one behind the other in the same lane and in the same direction, from left to right, each one seen from the side. Start: the five cars drive fast with big even gaps between them, the glowing orange ball flying just in front of the first car like its guide. Action: the ball stops in the air, the first car brakes and slows down, and the cars behind it keep coming and close the gaps one after another. End: all five cars stand still in one tight packed line, nose to tail, very close but not touching, no crash. The other lane stays empty. No badges, no logos, no readable plates, no text, no people visible.",
    "overlay": null
   },
   {
@@ -217,21 +205,21 @@
   },
   {
    "render_method": "dot_cinematic_motion",
-   "prompt_en": "Sunny beach: the glowing orange ball relaxes on calm sea, a tall wave rises behind it and it races up the sand.",
+   "prompt_en": "Dramatic natural light on a wide empty wild coast, seen from high above the beach looking out to sea, camera almost still. Far away, near the horizon, a small dark cargo ship rests on perfectly calm flat deep blue water. Start: the glowing orange ball glides over that calm far water beside the small ship, on one low smooth swell that is hardly visible. Action: the same swell travels toward the camera with the ball riding above its crest, and as it reaches the shallow water near the beach it slows, steepens and grows into a towering dark green wall of water. End: the huge wave stands high over the empty beach in the foreground, spray flying from its crest, while the ship behind it still rests on calm flat water. Realistic, powerful and serious. No people, no buildings, no text, no logos, no face on the ball.",
    "overlay": null,
    "dot": {
-    "does_en": "bobs calmly on the sea, sees the tall wave and races up the beach",
-    "causes_en": "we see the same wave turn from calm at sea to tall at the shore",
+    "does_en": "rides above one low smooth swell from the calm deep water beside the far ship all the way in to the beach",
+    "causes_en": "we see that the very same wave that was low and calm far out becomes a towering wall at the shore",
     "presence": "lead"
    },
    "scene_id": 8,
-   "first_cue": 26,
-   "last_cue": 28
+   "first_cue": 24,
+   "last_cue": 25
   },
   {
    "scene_id": 9,
-   "first_cue": 29,
-   "last_cue": 30,
+   "first_cue": 26,
+   "last_cue": 27,
    "render_method": "dot_cinematic_motion",
    "dot": {
     "does_en": "climbs from the empty beach up a green hill to the very top and rests there above the sea",

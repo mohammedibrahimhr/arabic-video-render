@@ -1,16 +1,16 @@
 {
- "fingerprint": "0d95fd1d73ab854ea1b987af5e0410df2f2b56ef37221237aac601095ab5b8f6",
+ "fingerprint": "a16dad1bf63c45f4cc947abd8f72cbc5ebd6898100ac46e0a3a41fa8d46c0d15",
  "provider": "fal_gemini",
  "voice": "Iapetus",
- "duration_seconds": 60.59,
+ "duration_seconds": 51.71,
  "duration_pass": true,
  "script_match": 0.986,
  "script_match_pass": true,
  "unsure_words": [],
- "audio_url": "https://github.com/mohammedibrahimhr/arabic-video-render/releases/download/dot-live-65aee4e90e7e2758/voice.wav",
- "preview_url": "https://github.com/mohammedibrahimhr/arabic-video-render/releases/download/dot-live-65aee4e90e7e2758/voice.mp3",
- "audio_sha256": "1185c868b1fb78b425ca271979cb7e41dad23570de0d28a187f66a92311e809e",
- "cost_usd": 0.0,
+ "audio_url": "https://github.com/mohammedibrahimhr/arabic-video-render/releases/download/dot-live-tsunami-clean-1/voice.wav",
+ "preview_url": "https://github.com/mohammedibrahimhr/arabic-video-render/releases/download/dot-live-tsunami-clean-1/voice.mp3",
+ "audio_sha256": "c7671acb96d619e72fd0fb28d0fb986755082b4bbb934439ca7a7d20be60d713",
+ "cost_usd": 0.045,
  "cues": [
   {
    "id": 1,
@@ -142,84 +142,63 @@
    "id": 19,
    "text_ar": "والعربيات تتكدّس.",
    "start": 33.86,
-   "end": 35.04,
+   "end": 35.1,
    "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
   },
   {
    "id": 20,
-   "text_ar": "الحقوني! أنا اتزنقت بين العربيتين!",
-   "start": 35.04,
-   "end": 38.64,
+   "text_ar": "نفس الحكاية قرب الشط.",
+   "start": 35.1,
+   "end": 36.48,
    "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
   },
   {
    "id": 21,
-   "text_ar": "أنا كويسة، محدش يقلق.",
-   "start": 38.64,
-   "end": 41.16,
+   "text_ar": "المية هناك مش عميقة،",
+   "start": 36.48,
+   "end": 37.82,
    "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
   },
   {
    "id": 22,
-   "text_ar": "نفس الحكاية قرب الشط.",
-   "start": 41.16,
-   "end": 42.54,
+   "text_ar": "فالمية اللي قدام تهدّى، واللي وراها تلحقها،",
+   "start": 37.82,
+   "end": 40.5,
    "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
   },
   {
    "id": 23,
-   "text_ar": "المية هناك مش عميقة،",
-   "start": 42.54,
-   "end": 43.88,
+   "text_ar": "فتتكوّم وتعلى.",
+   "start": 40.5,
+   "end": 42.28,
    "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
   },
   {
    "id": 24,
-   "text_ar": "فالمية اللي قدام تهدّى، واللي وراها تلحقها،",
-   "start": 43.88,
-   "end": 46.56,
+   "text_ar": "والنقطة المستخبية؟",
+   "start": 42.28,
+   "end": 43.38,
    "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
   },
   {
    "id": 25,
-   "text_ar": "فتتكوّم وتعلى.",
-   "start": 46.56,
-   "end": 48.34,
+   "text_ar": "إن نفس الموجة هادية في المية العميقة، ووحش عند الشط.",
+   "start": 43.38,
+   "end": 47.34,
    "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
   },
   {
    "id": 26,
-   "text_ar": "والنقطة المستخبية؟",
-   "start": 48.34,
-   "end": 49.44,
+   "text_ar": "بس لو إنت على الشط، حتى لو عندك مركب،",
+   "start": 47.34,
+   "end": 49.74,
    "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
   },
   {
    "id": 27,
-   "text_ar": "إن نفس الموجة هادية في المية العميقة، ووحش عند الشط.",
-   "start": 49.44,
-   "end": 53.71,
-   "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
-  },
-  {
-   "id": 28,
-   "text_ar": "حد يديني عوامة بسرعة!",
-   "start": 53.71,
-   "end": 56.22,
-   "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
-  },
-  {
-   "id": 29,
-   "text_ar": "بس لو إنت على الشط، حتى لو عندك مركب،",
-   "start": 56.22,
-   "end": 58.62,
-   "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
-  },
-  {
-   "id": 30,
    "text_ar": "سيبها واطلع لأعلى مكان.",
-   "start": 58.62,
-   "end": 60.59,
+   "start": 49.74,
+   "end": 51.71,
    "timing_source": "ACTUAL_AUDIO_ALIGNMENT"
   }
  ],
@@ -610,282 +589,217 @@
    "at": 34.4
   },
   {
-   "w": "الحقوني!",
-   "cue": 20,
-   "at": 35.04
-  },
-  {
-   "w": "أنا",
-   "cue": 20,
-   "at": 35.813
-  },
-  {
-   "w": "اتزنقت",
-   "cue": 20,
-   "at": 36.103
-  },
-  {
-   "w": "بين",
-   "cue": 20,
-   "at": 36.683
-  },
-  {
-   "w": "العربيتين!",
-   "cue": 20,
-   "at": 36.973
-  },
-  {
-   "w": "أنا",
-   "cue": 21,
-   "at": 38.64
-  },
-  {
-   "w": "كويسة،",
-   "cue": 21,
-   "at": 38.94
-  },
-  {
-   "w": "محدش",
-   "cue": 21,
-   "at": 39.54
-  },
-  {
-   "w": "يقلق.",
-   "cue": 21,
-   "at": 39.94
-  },
-  {
    "w": "نفس",
-   "cue": 22,
-   "at": 41.16
+   "cue": 20,
+   "at": 35.1
   },
   {
    "w": "الحكاية",
-   "cue": 22,
-   "at": 41.52
+   "cue": 20,
+   "at": 35.46
   },
   {
    "w": "قرب",
-   "cue": 22,
-   "at": 41.86
+   "cue": 20,
+   "at": 35.8
   },
   {
    "w": "الشط.",
-   "cue": 22,
-   "at": 42.06
+   "cue": 20,
+   "at": 36.0
   },
   {
    "w": "المية",
-   "cue": 23,
-   "at": 42.54
+   "cue": 21,
+   "at": 36.48
   },
   {
    "w": "هناك",
-   "cue": 23,
-   "at": 43.02
+   "cue": 21,
+   "at": 36.96
   },
   {
    "w": "مش",
-   "cue": 23,
-   "at": 43.3
+   "cue": 21,
+   "at": 37.24
   },
   {
    "w": "عميقة،",
-   "cue": 23,
-   "at": 43.44
+   "cue": 21,
+   "at": 37.38
   },
   {
    "w": "فالمية",
-   "cue": 24,
-   "at": 43.88
+   "cue": 22,
+   "at": 37.82
   },
   {
    "w": "اللي",
-   "cue": 24,
-   "at": 44.56
+   "cue": 22,
+   "at": 38.5
   },
   {
    "w": "قدام",
-   "cue": 24,
-   "at": 44.68
+   "cue": 22,
+   "at": 38.62
   },
   {
    "w": "تهدّى،",
-   "cue": 24,
-   "at": 44.94
+   "cue": 22,
+   "at": 38.88
   },
   {
    "w": "واللي",
-   "cue": 24,
-   "at": 45.34
+   "cue": 22,
+   "at": 39.28
   },
   {
    "w": "وراها",
-   "cue": 24,
-   "at": 45.82
+   "cue": 22,
+   "at": 39.76
   },
   {
    "w": "تلحقها،",
-   "cue": 24,
-   "at": 46.08
+   "cue": 22,
+   "at": 40.02
   },
   {
    "w": "فتتكوّم",
+   "cue": 23,
+   "at": 40.5
+  },
+  {
+   "w": "وتعلى.",
+   "cue": 23,
+   "at": 41.4
+  },
+  {
+   "w": "والنقطة",
+   "cue": 24,
+   "at": 42.28
+  },
+  {
+   "w": "المستخبية؟",
+   "cue": 24,
+   "at": 42.82
+  },
+  {
+   "w": "إن",
+   "cue": 25,
+   "at": 43.38
+  },
+  {
+   "w": "نفس",
+   "cue": 25,
+   "at": 43.82
+  },
+  {
+   "w": "الموجة",
+   "cue": 25,
+   "at": 44.1
+  },
+  {
+   "w": "هادية",
+   "cue": 25,
+   "at": 44.48
+  },
+  {
+   "w": "في",
+   "cue": 25,
+   "at": 44.84
+  },
+  {
+   "w": "المية",
+   "cue": 25,
+   "at": 44.96
+  },
+  {
+   "w": "العميقة،",
+   "cue": 25,
+   "at": 45.24
+  },
+  {
+   "w": "ووحش",
+   "cue": 25,
+   "at": 45.74
+  },
+  {
+   "w": "عند",
    "cue": 25,
    "at": 46.56
   },
   {
-   "w": "وتعلى.",
-   "cue": 25,
-   "at": 47.46
-  },
-  {
-   "w": "والنقطة",
-   "cue": 26,
-   "at": 48.34
-  },
-  {
-   "w": "المستخبية؟",
-   "cue": 26,
-   "at": 48.88
-  },
-  {
-   "w": "إن",
-   "cue": 27,
-   "at": 49.44
-  },
-  {
-   "w": "نفس",
-   "cue": 27,
-   "at": 49.88
-  },
-  {
-   "w": "الموجة",
-   "cue": 27,
-   "at": 50.16
-  },
-  {
-   "w": "هادية",
-   "cue": 27,
-   "at": 50.54
-  },
-  {
-   "w": "في",
-   "cue": 27,
-   "at": 50.9
-  },
-  {
-   "w": "المية",
-   "cue": 27,
-   "at": 51.02
-  },
-  {
-   "w": "العميقة،",
-   "cue": 27,
-   "at": 51.3
-  },
-  {
-   "w": "ووحش",
-   "cue": 27,
-   "at": 51.8
-  },
-  {
-   "w": "عند",
-   "cue": 27,
-   "at": 52.62
-  },
-  {
    "w": "الشط.",
-   "cue": 27,
-   "at": 52.76
-  },
-  {
-   "w": "حد",
-   "cue": 28,
-   "at": 53.71
-  },
-  {
-   "w": "يديني",
-   "cue": 28,
-   "at": 53.91
-  },
-  {
-   "w": "عوامة",
-   "cue": 28,
-   "at": 54.41
-  },
-  {
-   "w": "بسرعة!",
-   "cue": 28,
-   "at": 54.91
+   "cue": 25,
+   "at": 46.7
   },
   {
    "w": "بس",
-   "cue": 29,
-   "at": 56.22
+   "cue": 26,
+   "at": 47.34
   },
   {
    "w": "لو",
-   "cue": 29,
-   "at": 56.62
+   "cue": 26,
+   "at": 47.74
   },
   {
    "w": "إنت",
-   "cue": 29,
-   "at": 56.76
+   "cue": 26,
+   "at": 47.88
   },
   {
    "w": "على",
-   "cue": 29,
-   "at": 56.94
+   "cue": 26,
+   "at": 48.06
   },
   {
    "w": "الشط،",
-   "cue": 29,
-   "at": 57.04
+   "cue": 26,
+   "at": 48.16
   },
   {
    "w": "حتى",
-   "cue": 29,
-   "at": 57.32
+   "cue": 26,
+   "at": 48.44
   },
   {
    "w": "لو",
-   "cue": 29,
-   "at": 57.9
+   "cue": 26,
+   "at": 49.02
   },
   {
    "w": "عندك",
-   "cue": 29,
-   "at": 58.02
+   "cue": 26,
+   "at": 49.14
   },
   {
    "w": "مركب،",
-   "cue": 29,
-   "at": 58.26
+   "cue": 26,
+   "at": 49.38
   },
   {
    "w": "سيبها",
-   "cue": 30,
-   "at": 58.62
+   "cue": 27,
+   "at": 49.74
   },
   {
    "w": "واطلع",
-   "cue": 30,
-   "at": 59.22
+   "cue": 27,
+   "at": 50.34
   },
   {
    "w": "لأعلى",
-   "cue": 30,
-   "at": 59.82
+   "cue": 27,
+   "at": 50.94
   },
   {
    "w": "مكان.",
-   "cue": 30,
-   "at": 60.16
+   "cue": 27,
+   "at": 51.28
   }
  ],
- "speech_end": 60.44,
+ "speech_end": 51.56,
  "scenes": [
   {
    "scene_id": 1,
@@ -920,24 +834,24 @@
   {
    "scene_id": 6,
    "start": 28.66,
-   "dur": 12.52,
-   "generate_seconds": 12
+   "dur": 9.18,
+   "generate_seconds": 9
   },
   {
    "scene_id": 7,
-   "start": 41.18,
-   "dur": 7.18,
-   "generate_seconds": 7
+   "start": 37.84,
+   "dur": 4.46,
+   "generate_seconds": 5
   },
   {
    "scene_id": 8,
-   "start": 48.36,
-   "dur": 7.88,
-   "generate_seconds": 8
+   "start": 42.3,
+   "dur": 5.06,
+   "generate_seconds": 5
   },
   {
    "scene_id": 9,
-   "start": 56.24,
+   "start": 47.36,
    "dur": 4.67,
    "generate_seconds": 5
   }
@@ -945,8 +859,8 @@
  "quote": {
   "model": "meta/muse-video-2/text-to-video",
   "usd_per_second": 0.04,
-  "seconds": 52,
-  "first_pass_usd": 2.08,
-  "with_retakes_usd": 2.81
+  "seconds": 53,
+  "first_pass_usd": 2.12,
+  "with_retakes_usd": 2.86
  }
 }

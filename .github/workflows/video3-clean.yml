@@ -1,11 +1,11 @@
-name: full-gags
+name: video3-clean
 on:
   push:
-    branches: [full-tsunami-gags]
+    branches: [video3-clean]
 permissions:
   contents: write
 concurrency:
-  group: full-tsunami-gags
+  group: video3-clean
   cancel-in-progress: false
 jobs:
   engine:
