@@ -143,7 +143,7 @@
    "first_cue": 1,
    "last_cue": 3,
    "render_method": "dot_cinematic_motion",
-   "prompt_en": "Inside a narrow cylindrical steel pressure chamber on a ship: white curved metal walls, two bunk beds, pipes and gauges, one small thick round window, one heavy round steel door with a wheel handle, closed. Start: a professional diver in a plain t-shirt sits quietly on the edge of a bunk. Action: the camera follows along the wall from the diver to the door. End: the heavy closed door fills the frame, the diver behind in soft focus. The glowing orange ball glides slowly along the curved steel wall of the chamber to the closed round door and stops right in front of its handle. Consistency: the same professional diver, a man in his thirties with short dark hair and a short beard. No flags, no text, no logos.",
+   "prompt_en": "Inside a narrow cylindrical steel pressure chamber on a ship: white curved metal walls, two bunk beds, pipes and gauges, one small thick round window, one heavy round steel door with a wheel handle, closed. Start: a professional diver in a plain grey t-shirt sits quietly on the edge of a bunk, seen from the front. Action: the camera drifts slowly along the wall from the diver to the door. End: the heavy closed round door is large in the frame. The door stays firmly shut the whole time. The glowing orange ball glides slowly along the curved steel wall of the chamber to the closed round door and stops right in front of its handle. Consistency: the same professional diver, a man in his thirties with short dark hair and a short beard. No flags, no text, no logos.",
    "overlay": null,
    "dot": {
     "does_en": "glides slowly along the curved steel wall of the chamber to the closed round door and stops right in front of its handle",
@@ -169,7 +169,7 @@
    "first_cue": 7,
    "last_cue": 10,
    "render_method": "dot_cinematic_motion",
-   "prompt_en": "The deep dark sea floor, almost black water with drifting particles. Start: darkness with a faint shape of a large steel pipe on the bottom. Action: a commercial diver tightening a big bolt on the pipe comes into view, then the camera tilts up. End: the diver is tiny at the bottom under an immense dark column of water. The glowing orange ball sinks down through black water like a lamp and lands beside a working diver on the sea floor. Consistency: commercial diver in a dark grey heavy diving suit with a closed metal helmet with a round clear faceplate, connected by one thick hose. No flags, no text, no logos.",
+   "prompt_en": "The deep dark sea floor, almost black water with drifting particles. Start: a commercial diver kneels on the sea floor and turns a big wrench on a large steel pipe, lit only by the ball and his helmet lamp. Action: he keeps working while the camera slowly pulls back and up, and he gets smaller and smaller. End: he is a tiny figure at the bottom of the tall frame under an immense dark column of water. The glowing orange ball sinks down through black water like a lamp and lands beside a working diver on the sea floor. Consistency: commercial diver in a dark grey heavy diving suit with a closed metal helmet with a round clear faceplate, connected by one thick hose. No flags, no text, no logos.",
    "overlay": null,
    "dot": {
     "does_en": "sinks down through black water like a lamp and lands beside a working diver on the sea floor",
@@ -234,7 +234,7 @@
    "first_cue": 20,
    "last_cue": 24,
    "render_method": "dot_cinematic_motion",
-   "prompt_en": "Start: a closed round steel diving capsule with small lit portholes hangs on thick cables just above the dark sea floor. Action: it rises steadily through the water, up through a square opening of water in the middle of a work ship. End: inside the ship's hall the wet capsule is joined tightly, metal ring to metal ring, to the side of a long white cylindrical steel chamber. The glowing orange ball sinks beside a closed round diving capsule at the sea floor, then leads it straight up through the water into the ship. The capsule stays closed the whole time. No flags, no text, no logos.",
+   "prompt_en": "Start: a closed round white steel diving capsule with small lit portholes hangs on one thick steel cable just above the dark deep sea floor. Action: it is pulled straight up through the water, dark turning to blue, and breaks the surface inside a square pool of water in the middle of a work ship's hall, water streaming off it. End: hanging in the bright hall, the wet capsule moves sideways and its round metal ring presses tightly onto the matching round ring of a long white cylindrical steel chamber. The glowing orange ball sinks beside a closed round diving capsule at the sea floor, then leads it straight up through the water into the ship. The capsule stays closed the whole time. No flags, no text, no logos.",
    "overlay": null,
    "dot": {
     "does_en": "sinks beside a closed round diving capsule at the sea floor, then leads it straight up through the water into the ship",
@@ -247,7 +247,7 @@
    "first_cue": 25,
    "last_cue": 32,
    "render_method": "dot_cinematic_motion",
-   "prompt_en": "Inside a narrow cylindrical steel pressure chamber on a ship: white curved metal walls, bunk beds, pipes and gauges, one small round window, one heavy round steel door. Start: the diver lies relaxed on his bunk reading a book. Action: he puts the book away, stands and walks to the door, which slowly swings open. End: he stands in the open doorway smiling, the sea and evening sky in front of him. The glowing orange ball floats calmly inside the chamber beside the diver and at last glides out through the round door as it opens. Consistency: the same professional diver, a man in his thirties with short dark hair and a short beard. No flags, no text, no logos.",
+   "prompt_en": "Inside a narrow cylindrical steel pressure chamber on a ship: white curved metal walls, bunk beds, pipes and gauges, one small round window, one heavy round steel door. Start: the diver in a plain grey t-shirt lies relaxed on his bunk reading a book, the round door closed. Action: for most of the shot he rests and reads calmly while soft light through the small window changes from day to night to day; near the end he puts the book down and stands up. End: the heavy round door slowly swings open, warm daylight pours in and he steps out through it with a relieved smile, the calm sea visible outside. The glowing orange ball floats calmly inside the chamber beside the diver and at last glides out through the round door as it opens. Consistency: the same professional diver, a man in his thirties with short dark hair and a short beard. No flags, no text, no logos.",
    "overlay": null,
    "dot": {
     "does_en": "floats calmly inside the chamber beside the diver and at last glides out through the round door as it opens",
