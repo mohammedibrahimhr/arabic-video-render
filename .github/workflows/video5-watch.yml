@@ -1,11 +1,11 @@
-name: video4-diver
+name: video5-watch
 on:
   push:
-    branches: [video4-diver]
+    branches: [video5-watch]
 permissions:
   contents: write
 concurrency:
-  group: video4-diver
+  group: video5-watch
   cancel-in-progress: false
 jobs:
   engine:
@@ -21,6 +21,6 @@ jobs:
         with: { python-version: "3.11", cache: pip, cache-dependency-path: dot_engine/requirements*.txt }
       - run: |
           pip install -q -r dot_engine/requirements.txt
-          if grep -q '"voice"' diver/stage.json; then pip install -q -r dot_engine/requirements-voice.txt; fi
+          if grep -q '"voice"' watch/stage.json; then pip install -q -r dot_engine/requirements-voice.txt; fi
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-      - run: python diver/run.py
+      - run: python watch/run.py
