@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "scene_id": 6,
+  "attempt": 2,
+  "prompt_en": "Top-down drone view, camera pointing straight down at a perfectly straight desert road that runs vertically through the middle of the tall frame, from the bottom edge to the top edge. Five plain unbranded cars, white, grey and dark blue, drive upward along the road in the right-hand lane, single file, every car pointing exactly toward the top of the frame and staying perfectly in line with the road the whole time. Start: the five cars are moving, spread far apart with big even gaps, the glowing orange ball flying a little ahead of the first car near the top. Action: the ball stops in the air, the first car brakes in its lane, and the cars behind it keep coming straight up the same lane and close the gaps one after another. End: all five cars stand still in one short straight line, nose to tail, very close but not touching, all pointing to the top of the frame, with the ball just ahead of the first car. No car turns, no car stands sideways, no car leaves its lane, the other lane stays empty. No badges, no text, no people."
+ },
+ {
+  "scene_id": 3,
+  "attempt": 2,
+  "prompt_en": "A small Japanese fishing town the morning after a flood, calm grey light, nobody in the frame. Typical small Japanese houses with dark grey ceramic tiled roofs, plain plaster and dark wood walls and sliding windows stand close together along a narrow street, with concrete utility poles and overhead wires. Start: an empty wet street with puddles and scattered planks, the glowing orange ball rolling along it. Action: the camera follows the ball down the street until it stops under a huge dark steel hull, then the camera rises along the hull. End: a large steel fishing ship stands upright on land, right between the Japanese tiled roofs, far from the sea, and the ball is still in view on the ground in front of it. No people, no bodies, no flags, no writing, no signs, no logos."
+ }
+]
