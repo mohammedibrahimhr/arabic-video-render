@@ -192,8 +192,8 @@
   },
   {
    "scene_id": 7,
-   "first_cue": 22,
-   "last_cue": 25,
+   "first_cue": 20,
+   "last_cue": 23,
    "render_method": "dot_cinematic_motion",
    "dot": {
     "does_en": "run in along the water in an evenly spaced row, slow down over the rising sea floor and bunch together into a tall heap",

@@ -1,5 +1,5 @@
 {
- "fingerprint": "a16dad1bf63c45f4cc947abd8f72cbc5ebd6898100ac46e0a3a41fa8d46c0d15",
+ "fingerprint": "601e955f0379e7acfe22c13beb5ea72beb6ddeff38d736a3b2ae9bf4fe52fae2",
  "provider": "fal_gemini",
  "voice": "Iapetus",
  "duration_seconds": 51.71,
@@ -7,8 +7,8 @@
  "script_match": 0.986,
  "script_match_pass": true,
  "unsure_words": [],
- "audio_url": "https://github.com/mohammedibrahimhr/arabic-video-render/releases/download/dot-live-tsunami-clean-1/voice.wav",
- "preview_url": "https://github.com/mohammedibrahimhr/arabic-video-render/releases/download/dot-live-tsunami-clean-1/voice.mp3",
+ "audio_url": "https://github.com/mohammedibrahimhr/arabic-video-render/releases/download/dot-live-tsunami-clean-2/voice.wav",
+ "preview_url": "https://github.com/mohammedibrahimhr/arabic-video-render/releases/download/dot-live-tsunami-clean-2/voice.mp3",
  "audio_sha256": "c7671acb96d619e72fd0fb28d0fb986755082b4bbb934439ca7a7d20be60d713",
  "cost_usd": 0.045,
  "cues": [
@@ -834,14 +834,14 @@
   {
    "scene_id": 6,
    "start": 28.66,
-   "dur": 9.18,
-   "generate_seconds": 9
+   "dur": 6.46,
+   "generate_seconds": 6
   },
   {
    "scene_id": 7,
-   "start": 37.84,
-   "dur": 4.46,
-   "generate_seconds": 5
+   "start": 35.12,
+   "dur": 7.18,
+   "generate_seconds": 7
   },
   {
    "scene_id": 8,
@@ -859,8 +859,8 @@
  "quote": {
   "model": "meta/muse-video-2/text-to-video",
   "usd_per_second": 0.04,
-  "seconds": 53,
-  "first_pass_usd": 2.12,
-  "with_retakes_usd": 2.86
+  "seconds": 52,
+  "first_pass_usd": 2.08,
+  "with_retakes_usd": 2.81
  }
 }

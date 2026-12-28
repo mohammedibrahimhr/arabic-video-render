@@ -4,7 +4,7 @@ sys.path.insert(0, "dot_engine")
 import engine as E
 
 def main():
-    JOB, OLD = "live-tsunami-clean-1", "https://github.com/mohammedibrahimhr/arabic-video-render/releases/download/dot-live-tsunami-gags-1/"
+    JOB, OLD = "live-tsunami-clean-2", "https://github.com/mohammedibrahimhr/arabic-video-render/releases/download/dot-live-tsunami-gags-1/"
     store = E.Store(JOB, "work", os.environ["GITHUB_REPOSITORY"])
     if "voice.json" not in store.names():
         keep = [f"{a}s0{i}-1.{b}" for i in (1, 2, 3, 4, 5, 7, 9) for a, b in (("", "mp4"), ("ledger-", "json"))]
