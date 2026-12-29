@@ -15,8 +15,9 @@ def get(u, b=None):
 if subprocess.run(["gh", "release", "view", TAG], capture_output=True).returncode == 0: sys.exit("already made; not paying twice")
 p = [x for x in get("https://api.fal.ai/v1/models/pricing?endpoint_id=" + EP)["prices"] if x["endpoint_id"] == EP][0]
 print("price", p, "chars", len(TEXT))
-if "1000" not in str(p["unit"]) and "character" not in str(p["unit"]).lower(): sys.exit("unexpected price unit")
-each = p["unit_price"] * (len(TEXT) / 1000 if p["unit_price"] > .001 else len(TEXT)); total = each * len(VOICES)
+if p["currency"] != "USD" or not ((p["unit"] == "units" and p["unit_price"] == 1) or "character" in str(p["unit"]).lower()): sys.exit("unexpected price unit")
+PER_1000 = .05   # fal page lists 0.045 USD per 1000 spoken characters; the style text is free
+each = PER_1000 * len(TEXT) / 1000; total = each * len(VOICES)
 print("total usd", round(total, 4))
 if total > CAP: sys.exit("over the approved cap; nothing bought")
 subprocess.run(["gh", "release", "create", TAG, "--title", TAG, "--notes", "Voice audition only.", "--prerelease", "--target", os.environ["GITHUB_SHA"]], check=True)  # marks the purchase before it happens
