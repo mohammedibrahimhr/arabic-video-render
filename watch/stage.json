@@ -1,1 +1,9 @@
-{"job_id": "live-watch-1", "stage": "clips", "max_usd": 3.19}
+{
+ "job_id": "live-watch-1",
+ "stage": "clips",
+ "max_usd": 3.19,
+ "retakes": [
+  {"scene_id": 1, "attempt": 2, "prompt_en": "Extreme close-up on a watchmaker's bench: a small quartz watch movement without its dial lies flat on dark felt, its metal plate, a small battery and a few tiny brass gears open to view, with three thin black hands still mounted on its centre. Start: the thin second hand is ticking, and the fingertips of a watchmaker bring fine steel tweezers to a tiny shiny metal cylinder, the size of a grain of rice, lying in its slot at the edge of the movement. Action: the tweezers pull the tiny cylinder out of its slot and lift it up toward the camera. End: the tiny cylinder is held in the tweezers, sharp and large in the foreground, and the whole watch movement behind it is completely still. The glowing orange ball touches the tiny cylinder and rides beside it as it is lifted out. Only the fingertips are visible, no face. No brand, no text, no numbers, no logos."},
+  {"scene_id": 7, "attempt": 2, "prompt_en": "Extreme macro of a white watch dial seen from above: only the thin black tip of one single second hand and a row of small black minute marks are visible, no other hands in the frame. Start: the tip points exactly at one mark and stands perfectly still, the glowing orange ball hangs beside it. Action: the ball taps the tip, the tip snaps in one quick jerk to the very next mark and stops dead there. Then the camera sinks through the dial to brass gear wheels behind it: a small wheel turning fast drives a big wheel turning slowly, teeth meshing. End: the gears turn steadily together with the ball resting beside the big wheel. The glowing orange ball taps the hand, then leads the camera down to the gears. No brand, no text, no numbers, no logos."}
+ ]
+}
