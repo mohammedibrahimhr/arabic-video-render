@@ -1,0 +1,6 @@
+import {chromium} from 'playwright-core';import {spawn} from 'child_process';import fs from 'fs';
+const [,,a,b,out]=process.argv;const br=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']});const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.log('ERR',e.message);process.exit(1)});
+await p.goto('file:///home/claude/anim/page.html');await p.evaluate(()=>Promise.all([document.fonts.load('800 90px Baloo','ابت'),document.fonts.load('700 90px Baloo','ابت'),document.fonts.load('800 90px BalooL','123')]));
+const f=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-vf','scale=in_range=pc:out_range=tv,format=yuv420p','-c:v','libx264','-crf','19','-preset','veryfast','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-color_range','tv',out+'.tmp.mp4'],{stdio:['pipe','inherit','inherit']});
+for(let i=+a;i<+b;i++){const d=await p.evaluate(t=>jpg(t,.92),i/30);if(!f.stdin.write(Buffer.from(d,'base64')))await new Promise(r=>f.stdin.once('drain',r))}
+f.stdin.end();await new Promise((r,j)=>f.on('close',c=>c?j(c):r()));fs.renameSync(out+'.tmp.mp4',out);await br.close();
