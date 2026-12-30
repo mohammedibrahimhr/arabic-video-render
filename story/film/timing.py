@@ -21,6 +21,10 @@ for (t,n),c in zip(raw,a['cues']):
     at=0 if not sc else round(c['start']+LEAD-.12,3)
     if sc and sc[-1]['n']==n: continue
     sc.append({'n':n,'at':at})
+cue=lambda i:round(a['cues'][i-1]['start']+LEAD-.12,3)
+sc[0]['at']=1.7;sc.insert(0,{'n':'cold','at':0})
+k=[s['n'] for s in sc].index('reveal2');T1=sc[k]['at'];word=next(w for w in W if w['w'].startswith('وبيتكلموا'));sc[k]['at']=round(word['at']+LEAD-.12,3);sc.insert(k,{'n':'clothes','at':T1})
+k=[s['n'] for s in sc].index('ask');sc.insert(k+1,{'n':'askclose','at':cue(15)})
 for i,s in enumerate(sc): s['end']=sc[i+1]['at'] if i+1<len(sc) else D
 wipe={'field':'#2a1836','house':'#0a0a20','boy':'#080a1c','land':'#04201e','theory':'#4a2c18','you':'#2a1420','ask':'#1c1220'}
 for s in sc: 

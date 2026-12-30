@@ -40,12 +40,12 @@ function face(c,r,o){const lx=(o.lx||0)*r*.26,ly=(o.ly||0)*r*.2,sk=o.skin,e=o.ey
 }
 // o: x,y,s,kind(man|woman|boy|girl|monk|rich),skin,cloth,cloth2,hair,hat,L,R (hand targets),lean,bob,face opts
 function person(c,o){const kid=o.kind==='boy'||o.kind==='girl',teen=o.grow||0;const sh=kid?lerp(-215,-330,teen):-375,hr=kid?lerp(94,88,teen):84,hw=kid?lerp(92,104,teen):128,sw=kid?lerp(58,72,teen):88;const br=Math.sin(T*2.2+(o.seed||0))*3;
- c.save();c.translate(o.x,o.y);c.scale((o.flip?-1:1)*(o.s||1),(o.s||1)*(o.sq||1));c.rotate(o.lean||0);
+ c.save();c.translate(o.x,o.y);c.scale((o.flip?-1:1)*(o.s||1),(o.s||1)*(o.sq||1));c.rotate((o.lean||0)+nz(T*.55,(o.seed||0)+40)*.022);
  const sk=o.skin||'#e8b48c',cl=o.cloth||'#7a5a3c';
  if(o.shadow!==0){c.fillStyle='rgba(15,8,30,.28)';c.beginPath();c.ellipse(0,4,hw*1.25,20,0,0,TAU);c.fill()}
  const st=o.walk?Math.sin(o.walk):0;
  for(const s of[-1,1]){const f=P(p=>{const fx=s*hw*.38+st*s*26,fy=-Math.max(0,st*s)*18;p.roundRect(fx-24,-46+fy,50,46,[10,18,12,12])});shp(c,f,o.boot||'#4a3428',{sh:8,rim:0})}
- const L=o.L||[-hw*.95,-150*(kid?.62:1)],R=o.R||[hw*.95,-150*(kid?.62:1)],aw=kid?36:46;
+ const gx=nz(T*.9,(o.seed||0)+60)*9,gy=nz(T*1.1,(o.seed||0)+70)*9;let L=o.L||[-hw*.95,-150*(kid?.62:1)],R=o.R||[hw*.95,-150*(kid?.62:1)];if(!o.still){L=[L[0]+gx,L[1]+gy];R=[R[0]-gy,R[1]+gx]}const aw=kid?36:46;
  if(o.back)o.back(c);
  if(o.armsBehind){limb(c,-sw*.8,sh+42,L[0],L[1],-22,aw,o.cloth2||cl,1,sk);limb(c,sw*.8,sh+42,R[0],R[1],22,aw,o.cloth2||cl,1,sk)}
  const b=P(p=>{p.moveTo(-sw+j(1),sh+30+br);p.quadraticCurveTo(-sw*.7,sh-8+br,0,sh-10+br);p.quadraticCurveTo(sw*.7,sh-8+br,sw+j(2),sh+30+br);p.quadraticCurveTo(hw*.92,-150,hw+j(3)+st*10,-30);for(let i=1;i<6;i++)p.lineTo(lerp(hw,-hw,i/6)+st*8,-30+(i%2?10:-2)+j(i+4,1.5));p.lineTo(-hw+j(5)+st*10,-30);p.quadraticCurveTo(-hw*.92,-150,-sw+j(1),sh+30+br);p.closePath()});
@@ -56,7 +56,7 @@ function person(c,o){const kid=o.kind==='boy'||o.kind==='girl',teen=o.grow||0;co
  if(!o.armsBehind){limb(c,-sw*.85,sh+44+br,L[0],L[1],o.bL??-26,aw,o.cloth2||cl,1,sk);limb(c,sw*.85,sh+44+br,R[0],R[1],o.bR??26,aw,o.cloth2||cl,1,sk)}
  if(o.front)o.front(c);
  // head
- c.translate(0,sh-hr*.86+br*1.3);c.rotate((o.tilt||0)+nz(T*.5,o.seed||1)*.02);const r=hr,lx=(o.lx||0);
+ c.translate(0,sh-hr*.86+br*1.3);c.rotate((o.tilt||0)+nz(T*.6,o.seed||1)*.055);const r=hr,lx=(o.lx||0);
  const hair=o.hair||'#5a3a22';
  if(o.scarf){const l=1.1;shp(c,P(p=>{p.moveTo(-r*1.08,-r*.2);p.quadraticCurveTo(-r*1.25,r*.7,-r*.9,r*l);p.quadraticCurveTo(0,r*(l+.12),r*.9,r*l);p.quadraticCurveTo(r*1.25,r*.7,r*1.08,-r*.2);p.closePath()}),o.scarf,{sh:12})}
  else if(o.kind==='woman'||o.kind==='girl'){for(const q of[-1,1]){const sw=nz(T*.9,3+q)*7;shp(c,P(p=>{p.moveTo(q*r*.72,-r*.35);p.bezierCurveTo(q*r*1.45,-r*.1,q*r*1.42,r*.75,q*r*1.2+sw,r*1.12);p.quadraticCurveTo(q*r*.98+sw,r*1.22,q*r*.84+sw,r*1.05);p.bezierCurveTo(q*r*.95,r*.7,q*r*.8,r*.2,q*r*.72,-r*.35)}),mix(hair,'#000000',.12),{sh:9});shp(c,P(p=>{p.moveTo(q*r*.84+sw,r*1.12);p.lineTo(q*r*1.18+sw,r*1.18);p.quadraticCurveTo(q*r*1.22+sw,r*1.5,q*r*1.02+sw*1.5,r*1.62);p.quadraticCurveTo(q*r*.8+sw,r*1.42,q*r*.84+sw,r*1.12)}),hair,{sh:6});shp(c,rr(q*r*1.01+sw-r*.2,r*1.05,r*.4,r*.13,8),o.tie||'#e8c25a',{sh:3,ln:5,rim:0})}}

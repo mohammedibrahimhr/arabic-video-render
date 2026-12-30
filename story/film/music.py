@@ -34,7 +34,7 @@ ch={'Dm':[38,50,57,62,65],'Bb':[34,46,53,58,62],'F':[41,53,57,60,65],'C':[36,48,
 prog=['Dm','Bb','Gm','F','C','Dm','Bb','A','Dm','Bb','Gm','Dm','F','C','Bb','Gm','A','Bb','C','Dm','Bb','A','Dm','Dm']
 # arpeggio density per bar: 0 silence, 1 sparse, 2 half notes moving, 3 full
 def dens(t):
-    for a,b in[('hook',1),('witness',1),('field',3),('pit',1),('reveal',2),('reveal2',3),('house',2),('table',2),('beans',1),('beans2',3),('boy',0),('girl',3),('ask',1),('land',2),('bells',2),('flash',3),('theory',3),('theory2',2),('you',2),('end',1)]:
+    for a,b in[('hook',1),('witness',1),('field',3),('pit',1),('reveal',2),('cold',0),('clothes',2),('reveal2',3),('house',2),('table',2),('beans',1),('beans2',3),('boy',0),('girl',3),('ask',1),('askclose',0),('land',2),('bells',2),('flash',3),('theory',3),('theory2',2),('you',2),('end',1)]:
         if at[a]<=t<en[a]: return b
     return 1
 pat=[1,2,3,4,3,2,3,2]
@@ -66,14 +66,15 @@ def boom(t,g=.7):
 for s in TL['sc']:
     if s.get('wipe'): whoosh(s['at'],.32)
 for i in range(16): 
-    t=.15+i*.17
-    if t<at['witness']*.52: put(sfx,env(bp(noise(.11),2600,7000),.02,.06),t,.05*rng.uniform(.6,1.2),.2)
+    t=1.8+i*.17
+    if t<at['hook']+.52*(en['hook']-at['hook']): put(sfx,env(bp(noise(.11),2600,7000),.02,.06),t,.05*rng.uniform(.6,1.2),.2)
 put(sfx,env(lp(hp(noise(at['house']-at['field']),160),720),.8,.9),at['field'],.16)
 put(sfx,env(lp(hp(noise(D-at['you']),160),620),.8,.9),at['you'],.14);put(sfx,env(lp(hp(noise(en['flash']-at['flash']),160),720),.2,.6),at['flash'],.14)
 for i in range(4): put(sfx,env(bp(noise(.22),1800,6000),.1,.1),at['field']+.35+i*.98,.14,(-1)**i*.4)
 hit=at['reveal']+.42*(en['reveal']-at['reveal']);whoosh(hit,.35,.9,700);boom(hit,.85)
 wc=lambda n:load(V+f'Idiophones/Struck Idiophones/Mark Trees/Legacy/windchimes_{n}.wav')
 def chime(n,t,g): x=wc(n);put(sfx,x/np.abs(x).max(),t,g)
+boom(.44,.55);chime('fastAsc1',.40,.13);whoosh(.40,.2,.5,800);whoosh(1.72,.2,.35,1000)
 chime('fastAsc1',hit-.05,.16);chime('slowDesc1',at['boy']+.9,.13);chime('slowAsc1',at['girl']+1.0,.10);chime('desc1',at['land']+.1,.13)
 hm=[V+f'Membranophones/Struck Membranophones/Frame Drum/HDrumS_HitMuted_v2_rr{i}_Sum.wav' for i in(1,2)]
 def tap(t,g=.2,i=0): x=load(hm[i%2]);put(sfx,x/np.abs(x).max(),t,g)
