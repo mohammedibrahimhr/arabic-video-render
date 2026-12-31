@@ -1,6 +1,6 @@
 {
  "title_ar": "ليه السخان بينقّط فوق راسك؟",
- "voiceover_ar": "السخان الكهربا ده بينقّط فوق راسك. ولو منعت النقطة دي إنها تنزل، السخان ممكن ينفجر! هتقول أكيد السخان بايظ. غالبًا لأ! لو بينقّط وهو بيسخّن، ده طبيعي. المية لما بتسخن، بتتمدد. في سخان 50 لتر، بتزيد حوالي لتر. والخزان أصلًا مليان على آخره. زي شنطة سفر مقفولة بالعافية، وعايز تدخّل فيها جاكت كمان. طب المية الزيادة دي تروح فين؟ تخرج من صمام أمان صغير، مستخبي تحت السخان! جواه سوستة قافلاه. لما الضغط يعلى، المية تزق السوستة، فالصمام يفتح سِنّة، وينزّل شوية مية، نقطة ورا نقطة، لحد ما الضغط يقل. تخيّل بقى حد زهق من التنقيط، فسدّ فتحة الصمام اللي المية بتنزل منها. الضغط مالوش مخرج! ولو الثرموستات عطل، وفاصل الحرارة كمان مافصلش، المية اللي جوه الخزان تعدّي 100 درجة، وهي لسه مية، لأنها محبوسة تحت ضغط. ولو الخزان اتشق، الضغط يروح فجأة، وجزء من المية دي يتحوّل لبخار في لحظة. واللتر الواحد من المية، لما يبقى بخار، بياخد مكان حوالي 1600 لتر! عشان كده، لو المية بتنزل من جسم السخان نفسه، أو بينقّط على طول حتى وهو مطفي، أو المية نازلة مغلية، افصل الكهربا وكلّم فني. والنقطة المستخبية؟ المرة دي نقطة بجد. نقطة المية اللي بتضايقك، هي نفسها اللي بتحميك.",
+ "voiceover_ar": "السخان الكهربا ده بينقّط فوق راسك. ولو منعت النقطة دي إنها تنزل، السخان ممكن ينفجر! هتقول أكيد السخان بايظ. غالبًا لأ! لو بينقّط وهو بيسخّن، ده طبيعي. المية لما بتسخن، بتتمدد. والخزان أصلًا مليان على آخره. زي شنطة سفر مقفولة بالعافية، وعايز تدخّل فيها جاكت كمان. طب المية الزيادة دي تروح فين؟ تخرج من صمام أمان صغير، مستخبي تحت السخان! لما الضغط يعلى، الصمام يفتح سِنّة، وينزّل شوية مية، نقطة ورا نقطة، لحد ما الضغط يقل. تخيّل بقى حد زهق من التنقيط، فسدّ فتحة الصمام اللي المية بتنزل منها. الضغط مالوش مخرج! ولو الثرموستات عطل، وفاصل الحرارة كمان مافصلش، المية اللي جوه الخزان تعدّي 100 درجة. ولو الخزان اتشق، الضغط يروح فجأة، وجزء من المية دي يتحوّل لبخار في لحظة. عشان كده، لو المية بتنزل من جسم السخان نفسه، أو بينقّط على طول حتى وهو مطفي، أو المية نازلة مغلية، افصل الكهربا وكلّم فني. والنقطة المستخبية؟ المرة دي نقطة بجد. نقطة المية اللي بتضايقك، هي نفسها اللي بتحميك.",
  "cues": [
   {
    "id": 1,
@@ -38,134 +38,110 @@
   },
   {
    "id": 8,
-   "text_ar": "في سخان 50 لتر، بتزيد حوالي لتر.",
-   "spoken_ar": "في سَخّان 50 لتر، بتزيد حوالي لتر."
-  },
-  {
-   "id": 9,
    "text_ar": "والخزان أصلًا مليان على آخره.",
    "spoken_ar": "والخَزّان أصلًا مليان على آخره."
   },
   {
-   "id": 10,
+   "id": 9,
    "text_ar": "زي شنطة سفر مقفولة بالعافية،"
   },
   {
-   "id": 11,
+   "id": 10,
    "text_ar": "وعايز تدخّل فيها جاكت كمان."
   },
   {
-   "id": 12,
+   "id": 11,
    "text_ar": "طب المية الزيادة دي تروح فين؟",
    "spoken_ar": "طب المَيّة الزيادة دي تروح فين؟"
   },
   {
-   "id": 13,
+   "id": 12,
    "text_ar": "تخرج من صمام أمان صغير،",
    "spoken_ar": "تُخرُج من صِمام أمان صغير،"
   },
   {
-   "id": 14,
+   "id": 13,
    "text_ar": "مستخبي تحت السخان!",
    "spoken_ar": "مستخبي تحت السَّخّان!"
   },
   {
+   "id": 14,
+   "text_ar": "لما الضغط يعلى،",
+   "spoken_ar": "لما الضغط يِعلى،"
+  },
+  {
    "id": 15,
-   "text_ar": "جواه سوستة قافلاه.",
-   "spoken_ar": "جُوّاه سُوستة قافلاه."
+   "text_ar": "الصمام يفتح سِنّة، وينزّل شوية مية،",
+   "spoken_ar": "الصِّمام يفتح سِنّة، وينَزِّل شوية مَيّة،"
   },
   {
    "id": 16,
-   "text_ar": "لما الضغط يعلى، المية تزق السوستة،",
-   "spoken_ar": "لما الضغط يِعلى، المَيّة تزُقّ السُّوستة،"
-  },
-  {
-   "id": 17,
-   "text_ar": "فالصمام يفتح سِنّة، وينزّل شوية مية،",
-   "spoken_ar": "فالصِّمام يفتح سِنّة، وينَزِّل شوية مَيّة،"
-  },
-  {
-   "id": 18,
    "text_ar": "نقطة ورا نقطة، لحد ما الضغط يقل.",
    "spoken_ar": "نقطة ورا نقطة، لحد ما الضغط يِقِلّ."
   },
   {
-   "id": 19,
+   "id": 17,
    "text_ar": "تخيّل بقى حد زهق من التنقيط،"
   },
   {
-   "id": 20,
+   "id": 18,
    "text_ar": "فسدّ فتحة الصمام اللي المية بتنزل منها.",
    "spoken_ar": "فسَدّ فتحة الصِّمام اللي المَيّة بتنزل منها."
   },
   {
-   "id": 21,
+   "id": 19,
    "text_ar": "الضغط مالوش مخرج!"
   },
   {
-   "id": 22,
+   "id": 20,
    "text_ar": "ولو الثرموستات عطل، وفاصل الحرارة كمان مافصلش،",
    "spoken_ar": "ولو الثرموستات عِطِل، وفاصِل الحرارة كمان مافَصَلش،"
   },
   {
-   "id": 23,
-   "text_ar": "المية اللي جوه الخزان تعدّي 100 درجة،",
-   "spoken_ar": "المَيّة اللي جُوّه الخَزّان تعَدّي 100 درجة،"
+   "id": 21,
+   "text_ar": "المية اللي جوه الخزان تعدّي 100 درجة.",
+   "spoken_ar": "المَيّة اللي جُوّه الخَزّان تعَدّي 100 درجة."
   },
   {
-   "id": 24,
-   "text_ar": "وهي لسه مية، لأنها محبوسة تحت ضغط.",
-   "spoken_ar": "وهي لسه مَيّة، لأنها محبوسة تحت ضغط."
-  },
-  {
-   "id": 25,
+   "id": 22,
    "text_ar": "ولو الخزان اتشق، الضغط يروح فجأة،",
    "spoken_ar": "ولو الخَزّان اتشَقّ، الضغط يروح فجأة،"
   },
   {
-   "id": 26,
+   "id": 23,
    "text_ar": "وجزء من المية دي يتحوّل لبخار في لحظة.",
    "spoken_ar": "وجزء من المَيّة دي يتحوّل لبُخار في لحظة."
   },
   {
-   "id": 27,
-   "text_ar": "واللتر الواحد من المية، لما يبقى بخار،",
-   "spoken_ar": "واللتر الواحد من المَيّة، لما يبقى بُخار،"
-  },
-  {
-   "id": 28,
-   "text_ar": "بياخد مكان حوالي 1600 لتر!"
-  },
-  {
-   "id": 29,
+   "id": 24,
    "text_ar": "عشان كده، لو المية بتنزل من جسم السخان نفسه،",
    "spoken_ar": "عشان كده، لو المَيّة بتنزل من جسم السَّخّان نفسه،"
   },
   {
-   "id": 30,
+   "id": 25,
    "text_ar": "أو بينقّط على طول حتى وهو مطفي، أو المية نازلة مغلية،",
    "spoken_ar": "أو بِينَقَّط على طول حتى وهو مَطفي، أو المَيّة نازلة مَغليّة،"
   },
   {
-   "id": 31,
+   "id": 26,
    "text_ar": "افصل الكهربا وكلّم فني.",
    "spoken_ar": "اِفصِل الكهربا وكلّم فَنّي."
   },
   {
-   "id": 32,
+   "id": 27,
    "text_ar": "والنقطة المستخبية؟"
   },
   {
-   "id": 33,
+   "id": 28,
    "text_ar": "المرة دي نقطة بجد."
   },
   {
-   "id": 34,
+   "id": 29,
    "text_ar": "نقطة المية اللي بتضايقك،",
    "spoken_ar": "نقطة المَيّة اللي بِتضايقك،"
   },
   {
-   "id": 35,
+   "id": 30,
    "text_ar": "هي نفسها اللي بتحميك.",
    "spoken_ar": "هي نفسها اللي بِتِحميك."
   }
@@ -200,7 +176,7 @@
   {
    "scene_id": 3,
    "first_cue": 7,
-   "last_cue": 9,
+   "last_cue": 8,
    "render_method": "dot_cinematic_motion",
    "prompt_en": "Clean cutaway view of a white cylindrical water heater tank, its inside visible, completely full of clear water, a glowing metal heating element at the bottom. Start: the water is still. Action: the element glows, warm currents rise and the water presses outward on the walls. End: the tank is full to the very top with no air left. The glowing orange ball rises with the warm water from the heating element to the top of the tank. No text, no logos.",
    "overlay": null,
@@ -212,8 +188,8 @@
   },
   {
    "scene_id": 4,
-   "first_cue": 10,
-   "last_cue": 12,
+   "first_cue": 9,
+   "last_cue": 11,
    "render_method": "dot_cinematic_motion",
    "prompt_en": "Top view on a bed. Start: an overfull travel suitcase bulging, its zipper barely closed. Action: two hands try to push one more folded grey jacket in, and the sides bulge even more. End: the sleeve still hangs out and the suitcase cannot close. Only hands visible, no face. The glowing orange ball comes in last and circles the bulging zipper, looking for a way out. No text, no logos.",
    "overlay": null,
@@ -225,8 +201,8 @@
   },
   {
    "scene_id": 5,
-   "first_cue": 13,
-   "last_cue": 18,
+   "first_cue": 12,
+   "last_cue": 16,
    "render_method": "dot_cinematic_motion",
    "prompt_en": "Start: under a white electric water heater, a small brass safety valve on the cold water pipe, half hidden in shadow. Action: the camera pushes in and the valve turns transparent like glass, showing a small steel spring holding a round seal shut; the water pushes the spring back a little, a thin gap opens and water leaves drop after drop; then the spring closes again. End: the valve is closed and calm, one last drop falls. The glowing orange ball drops from the tank into the small valve and pushes the spring open. Consistency: the same small brass safety valve with a tiny side outlet on the thin pipe under a plain white electric water heater. No text, no logos.",
    "overlay": null,
@@ -238,8 +214,8 @@
   },
   {
    "scene_id": 6,
-   "first_cue": 19,
-   "last_cue": 21,
+   "first_cue": 17,
+   "last_cue": 19,
    "render_method": "dot_cinematic_motion",
    "prompt_en": "Close view of a small brass valve under a white water heater. Start: drops fall from its tiny side outlet. Action: a hand presses a grey rubber plug into the outlet. End: the dripping has stopped, the brass is tight and still, tiny beads tremble on the metal. Only the hand is visible. The glowing orange ball stops behind the plugged outlet and trembles there. Consistency: the same small brass safety valve with a tiny side outlet on the thin pipe under a plain white electric water heater. No text, no logos.",
    "overlay": null,
@@ -251,8 +227,8 @@
   },
   {
    "scene_id": 7,
-   "first_cue": 22,
-   "last_cue": 24,
+   "first_cue": 20,
+   "last_cue": 21,
    "render_method": "dot_cinematic_motion",
    "prompt_en": "Clean cutaway view of a closed steel water heater tank full of clear water, a red glowing heating element inside. Start: the water shimmers with heat. Action: the element glows brighter and does not switch off. End: the water is still liquid, crowded and trembling against the walls. The glowing orange ball splits into many dots that race inside the closed tank and crowd against its walls. No text, no numbers, no logos.",
    "overlay": null,
@@ -264,8 +240,8 @@
   },
   {
    "scene_id": 8,
-   "first_cue": 25,
-   "last_cue": 28,
+   "first_cue": 22,
+   "last_cue": 23,
    "render_method": "dot_cinematic_motion",
    "prompt_en": "A white cylindrical water heater standing alone in a large empty concrete test hall, nobody there. Start: a thin crack runs down its side. Action: a huge white cloud of steam bursts out of the crack and grows in slow motion until it fills the whole hall. End: only soft white steam fills the frame. No people, no fire. The glowing orange ball slips out of the crack and flies ahead of the growing steam. No text, no logos.",
    "overlay": null,
@@ -277,8 +253,8 @@
   },
   {
    "scene_id": 9,
-   "first_cue": 29,
-   "last_cue": 35,
+   "first_cue": 24,
+   "last_cue": 30,
    "render_method": "dot_cinematic_motion",
    "prompt_en": "A bright tiled bathroom in warm daylight. Start: a technician seen from behind, no face, checks the small brass valve under a white electric water heater. Action: he steps out of the frame and the camera moves in slowly to the valve. End: one single clear drop hangs from the tiny outlet, large and calm in the frame. The glowing orange ball floats beside the technician's hand, then settles at the outlet exactly where the drop hangs. Consistency: the same plain white cylindrical electric water heater mounted high on a tiled bathroom wall, two thin metal pipes under it, a small brass safety valve with a tiny side outlet on the cold water pipe. No brand, no text, no logos.",
    "overlay": null,
