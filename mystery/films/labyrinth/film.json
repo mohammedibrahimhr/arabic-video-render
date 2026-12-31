@@ -1,0 +1,24 @@
+{
+ "stage": "check",
+ "script_approved": false,
+ "name": "labyrinth",
+ "title": "إيه حكاية القصر اللي فيه 3000 أوضة في الفيوم؟",
+ "voice": {
+  "name": "Enceladus",
+  "speed": 1.08,
+  "release": "tale-labyrinth-voice",
+  "file": "labyrinth",
+  "max_usd": 0
+ },
+ "say": {},
+ "cold_open": 1.7,
+ "badge": [
+  "مش من خيالنا",
+  "هيرودوت كتبها من حوالي 2500 سنة"
+ ],
+ "split": [],
+ "wipe": {},
+ "green": [],
+ "yellow": [],
+ "watermark": []
+}

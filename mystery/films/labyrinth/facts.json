@@ -1,0 +1,188 @@
+{
+ "story_sha256": "e6ab8c6e427f788f56f77c61fa3afc4e4166a6a25e5eaa701b56a304c966e782",
+ "stamp": "مكتوبة في التاريخ",
+ "framing": [
+  1,
+  3,
+  4
+ ],
+ "mystery": {
+  "state": "مفتوح",
+  "sources": [
+   "https://travel2egypt.org/blog/hawara-labyrinth",
+   "https://djs.journals.ekb.eg/article_396440_28b8a2e100f4b7e038d37ad38cd36b6e.pdf",
+   "https://www.shorouknews.com/news/view.aspx?cdate=13122026&id=cbaaa951-d81b-4af8-9215-f9f357d9f919"
+  ],
+  "explanation": [
+   15
+  ],
+  "still_unknown": "هل الأوض اللي تحت الأرض كانت موجودة فعلًا، وهل فاضل منها حاجة"
+ },
+ "claims": [
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "claim": "هيرودوت (القرن الخامس قبل الميلاد) كتب إنه شاف المبنى بنفسه وإنه فاق الأهرامات",
+   "verdict": "رواية",
+   "sources": [
+    "https://lexundria.com/hdt/2.148/mcly",
+    "https://en.wikipedia.org/wiki/Labyrinth_of_Egypt"
+   ],
+   "told_by": "هيرودوت",
+   "limit": "'كتب إنه شاف' لازم تفضل: فيه باحثين شكّوا إنه زار المكان"
+  },
+  {
+   "lines": [
+    3
+   ],
+   "claim": "المبنى معروف بقصر التيه، وموقعه المرجح هوارة في الفيوم",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.youm7.com/story/2026/5/7/%D8%AD%D9%81%D8%A7%D8%A6%D8%B1-%D9%81%D9%89-%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D9%87%D9%88%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85/7405509",
+    "https://en.wikipedia.org/wiki/Labyrinth_of_Egypt"
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "claim": "3000 أوضة، 1500 فوق الأرض و1500 تحتها",
+   "verdict": "رواية",
+   "sources": [
+    "https://lexundria.com/hdt/2.148/mcly"
+   ],
+   "told_by": "هيرودوت",
+   "limit": "الرقم رواية ومفيش حفر أكده"
+  },
+  {
+   "lines": [
+    6
+   ],
+   "claim": "أوض وساحات وممرات بتلف وترجع",
+   "verdict": "رواية",
+   "sources": [
+    "https://lexundria.com/hdt/2.148/mcly"
+   ],
+   "told_by": "هيرودوت"
+  },
+  {
+   "lines": [
+    7
+   ],
+   "claim": "سترابو (زار حوالي 25 قبل الميلاد): الغريب مايدخلش ولا يخرج من غير دليل",
+   "verdict": "رواية",
+   "sources": [
+    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A3*.html",
+    "https://camws.org/sites/default/files/meeting2018/abstracts/202.Crocodile.pdf"
+   ],
+   "told_by": "سترابو"
+  },
+  {
+   "lines": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "claim": "شاف الأوض اللي فوق بس، والحراس رفضوا يوروه اللي تحت عشان قبور الملوك والتماسيح المقدسة",
+   "verdict": "رواية",
+   "sources": [
+    "https://lexundria.com/hdt/2.148/mcly"
+   ],
+   "told_by": "هيرودوت"
+  },
+  {
+   "lines": [
+    12
+   ],
+   "claim": "المبنى اتفك وحجارته اتاخدت ومابقاش منه غير بقايا",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Labyrinth_of_Egypt",
+    "https://www.egypttoursportal.com/en-us/blog/ancient-egyptian-civilization/labyrinth-of-egypt/"
+   ]
+  },
+  {
+   "lines": [
+    13,
+    14
+   ],
+   "claim": "بيتري حفر سنة 1888 جنب هرم هوارة ولقى أساس وطبقة كبيرة من كسر الحجارة",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Labyrinth_of_Egypt",
+    "https://www.egypttoursportal.com/en-us/blog/ancient-egyptian-civilization/labyrinth-of-egypt/"
+   ],
+   "limit": "لقى كمان تماثيل وأجزاء أعمدة، فمانقولش 'مالقاش غير'"
+  },
+  {
+   "lines": [
+    15
+   ],
+   "claim": "معبد جنائزي لأمنمحات التالت، واتفك واتاخدت حجارته",
+   "verdict": "تفسير",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Labyrinth_of_Egypt",
+    "https://www.egypttoursportal.com/en-us/blog/ancient-egyptian-civilization/labyrinth-of-egypt/"
+   ]
+  },
+  {
+   "lines": [
+    17
+   ],
+   "claim": "مسح 2010 و2024 لقى شواذ ممكن تكون أوض أو فراغات، ومحتاجة حفر للتأكد",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://djs.journals.ekb.eg/article_396440_28b8a2e100f4b7e038d37ad38cd36b6e.pdf",
+    "https://api.crossref.org/works/10.3997/1873-0604.2010004"
+   ],
+   "limit": "'ممكن' لازم تفضل"
+  },
+  {
+   "lines": [
+    18
+   ],
+   "claim": "بعثة المجلس الأعلى للآثار بتحفر في موقع اللابيرنت (مايو 2026)، ومقرر تستأنف (ديسمبر 2026)",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.youm7.com/story/2026/5/7/%D8%AD%D9%81%D8%A7%D8%A6%D8%B1-%D9%81%D9%89-%D9%85%D9%86%D8%B7%D9%82%D8%A9-%D9%87%D9%88%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D8%AB%D8%B1%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%81%D9%8A%D9%88%D9%85/7405509",
+    "https://www.shorouknews.com/news/view.aspx?cdate=13122026&id=cbaaa951-d81b-4af8-9215-f9f357d9f919"
+   ]
+  },
+  {
+   "lines": [
+    19
+   ],
+   "claim": "مفيش إعلان عن لقاء الأوض اللي تحت لحد 31 ديسمبر 2026",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://travel2egypt.org/blog/hawara-labyrinth",
+    "https://www.shorouknews.com/news/view.aspx?cdate=13122026&id=cbaaa951-d81b-4af8-9215-f9f357d9f919"
+   ],
+   "limit": "يتراجع تاني يوم النشر: الحفر شغال والخبر ممكن يتغير"
+  }
+ ],
+ "no_claim": {
+  "16": "سؤال",
+  "20": "سؤال للمشاهد",
+  "21": "سؤال للمشاهد",
+  "22": "سؤال للمشاهد"
+ },
+ "second_review": {
+  "by": "Claude",
+  "date": "2026-12-31",
+  "tried_to_refute": [
+   "هل هيرودوت زار المكان فعلًا؟ فيه باحثين (أرمايور 1985) شكّوا، وغيرهم رد عليهم. عشان كده السكريبت بيقول 'كتب إنه شاف'",
+   "هل محدش حفر؟ غلط: فيه حفر رسمي من 2026. اتشالت الجملة واتكتب الخبر",
+   "هل المسح أثبت وجود الأوض؟ لأ، الباحثين نفسهم بيقولوا ممكن ومحتاج حفر"
+  ],
+  "sources": [
+   "https://history.indiana.edu/undergraduate/featurearchive/2022_essay.html",
+   "https://camws.org/sites/default/files/meeting2018/abstracts/202.Crocodile.pdf"
+  ],
+  "passed": true
+ }
+}
