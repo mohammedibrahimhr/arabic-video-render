@@ -49,4 +49,4 @@
 الصوت حوالي 0.05 دولار للحلقة. الرسم والموسيقى والمونتاج مجانًا.
 
 ## النشر (بموافقة محمد لكل فيديو)
-يوتيوب ‎@TheRestIsAMysteryAR، وفيسبوك facebook.com/TheRestIsAMysteryAR. على فيسبوك وإنستجرام نشغّل "Add AI label" عشان الصوت. يوتيوب: مش للأطفال.
+يوتيوب ‎@TheRestIsAMysteryAR، وفيسبوك facebook.com/TheRestIsAMysteryAR. علامة الـAI تتشغّل على كل المنصات عشان صوت الراوي (يوتيوب: AI use = Yes). يوتيوب: مش للأطفال.
