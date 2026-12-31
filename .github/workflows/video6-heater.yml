@@ -1,11 +1,11 @@
-name: video5-watch
+name: video6-heater
 on:
   push:
-    branches: [video5-watch]
+    branches: [video6-heater]
 permissions:
   contents: write
 concurrency:
-  group: video5-watch
+  group: video6-heater
   cancel-in-progress: false
 jobs:
   engine:
@@ -21,6 +21,6 @@ jobs:
         with: { python-version: "3.11", cache: pip, cache-dependency-path: dot_engine/requirements*.txt }
       - run: |
           pip install -q -r dot_engine/requirements.txt
-          if grep -q '"voice"' watch/stage.json; then pip install -q -r dot_engine/requirements-voice.txt; fi
+          if grep -q '"voice"' heater/stage.json; then pip install -q -r dot_engine/requirements-voice.txt; fi
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-      - run: python watch/run.py
+      - run: python heater/run.py
