@@ -1,3 +1,4 @@
+"""Gives a pale dot its approved orange back, frame by frame, before the locked engine sees the clip. The engine itself is not touched. go(source, result)"""
 import cv2,numpy as np,subprocess,sys
 def go(src,dst):
     c=cv2.VideoCapture(src);fps=c.get(5);W,H=int(c.get(3)),int(c.get(4))
@@ -18,4 +19,4 @@ def go(src,dst):
         else: miss+=1
         p.stdin.write(f.tobytes())
     p.stdin.close();p.wait();print(dst,'frames without a dot',miss)
-go('s01-1.mp4','s01-fix.mp4');go('s02-1.mp4','s02-fix.mp4')
+
