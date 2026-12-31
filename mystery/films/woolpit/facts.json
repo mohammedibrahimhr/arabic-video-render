@@ -1,0 +1,205 @@
+{
+ "story_sha256": "a3c97736a36f9eb4e5822e9a4376562b199c79b5405a11b8a75ce1dd96d3dc08",
+ "stamp": "مكتوبة في التاريخ",
+ "framing": [
+  1,
+  2,
+  3
+ ],
+ "mystery": {
+  "state": "مفتوح",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Green_children_of_Woolpit",
+   "https://scholarworks.iu.edu/journals/index.php/tmr/article/view/41797"
+  ],
+  "explanation": [
+   19,
+   20
+  ],
+  "still_unknown": "مين الطفلين وجم منين. تفسير سوء التغذية مش متفق عليه"
+ },
+ "claims": [
+  {
+   "lines": [
+    1
+   ],
+   "claim": "وليم من نيوبرج كتب الحكاية حوالي 1189، يعني من أكتر من 800 سنة",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit",
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf"
+   ]
+  },
+  {
+   "lines": [
+    2,
+    3
+   ],
+   "claim": "وليم شك في الحكاية مدة طويلة، وبعدها اقتنع بسبب كتر الشهود",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.worldanvil.com/w/fabula-mundi-barwickian/a/the-green-children-of-woolpit-myth-1",
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf"
+   ]
+  },
+  {
+   "lines": [
+    4,
+    5
+   ],
+   "claim": "اتلقوا وقت الحصاد عند حفر الديابة في وولبيت",
+   "verdict": "رواية",
+   "told_by": "وليم من نيوبرج ورالف من كوجشال",
+   "sources": [
+    "https://www.worldanvil.com/w/fabula-mundi-barwickian/a/the-green-children-of-woolpit-myth-1",
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+   ]
+  },
+  {
+   "lines": [
+    6
+   ],
+   "claim": "ولد وبنت، جلدهم أخضر",
+   "verdict": "رواية",
+   "told_by": "وليم من نيوبرج ورالف من كوجشال",
+   "sources": [
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf",
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+   ]
+  },
+  {
+   "lines": [
+    7
+   ],
+   "claim": "هدوم غريبة ولغة مش مفهومة",
+   "verdict": "رواية",
+   "told_by": "وليم من نيوبرج ورالف من كوجشال",
+   "sources": [
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf",
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+   ],
+   "limit": "الهدوم عند وليم، واللغة عند الاتنين"
+  },
+  {
+   "lines": [
+    8
+   ],
+   "claim": "اتاخدوا لبيت السير ريتشارد دي كالن",
+   "verdict": "رواية",
+   "told_by": "رالف من كوجشال",
+   "sources": [
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf",
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+   ]
+  },
+  {
+   "lines": [
+    9,
+    10,
+    11
+   ],
+   "claim": "رفضوا الأكل أيام، لحد ما أكلوا الفول الأخضر نيّ",
+   "verdict": "رواية",
+   "told_by": "وليم من نيوبرج ورالف من كوجشال",
+   "sources": [
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf",
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+   ]
+  },
+  {
+   "lines": [
+    12
+   ],
+   "claim": "الولد ضعف ومات",
+   "verdict": "رواية",
+   "told_by": "وليم من نيوبرج ورالف من كوجشال",
+   "sources": [
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf",
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+   ]
+  },
+  {
+   "lines": [
+    13
+   ],
+   "claim": "البنت عاشت ولونها الأخضر راح بالتدريج",
+   "verdict": "رواية",
+   "told_by": "وليم من نيوبرج ورالف من كوجشال",
+   "sources": [
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf",
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+   ]
+  },
+  {
+   "lines": [
+    14,
+    15,
+    16
+   ],
+   "claim": "لما اتعلمت اللغة قالت إنها من بلد الشمس مابتطلعش فيها، وكل اللي فيها أخضر",
+   "verdict": "رواية",
+   "told_by": "وليم من نيوبرج ورالف من كوجشال",
+   "sources": [
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf",
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+   ],
+   "limit": "'كل اللي فيها أخضر' عند رالف بس"
+  },
+  {
+   "lines": [
+    17,
+    18
+   ],
+   "claim": "كانوا ورا مواشي أبوهم، وسمعوا صوت زي الأجراس، ولقوا نفسهم في المكان",
+   "verdict": "رواية",
+   "told_by": "وليم من نيوبرج ورالف من كوجشال",
+   "sources": [
+    "https://www.worldanvil.com/w/fabula-mundi-barwickian/a/the-green-children-of-woolpit-myth-1",
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf",
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+   ],
+   "limit": "الترجمات بتقول مواشي أو قطيع، و'البقر' ترجمة من ضمنهم. السرداب عند رالف بس، والفيلم ماذكروش"
+  },
+  {
+   "lines": [
+    19
+   ],
+   "claim": "سوء التغذية (أنيميا بتخضّر الجلد) أشهر تفسير",
+   "verdict": "تفسير",
+   "sources": [
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf",
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit"
+   ],
+   "limit": "لازم يفضل اسمه تفسير"
+  },
+  {
+   "lines": [
+    20
+   ],
+   "claim": "المؤرخين مش متفقين على تفسير",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Green_children_of_Woolpit",
+    "https://repository.canterbury.ac.uk/download/37a9ce848d02ed978581adbfb64ca3bd0ad8fd2630275b487184c601b881f501/404439/Green%20Children%20Preternature%2014.1%20accepted%20MS.pdf"
+   ]
+  }
+ ],
+ "no_claim": {
+  "21": "سؤال للمشاهد",
+  "22": "سؤال للمشاهد",
+  "23": "سؤال للمشاهد"
+ },
+ "second_review": {
+  "by": "Claude",
+  "date": "2026-12-31",
+  "tried_to_refute": [
+   "هل فيه تفسير اتأكد؟ لأ. مراجعة كتاب جون كلارك (2024) بتقول إنه بيرفض فكرة إن العلم الحديث يقدر يشخّص الطفلين",
+   "هل فيه مصدر بينفي تفصيلة في الفيلم؟ مالقيتش. الاختلاف بين المؤرخين في السرداب واسم البلد، والفيلم ماذكرش الاتنين",
+   "هل المؤرخ فعلًا ماكانش مصدّق؟ أيوه، نصه المترجم بيقول إنه شك مدة طويلة وبعدها اضطر يصدّق"
+  ],
+  "sources": [
+   "https://scholarworks.iu.edu/journals/index.php/tmr/article/view/41797"
+  ],
+  "passed": true
+ }
+}
