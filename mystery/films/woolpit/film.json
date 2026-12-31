@@ -1,0 +1,73 @@
+{
+ "stage": "render",
+ "script_approved": true,
+ "name": "woolpit",
+ "title": "إيه حكاية الطفلين الخُضر اللي ظهروا فجأة؟",
+ "voice": {
+  "name": "Enceladus",
+  "speed": 1.08,
+  "release": "story-woolpit-voices",
+  "file": "Enceladus",
+  "max_usd": 0
+ },
+ "say": {
+  "800": "تمنميت"
+ },
+ "cold_open": 1.7,
+ "badge": [
+  "مش من خيالنا",
+  "مكتوبة في كتب التاريخ من 800 سنة"
+ ],
+ "split": [
+  {
+   "scene": "reveal2",
+   "new": "clothes",
+   "at_word": "وبيتكلموا",
+   "where": "before"
+  },
+  {
+   "scene": "ask",
+   "new": "askclose",
+   "at_cue": 15,
+   "where": "after"
+  }
+ ],
+ "wipe": {
+  "field": "#2a1836",
+  "house": "#0a0a20",
+  "boy": "#080a1c",
+  "land": "#04201e",
+  "theory": "#4a2c18",
+  "you": "#2a1420",
+  "ask": "#1c1220"
+ },
+ "green": [
+  "وجلدهم أخضر!",
+  "فول أخضر.",
+  "الأخضر",
+  "أخضر."
+ ],
+ "yellow": [
+  "مصدّقها.",
+  "نيّ!",
+  "ومات.",
+  "جايين منين؟",
+  "صوت أجراس…",
+  "مش متفقين.",
+  "بيتك؟",
+  "منهم؟",
+  "اقتنع."
+ ],
+ "watermark": [
+  {
+   "from": 0.3,
+   "to": 13.5,
+   "y": 500
+  },
+  {
+   "from": 13.45,
+   "to": 69.5,
+   "y": 262
+  }
+ ]
+}

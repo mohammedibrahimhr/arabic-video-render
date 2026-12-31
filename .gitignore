@@ -4,3 +4,7 @@ props.json
 payload.json
 public/audio
 public/img
+
+work/
+node_modules/
+__pycache__/

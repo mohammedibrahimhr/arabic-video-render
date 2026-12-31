@@ -1,0 +1,18 @@
+import {chromium} from '/home/claude/anim/node_modules/playwright-core/index.mjs';import fs from 'fs';
+const b64=(f,m)=>`data:${m};base64,`+fs.readFileSync(f).toString('base64');
+const A='/home/claude/lock/hd/assets/',N='/home/claude/anim/node_modules/@fontsource/baloo-bhaijaan-2/files/baloo-bhaijaan-2-arabic-800-normal.woff2';
+const ff=`@font-face{font-family:Baloo;src:url(${b64(N,'font/woff2')})}@font-face{font-family:Pop;src:url(${b64(A+'Poppins_600SemiBold.ttf','font/ttf')})}@font-face{font-family:Cairo;src:url(${b64(A+'Cairo_400Regular.ttf','font/ttf')})}@font-face{font-family:CairoB;src:url(${b64(A+'Cairo_700Bold.ttf','font/ttf')})}*{margin:0;box-sizing:border-box}`;
+const logo=b64('/mnt/user-data/uploads/Downloads/Gemini_Generated_Image_997ef2df194f26fe.jpeg','image/jpeg'),still=b64('/home/claude/anim/s1.3.jpg','image/jpeg'),wm=b64('/home/claude/lock/film/wm2.png','image/png'),ar=b64('/home/claude/lock/out/walbaqy-loghz-watermark.png','image/png');
+const cover=`<style>${ff}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:#000}
+.t{position:absolute;left:0;right:0;text-align:center;font-family:Baloo;direction:rtl;paint-order:stroke;-webkit-text-stroke:34px #140a20;line-height:1.05}</style>
+<img src="${still}" style="position:absolute;inset:0"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,30,.35),transparent 25%,transparent 55%,rgba(8,6,20,.82) 88%)"></div>
+<img src="${wm}" style="position:absolute;left:280px;top:290px"><div class=t style="top:1215px;white-space:nowrap;font-size:165px;color:#fffaf0">ظهروا فجأة</div><div class=t style="top:1385px;white-space:nowrap;font-size:150px;color:#8cff5a">وجلدهم أخضر!</div>`;
+const ban=(w,h,k,oy=0)=>`<style>${ff}body{width:${w}px;height:${h}px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#0f4a58 0,#0b2c40 42%,#061722 100%)}
+i{position:absolute;border-radius:50%;background:#cfe9dd}.c{position:absolute;left:50%;top:calc(50% + ${oy}px);transform:translate(-50%,-50%) scale(${k});display:flex;align-items:center;gap:46px;white-space:nowrap}</style>
+${Array.from({length:90},(_,i)=>{const r=x=>{const v=Math.sin(x*127.1+i*311.7)*43758.5;return v-Math.floor(v)};const s=1.5+3*r(3);return `<i style="left:${r(1)*100}%;top:${r(2)*100}%;width:${s*k}px;height:${s*k}px;opacity:${.15+.5*r(4)}"></i>`}).join('')}
+<div class=c><div style="width:520px;text-align:right;color:#f0f6ee"><div style="font:50px Pop">The Rest <span style="position:relative">ı<b style="position:absolute;left:50%;top:5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#e8f9a0;box-shadow:0 0 14px 5px rgba(217,242,107,.55)"></b></span>s a Mystery</div><div style="font:24px Pop;color:#9fbcb6;margin-top:12px">That's all we know</div></div>
+<div style="width:340px;height:340px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 60px rgba(40,140,150,.45)"><img src="${logo}" style="width:344px;margin:-2px"></div>
+<div style="width:520px;color:#f0f6ee"><img src="${ar}" style="width:350px;display:block"><div style="font:32px Cairo;color:#9fbcb6;margin-top:10px;width:350px;direction:rtl">ده اللي نعرفه.</div></div></div>`;
+const br=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
+for(const[n,h,w,H]of[['cover',cover,1080,1920],['youtube-banner',ban(2560,1440,1.0),2560,1440],['facebook-cover',ban(1640,720,.98,-20),1640,720]]){const p=await br.newPage({viewport:{width:w,height:H}});await p.setContent(h);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:n+'.jpg',type:'jpeg',quality:92});await p.close()}
+await br.close();

@@ -1,0 +1,22 @@
+{
+ "version": "rest-is-a-mystery/1",
+ "history": [
+  {
+   "version": "rest-is-a-mystery/1",
+   "note": "31 Dec 2026: Woolpit v2 approved by Muhammad (drawing, narrator, music, name on top, closing)"
+  }
+ ],
+ "parts": {
+  "draw/lib.js": "ded877f7af7f4c07",
+  "draw/page.html": "01017695c699dc7b",
+  "draw/render.mjs": "4db2ce68436335e8",
+  "instruments.py": "7bee14108bb51891",
+  "master.py": "8dc57c2b1eaa8be9",
+  "sound.py": "91e9170bb59a4f86",
+  "closing/watermark.png": "3b5f37303a03e4ac",
+  "closing/ending.mp4": "f8930f15477e07e6",
+  "closing/ending.wav": "2bca72a9acffed6e",
+  "closing/logo.jpg": "c3753a65f74a020f",
+  "narrator": "45bcbfd1abcbaf7f"
+ }
+}

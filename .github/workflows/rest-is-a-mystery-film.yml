@@ -1,0 +1,39 @@
+name: rest-is-a-mystery-film
+on:
+  push:
+    branches: ["tale/**"]
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      FILM: ${{ github.ref_name }}
+      VCSL: ${{ github.workspace }}/vcsl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          pip install -q numpy scipy "faster-whisper>=1.0,<2"
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          echo "STAGE=$(python -c "import json,sys;print(json.load(open('mystery/films/'+sys.argv[1]+'/film.json')).get('stage','check'))" "${FILM#tale/}")" >> "$GITHUB_ENV"
+      - run: python mystery/engine.py "${FILM#tale/}" check
+      - if: env.STAGE == 'voice'
+        run: python mystery/engine.py "${FILM#tale/}" voice
+      - if: env.STAGE == 'render'
+        run: |
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/sgossner/VCSL vcsl && cd vcsl && git config core.sparseCheckout true
+          printf '%s\n' '/Chordophones/Zithers/Upright Piano, Knight/Sustains/*vl1*' '/Idiophones/Friction Idiophones/Wine Glasses/Sustains/Slow/' '/Membranophones/Struck Membranophones/Frame Drum/' '/Idiophones/Struck Idiophones/Mark Trees/Legacy/' '/Idiophones/Struck Idiophones/Tubular Bells 1/' > .git/info/sparse-checkout
+          git checkout -q && cd .. && CHROME="$(command -v google-chrome || command -v chromium-browser)" python mystery/engine.py "${FILM#tale/}" render
+      - if: env.STAGE == 'render'
+        uses: actions/upload-artifact@v4
+        with: { name: film, path: "work/*/final.mp4", retention-days: 30 }
