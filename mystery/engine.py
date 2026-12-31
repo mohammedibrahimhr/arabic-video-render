@@ -1,7 +1,7 @@
 """والباقي لغز: one command makes a film from its folder.  python mystery/engine.py <film> [voice|render|check]   |   python mystery/engine.py lock "version" "note"
 voice  : records the approved script with the channel's narrator (paid, capped by film.json voice.max_usd, never twice)
 render : timing, drawing, music, narrator, name on top, closing. Free.
-check  : script rules and the identity lock. Free."""
+check  : script rules, the story review (facts.py) and the identity lock. Free."""
 import hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); FPS = 30; LEAD = .25; TAIL = 1.5
 EP = "google/gemini-3.8-flash-tts"; NARRATOR = "Enceladus"; HARD_CAP = .10
@@ -21,7 +21,12 @@ def load(name):
 def spoken(f, t):
     for a, b in f.get("say", {}).items(): t = t.replace(a, b)
     return t
+def gate(name):
+    """The story review (facts.py). Every stage stops here first, before any purchase."""
+    import facts
+    b = facts.problems(f"{HERE}/films/{name}"); assert not b, "story gate STOPPED: " + " | ".join(b)
 def check(name):
+    import facts
     d, f, cues = load(name); bad = changed(); text = " ".join(c[0] for c in cues); n = len(text.split()); issues = []
     if bad: issues.append("identity changed without approval: " + ", ".join(bad))
     if not 110 <= n <= 170: issues.append(f"{n} words; the channel's films are 110 to 170")
@@ -29,12 +34,13 @@ def check(name):
     if f["voice"]["name"] != NARRATOR: issues.append("wrong narrator")
     if not os.path.exists(d + "/sources.md"): issues.append("sources.md is missing")
     scenes = {c[1] for c in cues} | {s["new"] for s in f.get("split", [])} | {"cold"}; js = open(d + "/scenes.js").read()
+    issues += ["story gate: " + b for b in facts.problems(d)]
     miss = [s for s in scenes if f"S.{s}=" not in js]
     if miss: issues.append("scenes not drawn: " + ", ".join(sorted(miss)))
     print(json.dumps({"film": name, "words": n, "issues": issues}, ensure_ascii=False)); return not issues
 def voice(name):
     """One release per film keeps the recording; if it exists nothing is bought."""
-    d, f, cues = load(name); tag = f["voice"]["release"]; w = f"work/{name}"; os.makedirs(w, exist_ok=True); fn = f["voice"]["file"]; base = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'mohammedibrahimhr/arabic-video-render')}/releases/download/{tag}/"
+    d, f, cues = load(name); gate(name); tag = f["voice"]["release"]; w = f"work/{name}"; os.makedirs(w, exist_ok=True); fn = f["voice"]["file"]; base = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'mohammedibrahimhr/arabic-video-render')}/releases/download/{tag}/"
     try:
         for e in (".wav", ".json"): urllib.request.urlretrieve(base + fn + e, f"{w}/{fn}{e}")
         print("voice: already recorded"); return
@@ -75,7 +81,7 @@ def timing(d, f, cues, w):
         if s["n"] in f["wipe"]: s["wipe"] = f["wipe"][s["n"]]
     open(w + "/time.js", "w").write(f"const DUR={D},SC={json.dumps(sc)},CAPS={json.dumps(caps, ensure_ascii=False)};"); json.dump({"dur": D, "sc": sc, "lead": LEAD, "words": a["words"]}, open(w + "/time.json", "w"), ensure_ascii=False); return D
 def render(name):
-    assert not changed(), "identity changed without approval: " + ", ".join(changed()); d, f, cues = load(name); w = os.path.abspath(f"work/{name}"); voice(name)
+    assert not changed(), "identity changed without approval: " + ", ".join(changed()); d, f, cues = load(name); gate(name); w = os.path.abspath(f"work/{name}"); voice(name)
     for x in ("lib.js", "page.html", "render.mjs"): shutil.copy(f"{HERE}/draw/{x}", w)
     shutil.copy(d + "/scenes.js", w); open(w + "/film.js", "w").write("const FILM=" + json.dumps({"badge": f.get("badge")}, ensure_ascii=False) + ";")
     if not os.path.exists(w + "/node_modules"): open(w + "/package.json", "w").write('{"type":"module"}'); sh("npm", "i", "--silent", "playwright-core@1", "@fontsource/baloo-bhaijaan-2@5", cwd=w)

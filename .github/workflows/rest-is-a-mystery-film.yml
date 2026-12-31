@@ -26,6 +26,7 @@ jobs:
           pip install -q numpy scipy "faster-whisper>=1.0,<2"
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
           echo "STAGE=$(python -c "import json,sys;print(json.load(open('mystery/films/'+sys.argv[1]+'/film.json')).get('stage','check'))" "${FILM#tale/}")" >> "$GITHUB_ENV"
+      - run: python mystery/test_facts.py
       - run: python mystery/engine.py "${FILM#tale/}" check
       - if: env.STAGE == 'voice'
         run: python mystery/engine.py "${FILM#tale/}" voice
