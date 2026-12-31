@@ -17,6 +17,9 @@ def fix_dots(store, ids):
     json.dump(R, open(store.path("clips.json"), "w"), ensure_ascii=False, indent=1)
 def main(name, repo):
     assert re.fullmatch(r"[a-z0-9-]+", name), "bad film name"; d = os.path.join(ROOT, "films", name); f = json.load(open(os.path.join(d, "film.json"))); p = json.load(open(os.path.join(d, "package.json"))); mode = f.get("mode", "live")
+    if mode == "live":                                            # the science gate stands before the voice, the clips and the render
+        import facts; bad = facts.problems(name)
+        if bad: print(json.dumps({"status": "failed", "error_code": "SCIENCE", "problems": bad}, ensure_ascii=False)); sys.exit(1)
     store = E.Store(f["job_id"], "work", repo); stages = ["voice", "clips", "render"] if f["stage"] == "all" else [f["stage"]]; assert mode == "dry_run" or len(stages) == 1, "a live film stops after every stage for the owner"
     for st in stages:
         job = {"contract": E.CONTRACT, "job_id": f["job_id"], "stage": st, "mode": mode, "package": p, "authorization": {"approved": True, "scope": st, "max_usd": f.get("max_usd", 0)}, "retakes": f.get("retakes") or []}

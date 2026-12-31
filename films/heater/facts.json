@@ -1,0 +1,176 @@
+{
+ "script_sha256": "e29345724326fa826345d599d19c219d11abd6eb6f1130b1c12c7c02476b5da9",
+ "claims": [
+  {
+   "cues": [
+    2,
+    3
+   ],
+   "claim": "سد مخرج صمام الأمان ممكن يؤدي لانفجار",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://assets.hotwater.com/damroot/Original/10001/321249.pdf",
+    "https://www.nationalboard.org/PrintPage.aspx?pageID=247"
+   ],
+   "danger": true,
+   "limit": "'ممكن' لازم تفضل. السد لوحده مش كفاية، لازم سخونة زيادة"
+  },
+  {
+   "cues": [
+    5,
+    6
+   ],
+   "claim": "التنقيط وقت التسخين طبيعي",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.manualslib.de/manual/317987/Ariston-050-Vert-460-Stea-Mo.html?page=45",
+    "https://www.haier.com/sa/service-support/self-service/20260520_290940.shtml",
+    "https://rinnai.co.nz/?p=14783"
+   ],
+   "limit": "'غالبًا' لازم تفضل. التنقيط المستمر مش طبيعي"
+  },
+  {
+   "cues": [
+    7
+   ],
+   "claim": "المية بتتمدد لما تسخن",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://openstax.org/books/chemistry/pages/e-water-properties",
+    "https://www.manualsdir.com/manuals/108672/gsw-electric-water-heate.html?page=5"
+   ]
+  },
+  {
+   "cues": [
+    8
+   ],
+   "claim": "خزان السخان بيبقى مليان على طول",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.manualslib.de/manual/317987/Ariston-050-Vert-460-Stea-Mo.html?page=45"
+   ],
+   "limit": "سخان بضغط الشبكة، مش المفتوح"
+  },
+  {
+   "cues": [
+    12,
+    13
+   ],
+   "claim": "المية الزيادة بتخرج من صمام أمان على دخلة المية الساقعة، وده تحت السخان في السخانات الرأسية المتعلقة",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.manualslib.de/manual/317987/Ariston-050-Vert-460-Stea-Mo.html?page=45",
+    "https://rinnai.co.nz/?p=14783"
+   ],
+   "limit": "في النظام الأمريكي الصمام ممكن يبقى فوق أو على الجنب"
+  },
+  {
+   "cues": [
+    14,
+    15,
+    16
+   ],
+   "claim": "الصمام يفتح سنة لما الضغط يعلى وينزل شوية مية لحد ما الضغط يقل",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.StateWaterHeaters.com/lit/bulletin/bulletin52.pdf",
+    "https://www.manualsdir.com/manuals/108672/gsw-electric-water-heate.html?page=5",
+    "https://www.haier.com/sa/service-support/self-service/20260520_290940.shtml"
+   ]
+  },
+  {
+   "cues": [
+    17,
+    18,
+    19
+   ],
+   "claim": "لو المخرج اتسد، الضغط الزيادة مايعرفش يخرج منه",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://assets.hotwater.com/damroot/Original/10001/321249.pdf",
+    "https://www.nationalboard.org/PrintPage.aspx?pageID=247"
+   ],
+   "danger": true,
+   "limit": "من غير صمام عدم رجوع، المية ممكن ترجع للشبكة"
+  },
+  {
+   "cues": [
+    20,
+    21
+   ],
+   "claim": "لو الثرموستات وفاصل الحرارة عطلوا الاتنين، المية تحت الضغط ممكن تعدي 100 درجة وهي مية",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://caraudio.manualsonline.com/manuals/mfg/ariston/unvented_hot_water_storage_cylinders.html?p=13",
+    "https://www.StateWaterHeaters.com/lit/bulletin/bulletin52.pdf",
+    "https://www.spiraxsarco.com/learn-about-steam/steam-engineering-principles-and-heat-transfer/what-is-steam",
+    "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/18236-source/f-52qa"
+   ],
+   "danger": true
+  },
+  {
+   "cues": [
+    22,
+    23
+   ],
+   "claim": "لما الضغط يروح فجأة، جزء من المية اللي فوق 100 درجة يبقى بخار",
+   "verdict": "حساب",
+   "sources": [
+    "https://www.spiraxsarco.com/learn-about-steam/steam-engineering-principles-and-heat-transfer/what-is-steam",
+    "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/18236-source/f-52qa"
+   ],
+   "calculation": "مية 140 درجة لضغط جوي: 4.2 × 40 ÷ 2257 = حوالي 7%",
+   "danger": true,
+   "limit": "'جزء' مش كل المية"
+  },
+  {
+   "cues": [
+    24,
+    25,
+    26
+   ],
+   "claim": "تسريب الجسم، أو تنقيط مستمر، أو مية مغلية من الصمام: افصل الكهربا وكلم فني",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.hotwater.com/info-center/what-to-do-when-your-hot-water-heater-is-leaking.html",
+    "https://www.nationalboard.org/PrintPage.aspx?pageID=247",
+    "https://rinnai.co.nz/?p=14783"
+   ],
+   "danger": true,
+   "limit": "النصيحة فصل الكهربا وفني بس، من غير تصليح بالإيد"
+  },
+  {
+   "cues": [
+    29,
+    30
+   ],
+   "claim": "خروج المية ده وظيفة حماية",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.haier.com/sa/service-support/self-service/20260520_290940.shtml",
+    "https://www.manualsdir.com/manuals/108672/gsw-electric-water-heate.html?page=5"
+   ],
+   "limit": "'بتحميك' آه، 'بتمنع الانفجار' لأ (Watts)"
+  }
+ ],
+ "no_claim": {
+  "1": "وصف المشهد",
+  "4": "توقع المشاهد",
+  "9": "تشبيه",
+  "10": "تشبيه",
+  "11": "سؤال",
+  "27": "سؤال",
+  "28": "ربط الكلام"
+ },
+ "second_review": {
+  "by": "Claude، قراءة تانية بمصادر جديدة (الفيديو كان اتنشر بمراجعة أولى)",
+  "date": "2026-12-31",
+  "tried_to_refute": [
+   "هل التنقيط دايمًا طبيعي؟ لأ، فاتقال غالبًا ووقت التسخين",
+   "هل السد لوحده يفجّر؟ لأ، فاتقال ممكن ومعاه عطل الثرموستات والفاصل",
+   "هل كل المية تبقى بخار؟ لأ، فاتقال جزء",
+   "هل الصمام بيمنع الانفجار؟ مش لوحده، فاتقال بتحميك"
+  ],
+  "passed": true
+ }
+}
