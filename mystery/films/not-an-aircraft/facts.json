@@ -1,0 +1,191 @@
+{
+ "story_sha256": "eba1249ec4208baf0424e13ec763964c233b0599e0c5094afb4743af225f0b59",
+ "stamp": "حصلت بجد",
+ "framing": [
+  3
+ ],
+ "mystery": {
+  "state": "مفتوح",
+  "sources": [
+   "https://www.atsb.gov.au/sites/default/files/media/5226347/197802563.pdf",
+   "https://www.historicmysteries.com/unexplained-mysteries/valentich-disappearance/40149/"
+  ],
+  "explanation": [
+   18
+  ],
+  "still_unknown": "إيه اللي شافه، وإيه اللي حصل للطيارة"
+ },
+ "claims": [
+  {
+   "lines": [
+    1,
+    2
+   ],
+   "claim": "21 أكتوبر 1978، بلّغ المراقبة إن فيه حاجة بتلف فوقه وإنها مش طيارة",
+   "verdict": "رواية",
+   "sources": [
+    "https://www.atsb.gov.au/sites/default/files/media/5226347/197802563.pdf",
+    "https://www.snopes.com/articles/383824/frederick-valentich-ufo-disappearance/"
+   ],
+   "told_by": "الطيار في اللاسلكي، من تفريغ تقرير وزارة النقل"
+  },
+  {
+   "lines": [
+    3
+   ],
+   "claim": "الكلام مكتوب في تقرير وزارة النقل الأسترالية",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.atsb.gov.au/sites/default/files/media/5226347/197802563.pdf"
+   ]
+  },
+  {
+   "lines": [
+    4
+   ],
+   "claim": "عنده 20 سنة، لوحده، فوق مضيق باس",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Disappearance_of_Frederick_Valentich",
+    "https://www.snopes.com/articles/383824/frederick-valentich-ufo-disappearance/"
+   ]
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "claim": "سأل عن طيارات قريبة، وردّوا إن مفيش حركة معروفة",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.atsb.gov.au/sites/default/files/media/5226347/197802563.pdf",
+    "https://www.snopes.com/articles/383824/frederick-valentich-ufo-disappearance/"
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8,
+    9
+   ],
+   "claim": "كبيرة ومنوّرة وعدّت فوقه، سرعتها ماقدرش يحددها، وكأنها بتلعب، طويلة ومعدنية ونورها أخضر",
+   "verdict": "رواية",
+   "sources": [
+    "https://www.atsb.gov.au/sites/default/files/media/5226347/197802563.pdf"
+   ],
+   "told_by": "الطيار في اللاسلكي، من تفريغ تقرير وزارة النقل"
+  },
+  {
+   "lines": [
+    10,
+    11
+   ],
+   "claim": "اختفت 19:10:48، وبلّغ إنها جاية من الجنوب الغربي 19:11:52",
+   "verdict": "رواية",
+   "sources": [
+    "https://www.atsb.gov.au/sites/default/files/media/5226347/197802563.pdf"
+   ],
+   "told_by": "الطيار في اللاسلكي، من تفريغ تقرير وزارة النقل",
+   "limit": "حوالي دقيقة"
+  },
+  {
+   "lines": [
+    12
+   ],
+   "claim": "الموتور بيقطّع",
+   "verdict": "رواية",
+   "sources": [
+    "https://www.atsb.gov.au/sites/default/files/media/5226347/197802563.pdf"
+   ],
+   "told_by": "الطيار في اللاسلكي، من تفريغ تقرير وزارة النقل"
+  },
+  {
+   "lines": [
+    13,
+    14
+   ],
+   "claim": "سألوه نيته، فقال رايح جزيرة كينج، وإنها واقفة فوقه تاني ومش طيارة",
+   "verdict": "رواية",
+   "sources": [
+    "https://www.atsb.gov.au/sites/default/files/media/5226347/197802563.pdf",
+    "https://www.snopes.com/articles/383824/frederick-valentich-ufo-disappearance/"
+   ],
+   "told_by": "الطيار في اللاسلكي، من تفريغ تقرير وزارة النقل"
+  },
+  {
+   "lines": [
+    15
+   ],
+   "claim": "المايك فضل مفتوح 17 ثانية بصوت مش معروف",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.historicmysteries.com/unexplained-mysteries/valentich-disappearance/40149/",
+    "https://en.wikipedia.org/wiki/Disappearance_of_Frederick_Valentich"
+   ]
+  },
+  {
+   "lines": [
+    16
+   ],
+   "claim": "البحث من 21 لـ25 أكتوبر ومالقوش أثر",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.atsb.gov.au/sites/default/files/media/5226347/197802563.pdf",
+    "https://en.wikipedia.org/wiki/Disappearance_of_Frederick_Valentich"
+   ]
+  },
+  {
+   "lines": [
+    17
+   ],
+   "claim": "سنة 1983 طلعت على الشط حتة غطا موتور من نفس النوع، في نطاق أرقام يشمل طيارته، ومن غير تأكيد",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Disappearance_of_Frederick_Valentich",
+    "https://www.historicmysteries.com/unexplained-mysteries/valentich-disappearance/40149/"
+   ],
+   "limit": "ماينفعش نقول إنها بتاعته ولا إنها مش بتاعته"
+  },
+  {
+   "lines": [
+    18
+   ],
+   "claim": "كواكب ولخبطة في الاتجاه ونزول حلزوني",
+   "verdict": "تفسير",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Disappearance_of_Frederick_Valentich",
+    "https://www.snopes.com/articles/383824/frederick-valentich-ufo-disappearance/"
+   ]
+  },
+  {
+   "lines": [
+    19
+   ],
+   "claim": "سبب الاختفاء ماتحددش",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.atsb.gov.au/sites/default/files/media/5226347/197802563.pdf",
+    "https://www.snopes.com/articles/383824/frederick-valentich-ufo-disappearance/"
+   ]
+  }
+ ],
+ "no_claim": {
+  "20": "سؤال للمشاهد",
+  "21": "تكرار جملة الطيار جوه السؤال",
+  "22": "سؤال للمشاهد"
+ },
+ "second_review": {
+  "by": "Claude",
+  "date": "2027-01-01",
+  "tried_to_refute": [
+   "هل مفيش أي أثر فعلًا؟ غلط: فيه حتة غطا موتور طلعت سنة 1983، فاتضافت للسكريبت",
+   "هل فيه تفسير مؤكد؟ لأ. تفسير الكواكب والدوخة قوي بس مش مثبت",
+   "هل جملة مش طيارة اتقالت فعلًا؟ أيوه، مرتين في التفريغ الرسمي"
+  ],
+  "sources": [
+   "https://skeptoid.com/episodes/4385",
+   "https://drdavidclarke.co.uk/2012/07/01/flight-into-oblivion/"
+  ],
+  "passed": true
+ }
+}

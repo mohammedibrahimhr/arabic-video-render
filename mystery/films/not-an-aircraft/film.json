@@ -1,0 +1,24 @@
+{
+ "stage": "check",
+ "script_approved": false,
+ "name": "not-an-aircraft",
+ "title": "إيه حكاية الطيار اللي قال: دي مش طيارة… واختفى؟",
+ "voice": {
+  "name": "Enceladus",
+  "speed": 1.08,
+  "release": "tale-not-an-aircraft-voice",
+  "file": "not-an-aircraft",
+  "max_usd": 0
+ },
+ "say": {},
+ "cold_open": 1.7,
+ "badge": [
+  "مش من خيالنا",
+  "من تقرير الحكومة الأسترالية"
+ ],
+ "split": [],
+ "wipe": {},
+ "green": [],
+ "yellow": [],
+ "watermark": []
+}
