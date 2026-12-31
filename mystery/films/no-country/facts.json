@@ -1,0 +1,201 @@
+{
+ "story_sha256": "3d766e01a921a6970b80a5acbcf6759b9d7dc778004eaafc41fd8f9e8aa2ee13",
+ "stamp": "حصلت بجد",
+ "framing": [
+  2
+ ],
+ "mystery": {
+  "state": "مفتوح",
+  "sources": [
+   "https://en.wikipedia.org/wiki/John_Zegrus",
+   "https://theghostinmymachine.com/2024/01/15/the-man-from-taured-solved-john-zegrus-and-how-a-real-life-event-became-an-urban-legend/"
+  ],
+  "explanation": [
+   16
+  ],
+  "still_unknown": "اسمه الحقيقي وبلده، وراح فين بعد ما رحّلوه. تزوير الباسبور نفسه محسوم"
+ },
+ "claims": [
+  {
+   "lines": [
+    1
+   ],
+   "claim": "دخل اليابان في أكتوبر 1959 بباسبور مزوّر باسم بلد مش موجودة",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://en.wikipedia.org/wiki/John_Zegrus",
+    "https://www.snopes.com/fact-check/man-from-taured-parallel-universe/"
+   ],
+   "limit": "اسم البلد مختلف بين المصادر (تواريد، ونيجوسي هابيسي)، فالفيلم ماذكروش"
+  },
+  {
+   "lines": [
+    2
+   ],
+   "claim": "نايب بريطاني حكى عن القضية في البرلمان يوم 29 يوليو 1960",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://api.parliament.uk/historic-hansard/commons/1960/jul/29/frontier-formalities-simplification"
+   ]
+  },
+  {
+   "lines": [
+    3
+   ],
+   "claim": "الباسبور شكله فخم ولغته محدش من المتخصصين عرفها",
+   "verdict": "رواية",
+   "sources": [
+    "https://api.parliament.uk/historic-hansard/commons/1960/jul/29/frontier-formalities-simplification"
+   ],
+   "told_by": "النايب روبرت ماثيو في البرلمان البريطاني"
+  },
+  {
+   "lines": [
+    4
+   ],
+   "claim": "لفّ العالم بالباسبور",
+   "verdict": "رواية",
+   "sources": [
+    "https://api.parliament.uk/historic-hansard/commons/1960/jul/29/frontier-formalities-simplification"
+   ],
+   "told_by": "النايب روبرت ماثيو في البرلمان البريطاني",
+   "limit": "'بيقولوا' لازم تفضل"
+  },
+  {
+   "lines": [
+    5,
+    6
+   ],
+   "claim": "حاول يصرف شيكات في بنوك أجنبية في طوكيو واتقبض عليه",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://en.wikipedia.org/wiki/John_Zegrus",
+    "https://theghostinmymachine.com/2024/01/15/the-man-from-taured-solved-john-zegrus-and-how-a-real-life-event-became-an-urban-legend/",
+    "https://www.snopes.com/fact-check/man-from-taured-parallel-universe/"
+   ]
+  },
+  {
+   "lines": [
+    7,
+    8
+   ],
+   "claim": "قال إن البلد جنوب الصحرا وفيها حوالي 2 مليون",
+   "verdict": "رواية",
+   "sources": [
+    "https://api.parliament.uk/historic-hansard/commons/1960/jul/29/frontier-formalities-simplification"
+   ],
+   "told_by": "النايب روبرت ماثيو في البرلمان البريطاني"
+  },
+  {
+   "lines": [
+    9
+   ],
+   "claim": "دوّروا على البلد في الخرايط ومالقوهاش",
+   "verdict": "رواية",
+   "sources": [
+    "https://www.snopes.com/fact-check/man-from-taured-parallel-universe/"
+   ],
+   "told_by": "جريدة ذا بروفينس الكندية، أغسطس 1960"
+  },
+  {
+   "lines": [
+    11
+   ],
+   "claim": "قال إنه أمريكي، وطيار في الحرب، وعميل لعبد الناصر",
+   "verdict": "رواية",
+   "sources": [
+    "https://en.wikipedia.org/wiki/John_Zegrus",
+    "https://api.parliament.uk/historic-hansard/commons/1960/jul/29/frontier-formalities-simplification",
+    "https://theghostinmymachine.com/2024/01/15/the-man-from-taured-solved-john-zegrus-and-how-a-real-life-event-became-an-urban-legend/"
+   ],
+   "told_by": "أقواله هو في التحقيق",
+   "limit": "كلامه هو، ومفيش دليل عليه. ماينفعش يتقال كحقيقة"
+  },
+  {
+   "lines": [
+    12
+   ],
+   "claim": "الدول اللي اتسألت مالقتش أساس لكلامه",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://en.wikipedia.org/wiki/John_Zegrus",
+    "https://theghostinmymachine.com/2024/01/15/the-man-from-taured-solved-john-zegrus-and-how-a-real-life-event-became-an-urban-legend/"
+   ]
+  },
+  {
+   "lines": [
+    13
+   ],
+   "claim": "اتحكم عليه بسنة سجن، والإذاعة اليابانية وصفته بإنه من غير جنسية",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.snopes.com/fact-check/man-from-taured-parallel-universe/",
+    "https://kaigai-mystery.com/archives/1740"
+   ],
+   "limit": "تاريخ الحكم مختلف بين المصادر (1960 و1961)، فالفيلم ماذكروش"
+  },
+  {
+   "lines": [
+    14
+   ],
+   "claim": "اترحّل بعد السجن، والمحقق ماعرفش جراله إيه",
+   "verdict": "رواية",
+   "sources": [
+    "https://theghostinmymachine.com/2024/01/15/the-man-from-taured-solved-john-zegrus-and-how-a-real-life-event-became-an-urban-legend/"
+   ],
+   "told_by": "المحقق الياباني ساسا في كتابه"
+  },
+  {
+   "lines": [
+    15
+   ],
+   "claim": "العالم الموازي والاختفاء من الأوضة إضافات متأخرة",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://www.snopes.com/fact-check/man-from-taured-parallel-universe/",
+    "https://fullfact.org/online/man-from-parallel-universe/"
+   ]
+  },
+  {
+   "lines": [
+    16
+   ],
+   "claim": "نصاب اخترع بلد",
+   "verdict": "تفسير",
+   "sources": [
+    "https://www.snopes.com/fact-check/man-from-taured-parallel-universe/",
+    "https://fullfact.org/online/man-from-parallel-universe/"
+   ]
+  },
+  {
+   "lines": [
+    17
+   ],
+   "claim": "هويته وجنسيته الحقيقية ماتعرفتش",
+   "verdict": "مؤكد",
+   "sources": [
+    "https://en.wikipedia.org/wiki/John_Zegrus",
+    "https://kaigai-mystery.com/archives/1740"
+   ]
+  }
+ ],
+ "no_claim": {
+  "10": "سؤال",
+  "18": "سؤال للمشاهد",
+  "19": "سؤال للمشاهد",
+  "20": "سؤال للمشاهد"
+ },
+ "second_review": {
+  "by": "Claude",
+  "date": "2026-12-31",
+  "tried_to_refute": [
+   "هل اختفى من الأوضة؟ لأ، اتحاكم واتسجن. الفيلم بيقول إن دي أسطورة",
+   "هل اللغز اتحل؟ التزوير اتحل. هويته لأ، والمصدر الياباني بيقول إنها ماتعرفتش حتى في المحكمة",
+   "هل البرلمان ذكره فعلًا؟ أيوه، المحضر الرسمي اتقرا"
+  ],
+  "sources": [
+   "https://prabook.com/web/john.zegrus/3787816"
+  ],
+  "passed": true
+ }
+}

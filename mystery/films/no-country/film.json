@@ -1,0 +1,24 @@
+{
+ "stage": "check",
+ "script_approved": false,
+ "name": "no-country",
+ "title": "إيه حكاية الراجل اللي جه من بلد مش موجودة؟",
+ "voice": {
+  "name": "Enceladus",
+  "speed": 1.08,
+  "release": "tale-no-country-voice",
+  "file": "no-country",
+  "max_usd": 0
+ },
+ "say": {},
+ "cold_open": 1.7,
+ "badge": [
+  "مش من خيالنا",
+  "اتذكرت في البرلمان البريطاني سنة 1960"
+ ],
+ "split": [],
+ "wipe": {},
+ "green": [],
+ "yellow": [],
+ "watermark": []
+}
