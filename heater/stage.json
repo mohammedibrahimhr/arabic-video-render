@@ -1,22 +1,20 @@
 {
  "job_id": "live-heater-2",
- "stage": "clips",
- "max_usd": 3.4,
- "retakes": [
-  {
-   "scene_id": 3,
-   "attempt": 2,
-   "prompt_en": "Clean technical cutaway of a plain white cylindrical wall-mounted electric water heater hanging on a tiled wall, the front half of its shell cut away behind clear glass so the inside is visible. The inside is one single smooth steel chamber filled completely with clear water, from the bottom right up to the domed top, touching the lid everywhere: no air gap, no water surface, no waves, no foam. A simple looped metal heating element sits at the bottom. Start: the clear water is still. Action: the element glows dull red and gentle shimmering warm currents rise through the clear water. End: the whole chamber is packed with shimmering water pressed tightly against the steel walls and the lid. The camera stays steady with a slow push in and the whole tank stays in view. The glowing orange ball rises inside the water from the heating element to the top. No text, no logos."
-  },
-  {
-   "scene_id": 7,
-   "attempt": 2,
-   "prompt_en": "Clean technical cutaway of a plain white cylindrical wall-mounted electric water heater, the front half of its shell cut away behind clear glass. The inside is one single smooth sealed steel chamber filled completely with clear water right up to the domed top, no air gap, no water surface, nothing leaving the tank. A simple looped heating element glows bright red at the bottom. Start: the water shimmers with heat. Action: the element glows brighter and brighter and never switches off, the water trembles. End: the steel walls shiver under the pressure. The glowing orange ball is inside the water and splits into many dots that stay inside the closed chamber the whole time, race through the water and press in a dense layer against the inner walls and the lid; not a single dot leaves the tank. The camera stays steady and the whole tank stays in view. No text, no numbers, no logos."
-  },
-  {
-   "scene_id": 8,
-   "attempt": 2,
-   "prompt_en": "A plain white cylindrical wall-mounted electric water heater hangs alone on the bare concrete wall of a large empty test hall, nobody there. Its shell is perfectly clean and blank, without any stickers, labels or writing. Start: a thin crack opens in the side of the white shell. Action: a huge white cloud of steam bursts out of the crack with force and grows in slow motion until it fills the whole hall. End: only soft white steam fills the frame. No people, no fire, no flying pieces. The glowing orange ball slips out of the crack and flies ahead of the growing steam. No text, no logos."
-  }
- ]
+ "stage": "render",
+ "max_usd": 0.01,
+ "release": {
+  "status": "RENDER_HANDOFF_APPROVED",
+  "audio_sha256": "5009e69b9d81c6b958a85040f9a46e49ed6dc18241cccadb3c30b02fcd8d8122",
+  "asset_sha256": [
+   "a04c3471276f1d6f35f85809a146a4824935cea5fa6bf7efed432de5bda169bc",
+   "e3ea53b0c5627d4ec342b44cf225f4aabb6732dccbfc29a5d277efc7969646e2",
+   "dd079bca5ce92531f005a78ef64930e26662cc5ae4b02ec39fc7d08ba5868cc6",
+   "9f3783d63dca1684b56e6cbc487ce86775639090ddd22b8cdbc9a2172842ee89",
+   "caffca1e0faa3b0ea9b093bea8ef431cd9b3070c14819d772db691b7e9a7138a",
+   "069b2a89ac8401a1badb8cd7e72e7d2318263f7c92f2c04bdc1488ae9638c96f",
+   "646cdc13a5b4700d01affe6f2c3bf8871bcb463897dca60fab117898e06d5ae3",
+   "9db4e7d04cdd460ff3aabc7889ab57cf2f3fe701a64168467ce8e655f2d0a150",
+   "0388f384f1ea679f99a50372f5544b2e2a0bf9000de4877d659e5939db050492"
+  ]
+ }
 }
