@@ -64,8 +64,15 @@ def timing(d, f, cues, w):
     if "silence_start: 0" in o or "silence_start: -" in o: off = max(0, float(o.split("silence_end: ")[1].split()[0]) - .05)
     heard = [[(a - off) / sp, (b - off) / sp, x] for a, b, x in json.load(open(v + ".json"))]
     a = S.align([{"id": i + 1, "text_ar": spoken(f, c[0])} for i, c in enumerate(cues)], heard, dur); assert a["match"] > .9, f"voice does not match the script: {a['match']}"
+    for p, q in f.get("say", {}).items():                                  # "1978" is spoken as several words and shown as one
+        q = q.split(); W = a["words"]; i = 0
+        while len(q) > 1 and i + len(q) <= len(W):
+            g = W[i:i + len(q)]
+            if [S.letters(x["w"]) for x in g] == [S.letters(x) for x in q] and len({x["cue"] for x in g}) == 1: W[i:i + len(q)] = [{**g[0], "w": p + "".join(k for k in g[-1]["w"] if k in "،.…؟!:")}]
+            i += 1
     for x in a["words"]:
-        for p, q in f.get("say", {}).items(): x["w"] = x["w"].replace(q, p)
+        for p, q in f.get("say", {}).items():
+            if " " not in q: x["w"] = x["w"].replace(q, p)
     caps = S.captions([{"id": i + 1} for i in range(len(cues))], a["words"], f["green"] + f["yellow"], LEAD, a["end"]); green = {S.letters(g) for g in f["green"]}
     for c in caps: c["key"] = ("g" if S.letters(c["text"]) in green else "y") if c["key"] else ""
     D = round(a["end"] + LEAD + TAIL, 2); sc = []; at = lambda t: round(t + LEAD - .12, 3)

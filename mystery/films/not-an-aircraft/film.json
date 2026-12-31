@@ -1,6 +1,6 @@
 {
- "stage": "check",
- "script_approved": false,
+ "stage": "voice",
+ "script_approved": true,
  "name": "not-an-aircraft",
  "title": "إيه حكاية الطيار اللي قال: دي مش طيارة… واختفى؟",
  "voice": {
@@ -8,9 +8,15 @@
   "speed": 1.08,
   "release": "tale-not-an-aircraft-voice",
   "file": "not-an-aircraft",
-  "max_usd": 0
+  "max_usd": 0.1
  },
- "say": {},
+ "say": {
+  "1978": "ألف تسعمية تمنية وسبعين",
+  "20": "عشرين",
+  "17": "سبعتاشر",
+  "4": "أربع",
+  "5": "خمس"
+ },
  "cold_open": 1.7,
  "badge": [
   "مش من خيالنا",
