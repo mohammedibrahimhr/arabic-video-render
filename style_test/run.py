@@ -6,6 +6,7 @@ TAG, CAP, SEC, VEO = "style-test-heater", 0.60, 8, "fal-ai/veo3.1/lite"
 PROMPT = open("style_test/prompt.txt", encoding="utf-8").read().strip()
 JOBS = {"current": (E.MUSE, {"prompt": PROMPT, "duration": SEC, "resolution": "720p", "aspect_ratio": "9:16"}),
         "veo-lite": (VEO, {"prompt": PROMPT, "duration": "8s", "resolution": "720p", "aspect_ratio": "9:16", "generate_audio": False})}
+JOBS.pop("current")  # its live price doubled to 0.08 a second, so it no longer fits the cap; compared with the paid heater clips instead
 gh = lambda *a, **k: subprocess.run(["gh", "release", *a], capture_output=True, text=True, **k)
 v = gh("view", TAG)
 if v.returncode == 0: sys.exit("already started; not paying twice")
