@@ -10,4 +10,4 @@ try: E.check_job({"contract": E.CONTRACT, "job_id": "check-only", "stage": "voic
 except E.Stop as e: bad.append(str(e))
 w = len(s.split()); sec = w / 2.4; t = "\n".join(c.get("spoken_ar") or c["text_ar"] for c in p["cues"])
 if w > 165: bad.append(f"{w} words is too long; aim for 130 to 160")
-print(json.dumps({"ok": not bad, "problems": bad, "words": w, "about_seconds_of_voice": round(sec), "voice_usd": round(.05 * len(t) / 1000 + .01, 4), "clips_usd_first_pass_about": round(sec / 1.08 * .04 + .15, 2)}, ensure_ascii=False, indent=1)); sys.exit(bool(bad))
+print(json.dumps({"ok": not bad, "problems": bad, "words": w, "about_seconds_of_voice": round(sec), "voice_usd": round(.05 * len(t) / 1000 + .01, 4), "clips_usd_first_pass_about": round(sec / 1.08 * .08 + .30, 2)}, ensure_ascii=False, indent=1)); sys.exit(bool(bad))

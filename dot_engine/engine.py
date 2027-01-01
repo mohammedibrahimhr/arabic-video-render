@@ -5,7 +5,7 @@ import base64, hashlib, json, math, os, re, subprocess, sys, time, traceback, ur
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import identity, look, sound
-CONTRACT = "dot-engine/1"; HERE = os.path.dirname(os.path.abspath(__file__)); V0 = .12; SPEED = 1.07; STRETCH = 1.08; MAX_ATTEMPTS = 2; HARD_CAP = 5.0
+CONTRACT = "dot-engine/1"; HERE = os.path.dirname(os.path.abspath(__file__)); V0 = .12; SPEED = 1.07; STRETCH = 1.08; MAX_ATTEMPTS = 2; HARD_CAP = 7.0
 MUSE = "meta/muse-video-2/text-to-video"; TTS = "google/gemini-3.8-flash-tts"; ROUTE = "dot_cinematic_motion"
 STYLE = ("Photorealistic cinematic documentary footage, vertical framing, one single unbroken continuous shot with no cuts and no dissolves. The guide of the film is one small, perfectly round, glowing orange ball of light, "
          "about the size of an orange, smooth and featureless, clearly visible from the very first frame to the last frame, never hidden, never leaving the picture, moving slowly without a long light trail. It is the only orange object and the only orange light. Everything else keeps natural muted colours.")
@@ -198,7 +198,7 @@ def stage_clips(j, store):
     if todo and mode == "live":
         cap = paid_ok(j, "clips"); fal = Fal(os.environ["FAL_API_KEY"].strip()); price, unit = fal.price(MUSE); need(unit == "seconds", "PRICE", "video price is no longer per second"); need(price <= V["quote"]["usd_per_second"] * 1.001, "PRICE", f"live price rose to ${price}/s since approval; ask again")
         new = sum(pl["generate_seconds"] * price for s, pl, a, q in todo if not bought(store, f"s{s['scene_id']:02d}-{a}")); vis = round(spent(store) - (store.load("ledger-voice.json")["cost_usd"] if "ledger-voice.json" in store.names() else 0), 4)
-        need(vis + new <= cap + 1e-6, "BUDGET", f"would reach ${vis + new:.2f}, above the approved ${cap:.2f}"); need(spent(store) + new <= HARD_CAP + 1e-6, "BUDGET", "would pass the $5 ceiling")
+        need(vis + new <= cap + 1e-6, "BUDGET", f"would reach ${vis + new:.2f}, above the approved ${cap:.2f}"); need(spent(store) + new <= HARD_CAP + 1e-6, "BUDGET", "would pass the $7 ceiling")
     def one(x):
         s, pl, a, q = x; n = f"s{s['scene_id']:02d}-{a}"; f = n + ".mp4"
         if mode == "live":
