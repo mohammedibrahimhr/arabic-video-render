@@ -1,0 +1,23 @@
+name: style-test
+on:
+  push:
+    branches: [style-test-veo]
+permissions:
+  contents: write
+concurrency:
+  group: style-test
+  cancel-in-progress: false
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    if: vars.DOT_ENGINE_LIVE == 'true'
+    env:
+      FAL_API_KEY: ${{ secrets.FAL_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q -r dot_engine/requirements.txt
+      - run: python3 style_test/run.py
